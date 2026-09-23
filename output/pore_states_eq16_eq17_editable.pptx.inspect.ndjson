@@ -1,0 +1,53 @@
+{"kind":"deck","id":"pr/myhnx6","name":"Deck"}
+{"kind":"layout","layoutId":"0888863d-32f9-4be8-9fd4-ccf60c003341","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"ac061fd5-7c3e-4b0e-bfc8-55b22aae390f","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/8zdgcn","slide":1,"title":"Pore-state transition: Eq. 16 nucleation → Eq. 17 equilibrium interface","textShapes":28}
+{"kind":"textbox","id":"sh/s7udk3q5","slide":1,"name":"title","text":"Pore-state transition: Eq. 16 nucleation → Eq. 17 equilibrium interface","textPreview":"Pore-state transition: Eq. 16 nucleation → Eq. 17 equilibrium interface","textChars":71,"textLines":1,"bbox":[68,50,1130,54]}
+{"kind":"shape","id":"sh/r6lcbypk","slide":1,"name":"rule","bbox":[68,118,1144,3]}
+{"kind":"shape","id":"sh/65cvit8z","slide":1,"name":"pre_panel","bbox":[68,164,520,384]}
+{"kind":"shape","id":"sh/543u9o7u","slide":1,"name":"post_panel","bbox":[692,164,520,384]}
+{"kind":"textbox","id":"sh/43udgjq9","slide":1,"name":"pre_header","text":"A. Before Eq. 16: dry candidate pore","textPreview":"A. Before Eq. 16: dry candidate pore","textChars":36,"textLines":1,"bbox":[92,184,450,28]}
+{"kind":"textbox","id":"sh/ji1c7ypo","slide":1,"name":"pre_explanation","text":"All three pores are gas-filled. The centre pore p is dry and eligible.","textPreview":"All three pores are gas-filled. The centre pore p is dry and eligible.","textChars":70,"textLines":1,"bbox":[92,220,450,26]}
+{"kind":"textbox","id":"sh/ihsvet83","slide":1,"name":"pre_rh","text":"RHp > 1","textPreview":"RHp > 1","textChars":7,"textLines":1,"bbox":[262,270,130,28]}
+{"kind":"shape","id":"sh/hgju5o7i","slide":1,"name":"pre_throat_left","bbox":[178,344,86,28]}
+{"kind":"shape","id":"sh/wfadcjqx","slide":1,"name":"pre_throat_right","bbox":[332,344,86,28]}
+{"kind":"shape","id":"sh/qt0v29oj","slide":1,"name":"pre_left_circle","bbox":[92,306,104,104]}
+{"kind":"textbox","id":"sh/ru9wbe54","slide":1,"name":"pre_left_label","text":"k","textPreview":"k","textChars":1,"textLines":1,"bbox":[92,328,104,27]}
+{"kind":"textbox","id":"sh/cvid4j6p","slide":1,"name":"pre_left_subtitle","text":"dry gas pore","textPreview":"dry gas pore","textChars":12,"textLines":1,"bbox":[62,418,164,38]}
+{"kind":"shape","id":"sh/dwredona","slide":1,"name":"pre_center_circle","bbox":[246,306,104,104]}
+{"kind":"textbox","id":"sh/25gvy9on","slide":1,"name":"pre_center_label","text":"p","textPreview":"p","textChars":1,"textLines":1,"bbox":[246,328,104,27]}
+{"kind":"textbox","id":"sh/3q9w7e5s","slide":1,"name":"pre_center_subtitle","text":"dry candidate","textPreview":"dry candidate","textChars":13,"textLines":1,"bbox":[216,418,164,38]}
+{"kind":"shape","id":"sh/4rid0z6d","slide":1,"name":"pre_right_circle","bbox":[400,306,104,104]}
+{"kind":"textbox","id":"sh/psre94ny","slide":1,"name":"pre_right_label","text":"k","textPreview":"k","textChars":1,"textLines":1,"bbox":[400,328,104,27]}
+{"kind":"textbox","id":"sh/u1gvupob","slide":1,"name":"pre_right_subtitle","text":"dry gas pore","textPreview":"dry gas pore","textChars":12,"textLines":1,"bbox":[370,418,164,38]}
+{"kind":"textbox","id":"sh/f2pc3u5w","slide":1,"name":"pre_warning","text":"No liquid volume; no saturation value is assigned yet.","textPreview":"No liquid volume; no saturation value is assigned yet.","textChars":54,"textLines":1,"bbox":[94,487,452,25]}
+{"kind":"shape","id":"sh/julkf6hc","slide":1,"name":"transition_arrow","bbox":[606,336,66,35]}
+{"kind":"textbox","id":"sh/ytsjm10r","slide":1,"name":"transition_label","text":"apply local\nequilibrium","textPreview":"apply local | equilibrium","textChars":23,"textLines":2,"bbox":[590,382,100,45]}
+{"kind":"textbox","id":"sh/lw32hwzi","slide":1,"name":"post_header","text":"B. After Eq. 16 / during Eq. 17: equilibrium interface","textPreview":"B. After Eq. 16 / during Eq. 17: equilibrium interface","textChars":54,"textLines":1,"bbox":[716,184,460,28]}
+{"kind":"textbox","id":"sh/kvu1orix","slide":1,"name":"post_explanation","text":"The same centre location is now a wet equilibrium interface, not a filled-pore volume.","textPreview":"The same centre location is now a wet equilibrium interface, not a filled-pore volume.","textChars":86,"textLines":1,"bbox":[716,220,470,40]}
+{"kind":"textbox","id":"sh/7ylkj6ho","slide":1,"name":"post_equilibrium","text":"RHk = 1;  Xᴮk = X*ᴮk","textPreview":"RHk = 1;  Xᴮk = X*ᴮk","textChars":20,"textLines":1,"bbox":[828,270,230,28]}
+{"kind":"shape","id":"sh/6xcjq103","slide":1,"name":"post_throat_left","bbox":[802,344,86,28]}
+{"kind":"shape","id":"sh/t032lgze","slide":1,"name":"post_throat_right","bbox":[956,344,86,28]}
+{"kind":"shape","id":"sh/8zu1sbi9","slide":1,"name":"left_vapor_flux","bbox":[812,347,56,20]}
+{"kind":"shape","id":"sh/n2107mh4","slide":1,"name":"right_vapor_flux","bbox":[976,347,56,20]}
+{"kind":"shape","id":"sh/m18jeh0z","slide":1,"name":"post_left_circle","bbox":[716,306,104,104]}
+{"kind":"textbox","id":"sh/c76honyh","slide":1,"name":"post_left_label","text":"p","textPreview":"p","textChars":1,"textLines":1,"bbox":[716,328,104,27]}
+{"kind":"textbox","id":"sh/d8fyh8f2","slide":1,"name":"post_left_subtitle","text":"dry gas pore","textPreview":"dry gas pore","textChars":12,"textLines":1,"bbox":[686,418,164,38]}
+{"kind":"shape","id":"sh/q5ozmdgr","slide":1,"name":"post_center_circle","bbox":[870,306,104,104]}
+{"kind":"textbox","id":"sh/r6xgfixw","slide":1,"name":"post_center_label","text":"k","textPreview":"k","textChars":1,"textLines":1,"bbox":[870,328,104,27]}
+{"kind":"textbox","id":"sh/436hk3yl","slide":1,"name":"post_center_subtitle","text":"wet interface pore","textPreview":"wet interface pore","textChars":18,"textLines":1,"bbox":[840,418,164,38]}
+{"kind":"shape","id":"sh/54fyd8f6","slide":1,"name":"post_right_circle","bbox":[1024,306,104,104]}
+{"kind":"textbox","id":"sh/i14zitgf","slide":1,"name":"post_right_label","text":"p","textPreview":"p","textChars":1,"textLines":1,"bbox":[1024,328,104,27]}
+{"kind":"textbox","id":"sh/32dgbyx0","slide":1,"name":"post_right_subtitle","text":"dry gas pore","textPreview":"dry gas pore","textChars":12,"textLines":1,"bbox":[994,418,164,38]}
+{"kind":"textbox","id":"sh/ozqhw7yp","slide":1,"name":"post_result","text":"Dry–wet throats remain vapor-active. Eq. 17 sums their fluxes to obtain ṅk.","textPreview":"Dry–wet throats remain vapor-active. Eq. 17 sums their fluxes to obtain ṅk.","textChars":76,"textLines":1,"bbox":[716,487,452,28]}
+{"kind":"textbox","id":"sh/90zipsfa","slide":1,"name":"legend_title","text":"Legend","textPreview":"Legend","textChars":6,"textLines":1,"bbox":[68,582,100,24]}
+{"kind":"shape","id":"sh/lkbehkvm","slide":1,"name":"legend_dry","bbox":[150,580,24,24]}
+{"kind":"textbox","id":"sh/kjid8ze1","slide":1,"name":"legend_dry_label","text":"dry gas pore","textPreview":"dry gas pore","textChars":12,"textLines":1,"bbox":[182,580,130,24]}
+{"kind":"shape","id":"sh/ji9wfudg","slide":1,"name":"legend_candidate","bbox":[340,580,24,24]}
+{"kind":"textbox","id":"sh/yh0v6pwb","slide":1,"name":"legend_candidate_label","text":"dry RH > 1 candidate","textPreview":"dry RH > 1 candidate","textChars":20,"textLines":1,"bbox":[372,580,205,24]}
+{"kind":"shape","id":"sh/t8bel4vy","slide":1,"name":"legend_interface","bbox":[610,580,24,24]}
+{"kind":"textbox","id":"sh/872dczed","slide":1,"name":"legend_interface_label","text":"wet equilibrium interface","textPreview":"wet equilibrium interface","textChars":25,"textLines":1,"bbox":[642,580,220,24]}
+{"kind":"shape","id":"sh/76twjuds","slide":1,"name":"legend_flux","bbox":[898,582,34,16]}
+{"kind":"textbox","id":"sh/65kvapw7","slide":1,"name":"legend_flux_label","text":"active vapor flux","textPreview":"active vapor flux","textChars":17,"textLines":1,"bbox":[944,580,160,24]}
+{"kind":"textbox","id":"sh/hcvepovu","slide":1,"name":"takeaway","text":"Key distinction: Eq. 16 creates an equilibrium-interface location; Eq. 17 calculates its signed condensation/evaporation rate. Cluster growth and finite liquid volume require later Eq. 18–19 physics.","textPreview":"Key distinction: Eq. 16 creates an equilibrium-interface location; Eq. 17 calculates its signed condensation/evaporation rate. Cluster gr...","textChars":199,"textLines":1,"bbox":[68,634,1130,32]}
+{"kind":"notes","id":"nt/8zdgcn","slide":1,"text":"[Sources]\n- Aghighi & Gostick (2017), Eqs. (16) and (17), Fig. 5.\n- Project convention: nucleation site establishes an equilibrium interface without a finite initial liquid volume."}

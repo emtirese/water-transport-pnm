@@ -1,0 +1,515 @@
+{
+  "case_name": "reduced_aghighi_2017_development",
+  "geometry_source": "paper_informed_channel_rib_channel",
+  "water_source_mode": "operating_point_generation",
+  "model_choices": {
+    "oxygen_diffusion": {
+      "enabled": false,
+      "mode": "disabled"
+    },
+    "water_source": {
+      "enabled": true,
+      "mode": "operating_point_flux"
+    },
+    "vapor_diffusion": {
+      "enabled": true,
+      "mode": "openpnm_fickian"
+    },
+    "heat_transfer": {
+      "enabled": true,
+      "mode": "openpnm_fourier"
+    },
+    "relative_humidity": {
+      "enabled": true,
+      "mode": "from_vapor_and_temperature"
+    },
+    "condensation_detection": {
+      "enabled": true,
+      "mode": "rh_greater_than_one"
+    },
+    "liquid_distribution": {
+      "enabled": true,
+      "mode": "managed_by_liquid_model"
+    },
+    "electrochemistry": {
+      "enabled": false,
+      "mode": "external_operating_point"
+    },
+    "xrm_comparison": {
+      "enabled": false,
+      "mode": "disabled"
+    }
+  },
+  "grid_shape": [
+    30,
+    30,
+    8
+  ],
+  "selected_pressure_pa": 0.0,
+  "effective_diffusivity_m2_per_s": null,
+  "mean_liquid_saturation": 0.0,
+  "channel_boundary": "y < channel_left_width or y >= channel_left_width + rib_width",
+  "rib_boundary": "channel_left_width <= y < channel_left_width + rib_width",
+  "final_state_path": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\outputs\\structured_main\\reduced_aghighi_2017_development\\final_state.json",
+  "selected_pore_count": 0,
+  "selected_throat_count": 0,
+  "selected_total_liquid_volume_m3": 0.0,
+  "target_liquid_volume_m3": 0.0,
+  "liquid_volume_overshoot_m3": 0.0,
+  "liquid_volume_overshoot_fraction": 0.0,
+  "normalized_effective_diffusivity": null,
+  "throat_blocking_rule": null,
+  "gas_conductance_reduction_factor": null,
+  "final_state_consistency_passed": true,
+  "operating_point_generation_voltage_v": 0.5,
+  "operating_point_generation_current_density_a_per_m2": 10000.0,
+  "operating_point_generation_generated_water_volume_m3": null,
+  "operating_point_generation_condensed_water_volume_m3": null,
+  "operating_point_generation_total_excess_vapor_mol": null,
+  "operating_point_generation_condensation_limited_fraction": null,
+  "operating_point_generation_selected_liquid_volume_m3": null,
+  "operating_point_generation_liquid_volume_balance_error_m3": null,
+  "operating_point_generation_pseudo_time_s": null,
+  "operating_point_generation_liquid_volume_mode": null,
+  "operating_point_generation_target_saturation_diagnostic": null,
+  "operating_point_generation_condensation_fraction": null,
+  "operating_point_generation_phase_change_mode": null,
+  "operating_point_generation_total_condensation_rate_mol_per_s": null,
+  "operating_point_generation_phase_change_mass_balance_error_mol_per_s": null,
+  "operating_point_generation_phase_change_iterations": null,
+  "operating_point_generation_phase_change_converged": null,
+  "operating_point_generation_selected_pore_count": 0,
+  "operating_point_generation_selected_throat_count": 0,
+  "operating_point_generation_selected_to_all_condensation_ratio": null,
+  "model_route": {
+    "active_mode": "reduced_aghighi_2017"
+  },
+  "reduced_diagnostic_states": {
+    "state_names": [
+      "dry_predictor",
+      "saturated_predictor",
+      "latent_corrected"
+    ],
+    "solver_call_count": {
+      "heat": 2,
+      "vapor": 3
+    },
+    "description": "Copied snapshots of already solved reduced predictor/corrector states; no diagnostic solver calls."
+  },
+  "reduced_latent_heat": {
+    "enabled": true,
+    "coupling": "single_predictor_corrector",
+    "delta_h_vap_j_per_mol": 40620.0,
+    "sign_convention": "positive pore.liquid_phase_change_rate_mol_per_s = condensation = positive heat source",
+    "total_latent_heat_source_w": 0.00029739329444515485,
+    "total_condensation_rate_mol_per_s": 7.462274152764767e-08,
+    "total_evaporation_rate_mol_per_s": 6.730139011343902e-08,
+    "total_liquid_phase_change_rate_mol_per_s": 7.321351414208637e-09,
+    "latent_heat_mapping": {
+      "method": "porewise_q_lat_equals_eq17_liquid_rate_times_delta_h_vap",
+      "active_interface_pore_count": 1612,
+      "condensing_interface_pore_count": 900,
+      "evaporating_interface_pore_count": 712,
+      "zero_rate_interface_pore_count": 0,
+      "local_sign_mismatch_count": 0,
+      "local_ratio_min_j_per_mol": 40619.99999999999,
+      "local_ratio_max_j_per_mol": 40620.00000000001,
+      "local_ratio_max_relative_error": 1.791225409695575e-16,
+      "condensation_latent_power_w": 0.0030311757608530478,
+      "evaporation_latent_power_w": -0.002733782466407893,
+      "net_latent_power_w": 0.00029739329444515485,
+      "global_balance_residual_w": 0.0,
+      "non_interface_nonzero_rate_count": 0
+    },
+    "corrected_temperature_re_solve_performed": true,
+    "corrected_total_condensation_rate_mol_per_s": 7.462274152764769e-08,
+    "corrected_total_evaporation_rate_mol_per_s": 6.830880646462557e-08,
+    "corrected_total_liquid_phase_change_rate_mol_per_s": 6.313935063022126e-09
+  },
+  "oxygen_diagnostic": {
+    "enabled": false,
+    "mode": "postprocess_fickian",
+    "description": "O2 diagnostic not requested; main coupled water/heat simulation remains O2-decoupled."
+  },
+  "initial_interfacial_phase_change": {
+    "total_rate_mol_per_s": null,
+    "active_interface_throat_count": null
+  },
+  "final_interfacial_phase_change": {
+    "total_rate_mol_per_s": null,
+    "active_interface_throat_count": null,
+    "vapor_phase_change_mapping_error_mol_per_s": null,
+    "vapor_phase_change_mapping_tolerance_mol_per_s": null,
+    "vapor_phase_change_mapping_within_tolerance": null
+  },
+  "under_rib_liquid_saturation": 0.0,
+  "under_channel_liquid_saturation": 0.0,
+  "under_rib_to_under_channel_saturation_ratio": 0.0,
+  "through_plane_saturation_profile": {
+    "z_coordinates_um": [
+      20.0,
+      60.00000000000002,
+      100.00000000000003,
+      140.0,
+      180.0,
+      220.00000000000006,
+      259.99999999999994,
+      300.0
+    ],
+    "saturation": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "in_plane_yz_saturation_map": [
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "condensation_candidate_fraction": null,
+  "placement_model": "reduced_aghighi_2017_placeholder",
+  "capillary_pressure_model_active": null,
+  "current_density_a_per_m2": 10000.0,
+  "relative_humidity_cathode": 0.8,
+  "temperature_k": 350.15,
+  "cell_voltage_v": 0.5,
+  "h2o_vapor_diffusivity_m2_per_s": 2.5586493324014043e-05,
+  "h2o_vapor_diffusivity_model": "approximated_from_air_phase",
+  "h2o_vapor_diffusivity_source": "config",
+  "h2o_vapor_diffusive_conductance_source": "approximated_from_air_phase",
+  "vapor_diffusion_phase_model": "OpenPNM_Air",
+  "surface_tension_n_per_m": 0.072,
+  "surface_tension_model": "constant",
+  "surface_tension_source": "config",
+  "water_density_kg_per_m3": 997.0,
+  "water_density_model": "constant",
+  "water_density_source": "config",
+  "contact_angle_deg": 98.0,
+  "contact_angle_source": "config",
+  "contact_angle_mode": "uniform",
+  "advancing_contact_angle_deg": 98.0,
+  "receding_contact_angle_deg": 98.0,
+  "contact_angle_hysteresis_status": "not_implemented",
+  "absolute_solver_conductance_floor": null,
+  "absolute_solver_floor_used": null,
+  "blocked_conductance_model": null,
+  "dry_effective_diffusivity_m2_per_s": null,
+  "diffusivity_source": "OpenPNM_Air",
+  "diffusivity_field_assumption": "uniform_mean_from_OpenPNM_Air",
+  "air_pore_diffusivity_m2_per_s": 2.5586493324014043e-05,
+  "air_throat_diffusivity_m2_per_s": 2.5586493324014043e-05,
+  "condensation_rate_coefficient": 25.0,
+  "condensation_rate_coefficient_source": "empirical_closure",
+  "summary_matches_final_iteration": true,
+  "final_case_summary_matches_model_summary": true,
+  "through_plane_saturation_profile_path": null,
+  "xrm_comparison": {
+    "enabled": false,
+    "skipped": true,
+    "input_type": "none",
+    "summary_path": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\outputs\\structured_main\\reduced_aghighi_2017_development\\xrm_comparison_summary.json"
+  }
+}

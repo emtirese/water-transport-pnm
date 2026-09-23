@@ -1,0 +1,53 @@
+{
+  "validation": {
+    "name": "validation_Gostick2008_2009_capillary_pressure_hysteresis",
+    "folder_name": "track_1_Pc_S_curves",
+    "literature_reference": [
+      "Gostick et al. 2008, Direct measurement of capillary pressure characteristics of water-air-GDL systems.",
+      "Gostick et al. 2009, Wettability and capillary behavior of fibrous gas diffusion media."
+    ],
+    "purpose": "Stage 1b validation structure for classical GDL capillary-pressure behavior, wettability sensitivity, and hysteresis interpretation.",
+    "implementation_stage": "Track 1 Pc-S validation; core model comparison at fixed theta and sigma, with separate Washburn-only theta/sigma sensitivity plots.",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Current structured synthetic geometry from the shared base configuration.",
+    "wettability_profile": "Base-config contact-angle setting with separate Washburn contact-angle and surface-tension sensitivity plots.",
+    "placement_models": [
+      "openpnm_ip_cl_injection_reference"
+    ],
+    "capillary_pressure_models": [
+      "washburn",
+      "purcell",
+      "sinusoidal_toroidal"
+    ],
+    "active_models_note": [
+      "Hysteresis is currently approximated or documented as unavailable rather than fully implemented.",
+      "placement_model: openpnm_ip_cl_injection_reference"
+    ],
+    "plots": {
+      "publication_core": [
+        "pressure_vs_saturation.png",
+        "contact_angle_sensitivity_pressure_vs_saturation.png",
+        "surface_tension_sensitivity_pressure_vs_saturation.png"
+      ],
+      "supplementary": [],
+      "diagnostics": []
+    },
+    "output_dir": "outputs/comparison_panels/track_1_Pc_S_curves",
+    "limitations_note": "Hysteresis is not yet fully implemented. The validation folder documents the current approximation status rather than claiming full reproduction.",
+    "acceptance_criteria": [
+      "pressure_vs_saturation plot generated for one reference theta/sigma parameter set and multiple capillary-pressure models",
+      "Washburn-only contact-angle pressure-vs-saturation sensitivity generated",
+      "Washburn-only surface-tension pressure-vs-saturation sensitivity generated",
+      "no false claim of full hysteresis reproduction"
+    ],
+    "track_number": 1,
+    "track_title": "Capillary pressure-saturation curves",
+    "comparison_type": "Classical Pc-S material validation",
+    "reference_relevance": [
+      "Gostick et al. 2008/2009 provide classical water-air-GDL capillary pressure and wettability measurements for PEMFC gas diffusion media.",
+      "This track compares capillary-pressure model behaviour at fixed contact angle and surface tension, and separately checks Washburn-only contact-angle and surface-tension sensitivity.",
+      "This is an ex-situ material-validation track. It does not use current density or cathode RH as driving variables."
+    ],
+    "folder_readme_note": "Core Track 1 output is restricted to Pc-S curves: one reference model-comparison curve, one Washburn-only theta sensitivity curve, and one Washburn-only sigma sensitivity curve."
+  }
+}

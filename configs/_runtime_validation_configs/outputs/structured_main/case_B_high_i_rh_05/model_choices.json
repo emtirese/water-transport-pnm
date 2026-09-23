@@ -1,0 +1,38 @@
+{
+  "oxygen_diffusion": {
+    "enabled": true,
+    "mode": "fickian"
+  },
+  "water_source": {
+    "enabled": true,
+    "mode": "operating_point_flux"
+  },
+  "vapor_diffusion": {
+    "enabled": true,
+    "mode": "openpnm_fickian"
+  },
+  "heat_transfer": {
+    "enabled": true,
+    "mode": "uniform"
+  },
+  "relative_humidity": {
+    "enabled": true,
+    "mode": "from_vapor_and_temperature"
+  },
+  "condensation_detection": {
+    "enabled": true,
+    "mode": "rh_greater_than_one"
+  },
+  "liquid_distribution": {
+    "enabled": true,
+    "mode": "invasion_percolation_surrogate"
+  },
+  "electrochemistry": {
+    "enabled": false,
+    "mode": "external_operating_point"
+  },
+  "xrm_comparison": {
+    "enabled": false,
+    "mode": "disabled"
+  }
+}

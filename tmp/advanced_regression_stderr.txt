@@ -1,0 +1,9 @@
+D:\OpenPNM\.venv\Lib\site-packages\openpnm\_skgraph\queries\_funcs.py:171: DeprecationWarning: `newshape` keyword argument is deprecated, use `shape=...` or pass shape positionally instead. (deprecated in NumPy 2.1)
+  temp = np.reshape(temp, newshape=[len(edges), 2], order="F")
+D:\OpenPNM\.venv\Lib\site-packages\openpnm\_skgraph\queries\_funcs.py:171: DeprecationWarning: `newshape` keyword argument is deprecated, use `shape=...` or pass shape positionally instead. (deprecated in NumPy 2.1)
+  temp = np.reshape(temp, newshape=[len(edges), 2], order="F")
+.
+----------------------------------------------------------------------
+Ran 1 test in 106.796s
+
+OK

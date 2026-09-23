@@ -1,0 +1,243 @@
+{"kind":"deck","id":"pr/3hl9s7","name":"Deck"}
+{"kind":"layout","layoutId":"fb799e12-4d1d-429c-ad8f-73724f0fcf12","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"b5d0bf28-b853-4781-a7bd-3a60d617bf63","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/fag0yp","slide":1,"title":"Aktionsplan für ein physikalisch gekoppeltes","textShapes":10}
+{"kind":"textbox","id":"sh/7yds76tk","slide":1,"text":"Aktionsplan für ein physikalisch gekoppeltes\nGDL-Zweiphasenmodell","textPreview":"Aktionsplan für ein physikalisch gekoppeltes | GDL-Zweiphasenmodell","textChars":65,"textLines":2,"bbox":[60,100,670,150]}
+{"kind":"textbox","id":"sh/8zmt0ba5","slide":1,"text":"Wasserverteilung unter Kanal und Steg aus vorgegebenen Wasser- und Wärmequellen","textPreview":"Wasserverteilung unter Kanal und Steg aus vorgegebenen Wasser- und Wärmequellen","textChars":79,"textLines":1,"bbox":[64,280,610,62]}
+{"kind":"shape","id":"sh/90va9gbq","slide":1,"bbox":[64,385,230,26]}
+{"kind":"textbox","id":"sh/u14b21sb","slide":1,"text":"TECHNISCHES FORSCHUNGSTEAM","textPreview":"TECHNISCHES FORSCHUNGSTEAM","textChars":26,"textLines":1,"bbox":[64,389,230,18]}
+{"kind":"textbox","id":"sh/vmdcb6tw","slide":1,"text":"Ziel: S(x,y,z) aus Temperatur-, Konzentrations- und Feuchtefeldern.","textPreview":"Ziel: S(x,y,z) aus Temperatur-, Konzentrations- und Feuchtefeldern.","textChars":67,"textLines":1,"bbox":[64,438,590,34]}
+{"kind":"shape","id":"sh/wnmt4ba1","slide":1,"bbox":[780,95,385,465]}
+{"kind":"shape","id":"sh/hovudgbm","slide":1,"bbox":[825,370,280,130]}
+{"kind":"shape","id":"sh/ipob6ls7","slide":1,"bbox":[825,285,145,85]}
+{"kind":"shape","id":"sh/jqxcfq9s","slide":1,"bbox":[970,285,135,85]}
+{"kind":"textbox","id":"sh/vetgb6dg","slide":1,"text":"Kanal","textPreview":"Kanal","textChars":5,"textLines":1,"bbox":[855,316,85,22]}
+{"kind":"textbox","id":"sh/utkz21wv","slide":1,"text":"Steg","textPreview":"Steg","textChars":4,"textLines":1,"bbox":[994,316,85,22]}
+{"kind":"textbox","id":"sh/hgbydgvm","slide":1,"text":"GDL-Porennetz","textPreview":"GDL-Porennetz","textChars":13,"textLines":1,"bbox":[865,420,200,25]}
+{"kind":"textbox","id":"sh/wf2h4be1","slide":1,"text":"j → H₂O-Quelle","textPreview":"j → H₂O-Quelle","textChars":14,"textLines":1,"bbox":[835,522,130,24]}
+{"kind":"textbox","id":"sh/7qtg76d4","slide":1,"text":"j·η → Wärmequelle","textPreview":"j·η → Wärmequelle","textChars":17,"textLines":1,"bbox":[970,522,150,24]}
+{"kind":"textbox","id":"sh/mp0zy1wz","slide":1,"text":"Interner Projektentwurf · 20. August 2026","textPreview":"Interner Projektentwurf · 20. August 2026","textChars":41,"textLines":1,"bbox":[64,642,500,22]}
+{"kind":"notes","id":"nt/fag0yp","slide":1,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/nap6w8","slide":2,"title":"Wasserverteilung entsteht im Modell – nicht an der Randbedingung","textShapes":14}
+{"kind":"textbox","id":"sh/ql4by9c3","slide":2,"text":"Wasserverteilung entsteht im Modell – nicht an der Randbedingung","textPreview":"Wasserverteilung entsteht im Modell – nicht an der Randbedingung","textChars":64,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/d8vu9obu","slide":2,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/c7mt0ju9","slide":2,"text":"GDL-Zweiphasentransport  |  2/10","textPreview":"GDL-Zweiphasentransport  |  2/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"textbox","id":"sh/zadcbytk","slide":2,"text":"Was wird vorgegeben?","textPreview":"Was wird vorgegeben?","textChars":20,"textLines":1,"bbox":[70,145,360,30]}
+{"kind":"shape","id":"sh/y94b2tcf","slide":2,"bbox":[70,188,178,26]}
+{"kind":"textbox","id":"sh/lcvudobq","slide":2,"text":"RANDBEDINGUNGEN","textPreview":"RANDBEDINGUNGEN","textChars":15,"textLines":1,"bbox":[70,192,178,18]}
+{"kind":"textbox","id":"sh/0bmt4ju5","slide":2,"text":"• Stromdichte j → Wasserproduktion","textPreview":"• Stromdichte j → Wasserproduktion","textChars":34,"textLines":1,"bbox":[70,232,410,34]}
+{"kind":"textbox","id":"sh/nexcfytw","slide":2,"text":"• Überspannung η → irreversible Wärme","textPreview":"• Überspannung η → irreversible Wärme","textChars":37,"textLines":1,"bbox":[70,280,410,34]}
+{"kind":"textbox","id":"sh/mdob6tcb","slide":2,"text":"• Kanal-RH und Kanaltemperatur","textPreview":"• Kanal-RH und Kanaltemperatur","textChars":30,"textLines":1,"bbox":[70,328,410,34]}
+{"kind":"textbox","id":"sh/ovi18bqp","slide":2,"text":"Was muss das Modell daraus berechnen?","textPreview":"Was muss das Modell daraus berechnen?","textChars":37,"textLines":1,"bbox":[650,145,520,30]}
+{"kind":"shape","id":"sh/9wr2hg7a","slide":2,"bbox":[650,188,178,26]}
+{"kind":"textbox","id":"sh/m9gj618j","slide":2,"text":"GEKOPPELTES MODELL","textPreview":"GEKOPPELTES MODELL","textChars":18,"textLines":1,"bbox":[650,192,178,18]}
+{"kind":"textbox","id":"sh/napkf6p4","slide":2,"text":"• Dampfkonzentration und RH","textPreview":"• Dampfkonzentration und RH","textChars":27,"textLines":1,"bbox":[650,232,470,34]}
+{"kind":"textbox","id":"sh/wzi1cvql","slide":2,"text":"• Temperatur und latente Wärme","textPreview":"• Temperatur und latente Wärme","textChars":30,"textLines":1,"bbox":[650,280,470,34]}
+{"kind":"textbox","id":"sh/x0r2l076","slide":2,"text":"• Kondensation, Verdampfung und kapillare Cluster","textPreview":"• Kondensation, Verdampfung und kapillare Cluster","textChars":49,"textLines":1,"bbox":[650,328,510,34]}
+{"kind":"shape","id":"sh/ax0jal8f","slide":2,"bbox":[70,450,1100,128]}
+{"kind":"textbox","id":"sh/by9kjqp0","slide":2,"text":"Kernaussage","textPreview":"Kernaussage","textChars":11,"textLines":1,"bbox":[96,470,180,26]}
+{"kind":"textbox","id":"sh/k321gvqx","slide":2,"text":"Randbedingungen erzeugen Quellen. Erst die gekoppelte Physik bestimmt, wo Wasser entsteht, wächst, verdampft oder den Kanal erreicht.","textPreview":"Randbedingungen erzeugen Quellen. Erst die gekoppelte Physik bestimmt, wo Wasser entsteht, wächst, verdampft oder den Kanal erreicht.","textChars":133,"textLines":1,"bbox":[96,506,1010,56]}
+{"kind":"notes","id":"nt/nap6w8","slide":2,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/0ad854","slide":3,"title":"Randbedingungen legen Wasser und Wärme räumlich eindeutig fest","textShapes":18}
+{"kind":"textbox","id":"sh/0bqlknex","slide":3,"text":"Randbedingungen legen Wasser und Wärme räumlich eindeutig fest","textPreview":"Randbedingungen legen Wasser und Wärme räumlich eindeutig fest","textChars":62,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/zahkrixc","slide":3,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/yp8jidwr","slide":3,"text":"GDL-Zweiphasentransport  |  3/10","textPreview":"GDL-Zweiphasentransport  |  3/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"shape","id":"sh/9gj2xsfe","slide":3,"bbox":[76,155,450,390]}
+{"kind":"textbox","id":"sh/8falonet","slide":3,"text":"Kanal–Steg–GDL-Schnitt","textPreview":"Kanal–Steg–GDL-Schnitt","textChars":22,"textLines":1,"bbox":[100,178,300,26]}
+{"kind":"shape","id":"sh/ne1kvix8","slide":3,"bbox":[132,345,315,135]}
+{"kind":"shape","id":"sh/md83mxwn","slide":3,"bbox":[132,270,162,75]}
+{"kind":"shape","id":"sh/xkj21cfa","slide":3,"bbox":[294,270,153,75]}
+{"kind":"textbox","id":"sh/wjals7ep","slide":3,"text":"Kanal","textPreview":"Kanal","textChars":5,"textLines":1,"bbox":[172,298,85,20]}
+{"kind":"textbox","id":"sh/a94radkz","slide":3,"text":"Steg","textPreview":"Steg","textChars":4,"textLines":1,"bbox":[329,298,85,20]}
+{"kind":"textbox","id":"sh/bad8jilk","slide":3,"text":"GDL","textPreview":"GDL","textChars":3,"textLines":1,"bbox":[260,398,62,22]}
+{"kind":"textbox","id":"sh/wb69cn2p","slide":3,"text":"CL/GDL","textPreview":"CL/GDL","textChars":6,"textLines":1,"bbox":[258,493,80,20]}
+{"kind":"textbox","id":"sh/xwfqls3a","slide":3,"text":"j/(2F)","textPreview":"j/(2F)","textChars":6,"textLines":1,"bbox":[150,525,90,22]}
+{"kind":"textbox","id":"sh/yxorexkv","slide":3,"text":"j·η","textPreview":"j·η","textChars":3,"textLines":1,"bbox":[350,525,70,22]}
+{"kind":"textbox","id":"sh/jyx8n2lg","slide":3,"text":"CL/GDL-Unterseite","textPreview":"CL/GDL-Unterseite","textChars":17,"textLines":1,"bbox":[600,155,450,28]}
+{"kind":"textbox","id":"sh/kz69gn21","slide":3,"text":"• H₂O-Quellfluss: ṅ″H₂O = j / (2F)","textPreview":"• H₂O-Quellfluss: ṅ″H₂O = j / (2F)","textChars":35,"textLines":1,"bbox":[600,202,560,34]}
+{"kind":"textbox","id":"sh/l0fqps3m","slide":3,"text":"• Wärmequellfluss: q̇″irr = j·η","textPreview":"• Wärmequellfluss: q̇″irr = j·η","textChars":31,"textLines":1,"bbox":[600,246,560,34]}
+{"kind":"textbox","id":"sh/e1k72tkr","slide":3,"text":"Kanaloberseite","textPreview":"Kanaloberseite","textChars":14,"textLines":1,"bbox":[600,315,420,28]}
+{"kind":"textbox","id":"sh/z2t8bylc","slide":3,"text":"• RHch oder pH₂O,ch; später Stoffübergang","textPreview":"• RHch oder pH₂O,ch; später Stoffübergang","textChars":41,"textLines":1,"bbox":[600,362,560,34]}
+{"kind":"textbox","id":"sh/369oju14","slide":3,"text":"• Tch oder Wärmeübergang zum Kanalgas","textPreview":"• Tch oder Wärmeübergang zum Kanalgas","textChars":37,"textLines":1,"bbox":[600,406,560,34]}
+{"kind":"textbox","id":"sh/2l0nap0j","slide":3,"text":"Steg und Seiten","textPreview":"Steg und Seiten","textChars":15,"textLines":1,"bbox":[600,470,420,28]}
+{"kind":"textbox","id":"sh/p8r6l4ju","slide":3,"text":"• Steg: kein H₂O-Strom; thermischer Kontakt zur Platte","textPreview":"• Steg: kein H₂O-Strom; thermischer Kontakt zur Platte","textChars":54,"textLines":1,"bbox":[600,517,570,34]}
+{"kind":"textbox","id":"sh/47i5czip","slide":3,"text":"• Seiten: Symmetrie / Nullfluss","textPreview":"• Seiten: Symmetrie / Nullfluss","textChars":31,"textLines":1,"bbox":[600,561,570,34]}
+{"kind":"notes","id":"nt/0ad854","slide":3,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/s8y8lw","slide":4,"title":"OpenPNM löst Bausteine; die Kopplungsphysik ist neu","textShapes":31}
+{"kind":"textbox","id":"sh/faxwfato","slide":4,"text":"OpenPNM löst Bausteine; die Kopplungsphysik ist neu","textPreview":"OpenPNM löst Bausteine; die Kopplungsphysik ist neu","textChars":51,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/gb6dofut","slide":4,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/hcfehkbe","slide":4,"text":"GDL-Zweiphasentransport  |  4/10","textPreview":"GDL-Zweiphasentransport  |  4/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"textbox","id":"sh/2dovq5cz","slide":4,"text":"Physik","textPreview":"Physik","textChars":6,"textLines":1,"bbox":[70,145,270,24]}
+{"kind":"shape","id":"sh/3ehwjatk","slide":4,"bbox":[70,175,260,2]}
+{"kind":"textbox","id":"sh/4zqdsfu5","slide":4,"text":"Paper","textPreview":"Paper","textChars":5,"textLines":1,"bbox":[350,145,150,24]}
+{"kind":"shape","id":"sh/p0zelkbq","slide":4,"bbox":[350,175,140,2]}
+{"kind":"textbox","id":"sh/ih4velcv","slide":4,"text":"OpenPNM","textPreview":"OpenPNM","textChars":7,"textLines":1,"bbox":[530,145,285,24]}
+{"kind":"shape","id":"sh/jidw7qdg","slide":4,"bbox":[530,175,275,2]}
+{"kind":"textbox","id":"sh/ru50zepc","slide":4,"text":"Status","textPreview":"Status","textChars":6,"textLines":1,"bbox":[825,145,300,24]}
+{"kind":"shape","id":"sh/qtwj698r","slide":4,"bbox":[825,175,290,2]}
+{"kind":"shape","id":"sh/dw7i1o7i","slide":4,"bbox":[64,189,1135,49]}
+{"kind":"textbox","id":"sh/cve18jqx","slide":4,"text":"Dampftransport","textPreview":"Dampftransport","textChars":14,"textLines":1,"bbox":[70,195,270,30]}
+{"kind":"textbox","id":"sh/3650vupg","slide":4,"text":"(1)–(3)","textPreview":"(1)–(3)","textChars":7,"textLines":1,"bbox":[350,195,150,30]}
+{"kind":"textbox","id":"sh/25wz2p8v","slide":4,"text":"FickianDiffusion","textPreview":"FickianDiffusion","textChars":16,"textLines":1,"bbox":[530,195,285,30]}
+{"kind":"textbox","id":"sh/psnix47m","slide":4,"text":"vorhanden","textPreview":"vorhanden","textChars":9,"textLines":1,"bbox":[825,195,300,30]}
+{"kind":"shape","id":"sh/4re14zq1","slide":4,"bbox":[64,249,1135,49]}
+{"kind":"textbox","id":"sh/f2l0rup4","slide":4,"text":"Kapillare Invasion","textPreview":"Kapillare Invasion","textChars":18,"textLines":1,"bbox":[70,255,270,30]}
+{"kind":"textbox","id":"sh/u1czyp8z","slide":4,"text":"(9)","textPreview":"(9)","textChars":3,"textLines":1,"bbox":[350,255,150,30]}
+{"kind":"textbox","id":"sh/yxcjapsr","slide":4,"text":"InvasionPercolation + Meniskus","textPreview":"InvasionPercolation + Meniskus","textChars":30,"textLines":1,"bbox":[530,255,285,30]}
+{"kind":"textbox","id":"sh/jylkju9c","slide":4,"text":"vorhanden","textPreview":"vorhanden","textChars":9,"textLines":1,"bbox":[825,255,300,30]}
+{"kind":"shape","id":"sh/kzu1cfah","slide":4,"bbox":[64,309,1135,49]}
+{"kind":"textbox","id":"sh/l032lkr2","slide":4,"text":"Wärmeleitung","textPreview":"Wärmeleitung","textChars":12,"textLines":1,"bbox":[70,315,270,30]}
+{"kind":"textbox","id":"sh/61cjepsn","slide":4,"text":"(14)","textPreview":"(14)","textChars":4,"textLines":1,"bbox":[350,315,150,30]}
+{"kind":"textbox","id":"sh/72lknu98","slide":4,"text":"FourierConduction","textPreview":"FourierConduction","textChars":17,"textLines":1,"bbox":[530,315,285,30]}
+{"kind":"textbox","id":"sh/s3u1gzat","slide":4,"text":"verfügbar","textPreview":"verfügbar","textChars":9,"textLines":1,"bbox":[825,315,300,30]}
+{"kind":"shape","id":"sh/t432p4re","slide":4,"bbox":[64,369,1135,49]}
+{"kind":"textbox","id":"sh/u5wji9sz","slide":4,"text":"Energiebilanz + latent","textPreview":"Energiebilanz + latent","textChars":22,"textLines":1,"bbox":[70,375,270,30]}
+{"kind":"textbox","id":"sh/fq5kre94","slide":4,"text":"(15)","textPreview":"(15)","textChars":4,"textLines":1,"bbox":[350,375,150,30]}
+{"kind":"textbox","id":"sh/pwruxsfy","slide":4,"text":"Wärmesolver + Quellen","textPreview":"Wärmesolver + Quellen","textChars":21,"textLines":1,"bbox":[530,375,285,30]}
+{"kind":"textbox","id":"sh/ovid4nyd","slide":4,"text":"neu koppeln","textPreview":"neu koppeln","textChars":11,"textLines":1,"bbox":[825,375,300,30]}
+{"kind":"shape","id":"sh/3a9cv2xs","slide":4,"bbox":[64,429,1135,49]}
+{"kind":"textbox","id":"sh/29gv2xg7","slide":4,"text":"Phasenwechsel / Cluster","textPreview":"Phasenwechsel / Cluster","textChars":23,"textLines":1,"bbox":[70,435,270,30]}
+{"kind":"textbox","id":"sh/d0re1cfu","slide":4,"text":"(16)–(19)","textPreview":"(16)–(19)","textChars":9,"textLines":1,"bbox":[350,435,150,30]}
+{"kind":"textbox","id":"sh/czid87y9","slide":4,"text":"kein fertiger PEMFC-Algorithmus","textPreview":"kein fertiger PEMFC-Algorithmus","textChars":31,"textLines":1,"bbox":[530,435,285,30]}
+{"kind":"textbox","id":"sh/by9wz2xo","slide":4,"text":"neu","textPreview":"neu","textChars":3,"textLines":1,"bbox":[825,435,300,30]}
+{"kind":"shape","id":"sh/qx0v6xg3","slide":4,"bbox":[64,489,1135,49]}
+{"kind":"textbox","id":"sh/l4be5cfq","slide":4,"text":"Strom-Spannung (optional)","textPreview":"Strom-Spannung (optional)","textChars":25,"textLines":1,"bbox":[70,495,270,30]}
+{"kind":"textbox","id":"sh/032dc7yl","slide":4,"text":"(4)–(8), (10)–(13)","textPreview":"(4)–(8), (10)–(13)","textChars":18,"textLines":1,"bbox":[350,495,150,30]}
+{"kind":"textbox","id":"sh/wzmx4bit","slide":4,"text":"OhmicConduction teilweise","textPreview":"OhmicConduction teilweise","textChars":25,"textLines":1,"bbox":[530,495,285,30]}
+{"kind":"textbox","id":"sh/x0fyxgzy","slide":4,"text":"später","textPreview":"später","textChars":6,"textLines":1,"bbox":[825,495,300,30]}
+{"kind":"textbox","id":"sh/ax4f2l0n","slide":4,"text":"Warum diese Trennung? OpenPNM löst Transport auf einem Netz; die physikalische Rückkopplung zwischen Wärme, Phase und Cluster muss projektspezifisch ergänzt werden.","textPreview":"Warum diese Trennung? OpenPNM löst Transport auf einem Netz; die physikalische Rückkopplung zwischen Wärme, Phase und Cluster muss projek...","textChars":164,"textLines":1,"bbox":[70,584,1120,46]}
+{"kind":"notes","id":"nt/s8y8lw","slide":4,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/97u8m7","slide":5,"title":"Warum diese Reihenfolge physikalisch zwingend ist","textShapes":14}
+{"kind":"textbox","id":"sh/9svqh0rm","slide":5,"text":"Warum diese Reihenfolge physikalisch zwingend ist","textPreview":"Warum diese Reihenfolge physikalisch zwingend ist","textChars":49,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/mpk7mlsb","slide":5,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/7qt8fq9w","slide":5,"text":"GDL-Zweiphasentransport  |  5/10","textPreview":"GDL-Zweiphasentransport  |  5/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"shape","id":"sh/kn2pkva5","slide":5,"bbox":[80,265,180,115]}
+{"kind":"shape","id":"sh/lobqd0rq","slide":5,"bbox":[304,265,180,115]}
+{"kind":"shape","id":"sh/ylk7ilsz","slide":5,"bbox":[528,265,180,115]}
+{"kind":"shape","id":"sh/zmt8bq9k","slide":5,"bbox":[752,265,180,115]}
+{"kind":"shape","id":"sh/cjipgba9","slide":5,"bbox":[976,265,180,115]}
+{"kind":"textbox","id":"sh/xkb69gre","slide":5,"text":"j, η","textPreview":"j, η","textChars":4,"textLines":1,"bbox":[96,286,148,28]}
+{"kind":"textbox","id":"sh/9szat4zu","slide":5,"text":"vorgegebene Quellen","textPreview":"vorgegebene Quellen","textChars":19,"textLines":1,"bbox":[96,325,148,34]}
+{"kind":"textbox","id":"sh/8rq90jy9","slide":5,"text":"Dampf + Wärme","textPreview":"Dampf + Wärme","textChars":13,"textLines":1,"bbox":[320,286,148,28]}
+{"kind":"textbox","id":"sh/nqhsreho","slide":5,"text":"Felder cH₂O und T","textPreview":"Felder cH₂O und T","textChars":17,"textLines":1,"bbox":[320,325,148,34]}
+{"kind":"textbox","id":"sh/mp8ry9g3","slide":5,"text":"RH(T,c)","textPreview":"RH(T,c)","textChars":7,"textLines":1,"bbox":[544,286,148,28]}
+{"kind":"textbox","id":"sh/lozap4zy","slide":5,"text":"lokale Übersättigung","textPreview":"lokale Übersättigung","textChars":20,"textLines":1,"bbox":[544,325,148,34]}
+{"kind":"textbox","id":"sh/0n69wzyd","slide":5,"text":"Phasenwechsel","textPreview":"Phasenwechsel","textChars":13,"textLines":1,"bbox":[768,286,148,28]}
+{"kind":"textbox","id":"sh/zmxsnuhs","slide":5,"text":"ṅpc und latente Wärme","textPreview":"ṅpc und latente Wärme","textChars":22,"textLines":1,"bbox":[768,325,148,34]}
+{"kind":"textbox","id":"sh/y1orupg7","slide":5,"text":"Cluster/IP","textPreview":"Cluster/IP","textChars":10,"textLines":1,"bbox":[992,286,148,28]}
+{"kind":"textbox","id":"sh/d0falkzm","slide":5,"text":"Sättigung und Wasserpfade","textPreview":"Sättigung und Wasserpfade","textChars":25,"textLines":1,"bbox":[992,325,148,34]}
+{"kind":"shape","id":"sh/cz69szy1","slide":5,"bbox":[266,310,42,22]}
+{"kind":"shape","id":"sh/43a98z6x","slide":5,"bbox":[490,310,42,22]}
+{"kind":"shape","id":"sh/p4ja147i","slide":5,"bbox":[714,310,42,22]}
+{"kind":"shape","id":"sh/218r6p8r","slide":5,"bbox":[938,310,42,22]}
+{"kind":"textbox","id":"sh/321szupc","slide":5,"text":"Erst wenn Dampftransport und Wärmefeld stimmen, ist eine Entscheidung über Kondensation physikalisch begründet. Erst danach darf IP die Wassergeometrie ändern.","textPreview":"Erst wenn Dampftransport und Wärmefeld stimmen, ist eine Entscheidung über Kondensation physikalisch begründet. Erst danach darf IP die W...","textChars":159,"textLines":1,"bbox":[120,470,1030,52]}
+{"kind":"shape","id":"sh/gfq94fq1","slide":5,"bbox":[250,570,780,42]}
+{"kind":"textbox","id":"sh/hgzaxk7m","slide":5,"text":"Reihenfolge verhindert: künstliche Wasserplatzierung ohne lokale thermodynamische Ursache","textPreview":"Reihenfolge verhindert: künstliche Wasserplatzierung ohne lokale thermodynamische Ursache","textChars":89,"textLines":1,"bbox":[270,581,740,20]}
+{"kind":"notes","id":"nt/97u8m7","slide":5,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/xlpit2","slide":6,"title":"Phase A: Quellen, trockene Felder und Temperatur verifizieren","textShapes":16}
+{"kind":"textbox","id":"sh/dcvutcn6","slide":6,"text":"Phase A: Quellen, trockene Felder und Temperatur verifizieren","textPreview":"Phase A: Quellen, trockene Felder und Temperatur verifizieren","textChars":61,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/q9kbyhof","slide":6,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/batcr250","slide":6,"text":"GDL-Zweiphasentransport  |  6/10","textPreview":"GDL-Zweiphasentransport  |  6/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"shape","id":"sh/o72tw769","slide":6,"bbox":[70,150,535,112]}
+{"kind":"textbox","id":"sh/p8bupcnu","slide":6,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[84,165,34,34]}
+{"kind":"textbox","id":"sh/2lkbuxoj","slide":6,"text":"Referenzgeometrie","textPreview":"Referenzgeometrie","textChars":17,"textLines":1,"bbox":[128,166,463,28]}
+{"kind":"textbox","id":"sh/36tcn254","slide":6,"text":"Künstliche, materialkalibrierte Kanal–Steg–GDL. Sie erlaubt schnelle, reproduzierbare Tests.","textPreview":"Künstliche, materialkalibrierte Kanal–Steg–GDL. Sie erlaubt schnelle, reproduzierbare Tests.","textChars":92,"textLines":1,"bbox":[128,200,461,48]}
+{"kind":"shape","id":"sh/836t8rmt","slide":6,"bbox":[675,150,535,112]}
+{"kind":"textbox","id":"sh/94fu1wne","slide":6,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[689,165,34,34]}
+{"kind":"textbox","id":"sh/5w3utwbm","slide":6,"text":"Trockener H₂O-Transport","textPreview":"Trockener H₂O-Transport","textChars":23,"textLines":1,"bbox":[733,166,463,28]}
+{"kind":"textbox","id":"sh/4vut0ru1","slide":6,"text":"FickianDiffusion mit j/(2F)-Quelle. Prüft die Wasserbilanz ohne Phasenwechsel.","textPreview":"FickianDiffusion mit j/(2F)-Quelle. Prüft die Wasserbilanz ohne Phasenwechsel.","textChars":78,"textLines":1,"bbox":[733,200,461,48]}
+{"kind":"shape","id":"sh/3ulcrmtg","slide":6,"bbox":[70,310,535,112]}
+{"kind":"textbox","id":"sh/itcbyhcv","slide":6,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[84,325,34,34]}
+{"kind":"textbox","id":"sh/hsjupcba","slide":6,"text":"Feststoff-Wärmenetz","textPreview":"Feststoff-Wärmenetz","textChars":19,"textLines":1,"bbox":[128,326,463,28]}
+{"kind":"textbox","id":"sh/gratwrup","slide":6,"text":"FourierConduction plus Dualnetz. Erst damit entsteht ein physikalisches Kanal–Steg-T-Feld.","textPreview":"FourierConduction plus Dualnetz. Erst damit entsteht ein physikalisches Kanal–Steg-T-Feld.","textChars":90,"textLines":1,"bbox":[128,360,461,48]}
+{"kind":"shape","id":"sh/vq1cnmdk","slide":6,"bbox":[675,310,535,112]}
+{"kind":"textbox","id":"sh/upsbuhcz","slide":6,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[689,325,34,34]}
+{"kind":"textbox","id":"sh/1onu1gbu","slide":6,"text":"RH aus T und cH₂O","textPreview":"RH aus T und cH₂O","textChars":17,"textLines":1,"bbox":[733,326,463,28]}
+{"kind":"textbox","id":"sh/0ned8bu9","slide":6,"text":"c_sat(T) und RH = pH₂O/p_sat(T). Liefert die Bedingung für Kondensation.","textPreview":"c_sat(T) und RH = pH₂O/p_sat(T). Liefert die Bedingung für Kondensation.","textChars":72,"textLines":1,"bbox":[733,360,461,48]}
+{"kind":"shape","id":"sh/0rmx4f25","slide":6,"bbox":[70,510,1140,82]}
+{"kind":"textbox","id":"sh/lsvexkjq","slide":6,"text":"Warum Phase A zuerst?","textPreview":"Warum Phase A zuerst?","textChars":21,"textLines":1,"bbox":[95,527,230,25]}
+{"kind":"textbox","id":"sh/yp4v2pkf","slide":6,"text":"Sie isoliert transport- und temperaturbedingte Fehler. Ohne diese Basis lässt sich eine Wasserkarte nicht als Phasenwechsel-Ergebnis interpretieren.","textPreview":"Sie isoliert transport- und temperaturbedingte Fehler. Ohne diese Basis lässt sich eine Wasserkarte nicht als Phasenwechsel-Ergebnis inte...","textChars":148,"textLines":1,"bbox":[325,526,845,40]}
+{"kind":"notes","id":"nt/xlpit2","slide":6,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/a8vgyd","slide":7,"title":"Phase B erzeugt die Wasserverteilung","textShapes":16}
+{"kind":"textbox","id":"sh/reh0rydk","slide":7,"text":"Phase B erzeugt die Wasserverteilung","textPreview":"Phase B erzeugt die Wasserverteilung","textChars":36,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/sfq1k3up","slide":7,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/dgjitova","slide":7,"text":"GDL-Zweiphasentransport  |  7/10","textPreview":"GDL-Zweiphasentransport  |  7/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"shape","id":"sh/i98ze9cn","slide":7,"bbox":[70,150,535,112]}
+{"kind":"textbox","id":"sh/3ah0ned8","slide":7,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[84,165,34,34]}
+{"kind":"textbox","id":"sh/4bq1gjut","slide":7,"text":"Nukleation und Grenzflächenfluss","textPreview":"Nukleation und Grenzflächenfluss","textChars":32,"textLines":1,"bbox":[128,166,463,28]}
+{"kind":"textbox","id":"sh/5czipove","slide":7,"text":"Bei RH > 1 kondensieren; an Flüssigkeitsgrenzen gilt Sättigung. Latente Wärme wird zurückgeführt.","textPreview":"Bei RH > 1 kondensieren; an Flüssigkeitsgrenzen gilt Sättigung. Latente Wärme wird zurückgeführt.","textChars":97,"textLines":1,"bbox":[128,200,461,48]}
+{"kind":"shape","id":"sh/uloza9cr","slide":7,"bbox":[675,150,535,112]}
+{"kind":"textbox","id":"sh/vmx0jedc","slide":7,"text":"6","textPreview":"6","textChars":1,"textLines":1,"bbox":[689,165,34,34]}
+{"kind":"textbox","id":"sh/zm14jqtk","slide":7,"text":"Reversible Wassercluster","textPreview":"Reversible Wassercluster","textChars":24,"textLines":1,"bbox":[733,166,463,28]}
+{"kind":"textbox","id":"sh/els3qlcz","slide":7,"text":"Clusterbilanz steuert IP-Wachstum oder Rückbildung. Wasser wird nicht nur künstlich platziert.","textPreview":"Clusterbilanz steuert IP-Wachstum oder Rückbildung. Wasser wird nicht nur künstlich platziert.","textChars":94,"textLines":1,"bbox":[733,200,461,48]}
+{"kind":"shape","id":"sh/1o3ml0ba","slide":7,"bbox":[70,310,535,112]}
+{"kind":"textbox","id":"sh/0na5svu5","slide":7,"text":"7","textPreview":"7","textChars":1,"textLines":1,"bbox":[84,325,34,34]}
+{"kind":"textbox","id":"sh/nql4natg","slide":7,"text":"Gekoppelte Pseudozeit","textPreview":"Gekoppelte Pseudozeit","textChars":21,"textLines":1,"bbox":[128,326,463,28]}
+{"kind":"textbox","id":"sh/mpcnu5cv","slide":7,"text":"Dampf → Wärme → RH → Phase → Cluster bis Wasser-, Energie- und Feldkonvergenz.","textPreview":"Dampf → Wärme → RH → Phase → Cluster bis Wasser-, Energie- und Feldkonvergenz.","textChars":78,"textLines":1,"bbox":[128,360,461,48]}
+{"kind":"shape","id":"sh/9c3mp0bm","slide":7,"bbox":[675,310,535,112]}
+{"kind":"textbox","id":"sh/oru5wvu1","slide":7,"text":"8","textPreview":"8","textChars":1,"textLines":1,"bbox":[689,325,34,34]}
+{"kind":"textbox","id":"sh/3uh4b6dc","slide":7,"text":"Verifikation und Validierung","textPreview":"Verifikation und Validierung","textChars":28,"textLines":1,"bbox":[733,326,463,28]}
+{"kind":"textbox","id":"sh/it83i1cr","slide":7,"text":"Analytische Fälle, Netzverfeinerung, Symmetrie und später XRM-Vergleich.","textPreview":"Analytische Fälle, Netzverfeinerung, Symmetrie und später XRM-Vergleich.","textChars":72,"textLines":1,"bbox":[733,360,461,48]}
+{"kind":"shape","id":"sh/69g7q9wf","slide":7,"bbox":[70,510,1140,82]}
+{"kind":"textbox","id":"sh/7apozed0","slide":7,"text":"Ergebnis nach Phase B","textPreview":"Ergebnis nach Phase B","textChars":21,"textLines":1,"bbox":[95,527,250,25]}
+{"kind":"textbox","id":"sh/8bypsje5","slide":7,"text":"S(x,y,z), Wassercluster, Durchbruch und Kanal–Steg-Unterschied sind dann Konsequenzen der gekoppelten Physik.","textPreview":"S(x,y,z), Wassercluster, Durchbruch und Kanal–Steg-Unterschied sind dann Konsequenzen der gekoppelten Physik.","textChars":109,"textLines":1,"bbox":[345,526,810,40]}
+{"kind":"notes","id":"nt/a8vgyd","slide":7,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/8qaap0","slide":8,"title":"Sechs Plots und fünf Kriterien prüfen jedes Modellstadium","textShapes":16}
+{"kind":"textbox","id":"sh/pw3i1or6","slide":8,"text":"Sechs Plots und fünf Kriterien prüfen jedes Modellstadium","textPreview":"Sechs Plots und fünf Kriterien prüfen jedes Modellstadium","textChars":57,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/2tczq9sf","slide":8,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/3ul0ze90","slide":8,"text":"GDL-Zweiphasentransport  |  8/10","textPreview":"GDL-Zweiphasentransport  |  8/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"textbox","id":"sh/cju1wjah","slide":8,"text":"Messbare Kriterien","textPreview":"Messbare Kriterien","textChars":18,"textLines":1,"bbox":[82,145,350,28]}
+{"kind":"textbox","id":"sh/dk3i5or2","slide":8,"text":"Wichtigste Plots","textPreview":"Wichtigste Plots","textChars":16,"textLines":1,"bbox":[660,145,350,28]}
+{"kind":"shape","id":"sh/qxcjutsb","slide":8,"bbox":[82,195,440,50]}
+{"kind":"textbox","id":"sh/byl03e9w","slide":8,"text":"K1 Wasserbilanz","textPreview":"K1 Wasserbilanz","textChars":15,"textLines":1,"bbox":[105,208,390,25]}
+{"kind":"shape","id":"sh/0ne103at","slide":8,"bbox":[82,262,440,50]}
+{"kind":"textbox","id":"sh/loni98ry","slide":8,"text":"K2 Energiebilanz","textPreview":"K2 Energiebilanz","textChars":16,"textLines":1,"bbox":[105,275,390,25]}
+{"kind":"shape","id":"sh/h8va107q","slide":8,"bbox":[82,329,440,50]}
+{"kind":"textbox","id":"sh/g7m9sv65","slide":8,"text":"K3 Lokale Grenzen","textPreview":"K3 Lokale Grenzen","textChars":17,"textLines":1,"bbox":[105,342,390,25]}
+{"kind":"shape","id":"sh/v6dszqpk","slide":8,"bbox":[82,396,440,50]}
+{"kind":"textbox","id":"sh/u5krq58z","slide":8,"text":"K4 Analytische Fälle","textPreview":"K4 Analytische Fälle","textChars":20,"textLines":1,"bbox":[105,409,390,25]}
+{"kind":"shape","id":"sh/5wva5k7m","slide":8,"bbox":[82,463,440,50]}
+{"kind":"textbox","id":"sh/4vm9wf61","slide":8,"text":"K5 Robustheit","textPreview":"K5 Robustheit","textChars":13,"textLines":1,"bbox":[105,476,390,25]}
+{"kind":"shape","id":"sh/3uds3apg","slide":8,"bbox":[660,195,470,42]}
+{"kind":"textbox","id":"sh/it4ru5ob","slide":8,"text":"P1 Sättigung / Cluster","textPreview":"P1 Sättigung / Cluster","textChars":22,"textLines":1,"bbox":[683,205,420,22]}
+{"kind":"shape","id":"sh/l0bqtg7i","slide":8,"bbox":[660,251,470,42]}
+{"kind":"textbox","id":"sh/kz29kbqx","slide":8,"text":"P2 Temperaturfeld","textPreview":"P2 Temperaturfeld","textChars":17,"textLines":1,"bbox":[683,261,420,22]}
+{"kind":"shape","id":"sh/cjm90byt","slide":8,"bbox":[660,307,470,42]}
+{"kind":"textbox","id":"sh/xkfa9gfe","slide":8,"text":"P3 RH mit RH = 1","textPreview":"P3 RH mit RH = 1","textChars":16,"textLines":1,"bbox":[683,317,420,22]}
+{"kind":"shape","id":"sh/ah4rylgn","slide":8,"bbox":[660,363,470,42]}
+{"kind":"textbox","id":"sh/bids7qx8","slide":8,"text":"P4 Phasenwechselrate","textPreview":"P4 Phasenwechselrate","textChars":20,"textLines":1,"bbox":[683,373,420,22]}
+{"kind":"shape","id":"sh/kn694vyp","slide":8,"bbox":[660,419,470,42]}
+{"kind":"textbox","id":"sh/lofad0fa","slide":8,"text":"P5 z-Profile Kanal/Steg","textPreview":"P5 z-Profile Kanal/Steg","textChars":23,"textLines":1,"bbox":[683,429,420,22]}
+{"kind":"shape","id":"sh/ylor2lgz","slide":8,"bbox":[660,475,470,42]}
+{"kind":"textbox","id":"sh/zmxsbqx4","slide":8,"text":"P6 Bilanz + Konvergenz","textPreview":"P6 Bilanz + Konvergenz","textChars":22,"textLines":1,"bbox":[683,485,420,22]}
+{"kind":"textbox","id":"sh/8bqt8vy1","slide":8,"text":"Zuordnung: K1 ↔ P6; K2 ↔ P2/P6; K3 ↔ P1–P4; K4 ↔ P2/P3/P6; K5 ↔ P1/P5/P6.","textPreview":"Zuordnung: K1 ↔ P6; K2 ↔ P2/P6; K3 ↔ P1–P4; K4 ↔ P2/P3/P6; K5 ↔ P1/P5/P6.","textChars":73,"textLines":1,"bbox":[82,572,1060,34]}
+{"kind":"notes","id":"nt/8qaap0","slide":8,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/nbon6z","slide":9,"title":"Der Schnellmodus prüft die Basis – und zeigt ihre Grenzen","textShapes":10}
+{"kind":"textbox","id":"sh/50z6h8rm","slide":9,"text":"Der Schnellmodus prüft die Basis – und zeigt ihre Grenzen","textPreview":"Der Schnellmodus prüft die Basis – und zeigt ihre Grenzen","textChars":57,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/ixo76t8b","slide":9,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/jyxofy9w","slide":9,"text":"GDL-Zweiphasentransport  |  9/10","textPreview":"GDL-Zweiphasentransport  |  9/10","textChars":32,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"textbox","id":"sh/doz6l8ry","slide":9,"text":"Bereits verfügbar","textPreview":"Bereits verfügbar","textChars":17,"textLines":1,"bbox":[750,145,370,28]}
+{"kind":"textbox","id":"sh/6187ad87","slide":9,"text":"• OpenPNM-Fick-Dampftransport","textPreview":"• OpenPNM-Fick-Dampftransport","textChars":29,"textLines":1,"bbox":[750,195,410,34]}
+{"kind":"textbox","id":"sh/r2hoji9s","slide":9,"text":"• Wasserbilanz im Schnelllauf","textPreview":"• Wasserbilanz im Schnelllauf","textChars":29,"textLines":1,"bbox":[750,240,410,34]}
+{"kind":"textbox","id":"sh/87m50jq9","slide":9,"text":"• P1–P6 als kompakte Diagnose","textPreview":"• P1–P6 als kompakte Diagnose","textChars":29,"textLines":1,"bbox":[750,285,410,34]}
+{"kind":"textbox","id":"sh/9sf69ore","slide":9,"text":"Noch keine physikalische Endaussage","textPreview":"Noch keine physikalische Endaussage","textChars":35,"textLines":1,"bbox":[750,365,430,28]}
+{"kind":"textbox","id":"sh/503uh0ja","slide":9,"text":"• Temperatur ist noch uniform","textPreview":"• Temperatur ist noch uniform","textChars":29,"textLines":1,"bbox":[750,415,420,34]}
+{"kind":"textbox","id":"sh/4zudov25","slide":9,"text":"• Keine latente Wärme-Kopplung","textPreview":"• Keine latente Wärme-Kopplung","textChars":30,"textLines":1,"bbox":[750,460,420,34]}
+{"kind":"textbox","id":"sh/jy1cfa1k","slide":9,"text":"• Wasserkarte noch nicht phasenwechselgekoppelt","textPreview":"• Wasserkarte noch nicht phasenwechselgekoppelt","textChars":47,"textLines":1,"bbox":[750,505,440,34]}
+{"kind":"image","id":"im/d8ryx0rm","slide":9,"name":"","geometry":"rect","alt":"Aktuelle schnelle Felddiagnostik für Sättigung, Temperatur, relative Feuchte und Phasenwechselrate","bbox":[60,135,635,440]}
+{"kind":"notes","id":"nt/nbon6z","slide":9,"text":"[Sources]\n[Sources]\nProject output: fast_diagnostics_fields_yz.png from current manual reference case.\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}
+{"kind":"slide","id":"sl/moethz","slide":10,"title":"Nächste Entscheidung: Phase A abschließen, dann Phase B aufbauen","textShapes":9}
+{"kind":"textbox","id":"sh/vul4nilo","slide":10,"text":"Nächste Entscheidung: Phase A abschließen, dann Phase B aufbauen","textPreview":"Nächste Entscheidung: Phase A abschließen, dann Phase B aufbauen","textChars":64,"textLines":1,"bbox":[56,34,1050,54]}
+{"kind":"shape","id":"sh/gvu5gnm9","slide":10,"bbox":[56,101,1168,2]}
+{"kind":"textbox","id":"sh/hw3mps3u","slide":10,"text":"GDL-Zweiphasentransport  |  10/10","textPreview":"GDL-Zweiphasentransport  |  10/10","textChars":33,"textLines":1,"bbox":[1035,668,190,20]}
+{"kind":"shape","id":"sh/6ps3ad47","slide":10,"bbox":[70,145,1140,116]}
+{"kind":"textbox","id":"sh/7q14jils","slide":10,"text":"1. Entscheidung","textPreview":"1. Entscheidung","textChars":15,"textLines":1,"bbox":[98,168,180,26]}
+{"kind":"textbox","id":"sh/8ra5c3mx","slide":10,"text":"Künstliche, materialkalibrierte Referenzgeometrie als verbindlichen Benchmark einfrieren.","textPreview":"Künstliche, materialkalibrierte Referenzgeometrie als verbindlichen Benchmark einfrieren.","textChars":89,"textLines":1,"bbox":[300,167,850,38]}
+{"kind":"shape","id":"sh/tsjml83i","slide":10,"bbox":[70,290,1140,116]}
+{"kind":"textbox","id":"sh/qlwnmx4b","slide":10,"text":"2. Umsetzung","textPreview":"2. Umsetzung","textChars":12,"textLines":1,"bbox":[98,313,180,26]}
+{"kind":"textbox","id":"sh/rm54v2lw","slide":10,"text":"Feststoff-Wärmenetz + temperaturabhängige RH implementieren und gegen K1–K4 prüfen.","textPreview":"Feststoff-Wärmenetz + temperaturabhängige RH implementieren und gegen K1–K4 prüfen.","textChars":83,"textLines":1,"bbox":[300,312,850,38]}
+{"kind":"shape","id":"sh/ju9kvm1s","slide":10,"bbox":[70,435,1140,116]}
+{"kind":"textbox","id":"sh/yt0jmh07","slide":10,"text":"3. Freigabe","textPreview":"3. Freigabe","textChars":11,"textLines":1,"bbox":[98,458,180,26]}
+{"kind":"textbox","id":"sh/lwr2xwjy","slide":10,"text":"Erst nach Bilanz- und Referenztests reversible Phasenwechselcluster und IP-Kopplung aktivieren.","textPreview":"Erst nach Bilanz- und Referenztests reversible Phasenwechselcluster und IP-Kopplung aktivieren.","textChars":95,"textLines":1,"bbox":[300,457,850,38]}
+{"kind":"textbox","id":"sh/kvi1orid","slide":10,"text":"Damit bleibt jeder Modellfortschritt nachvollziehbar, testbar und physikalisch begründet.","textPreview":"Damit bleibt jeder Modellfortschritt nachvollziehbar, testbar und physikalisch begründet.","textChars":89,"textLines":1,"bbox":[130,610,1020,36]}
+{"kind":"notes","id":"nt/moethz","slide":10,"text":"[Sources]\nAghighi & Gostick (2017), Gl. (1)-(19); Projektcode water_transport_pnm / OpenPNM 3.6.1."}

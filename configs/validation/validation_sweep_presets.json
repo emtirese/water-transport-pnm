@@ -1,0 +1,285 @@
+{
+  "presets": [
+    {
+      "preset_name": "internal_B2_three_case_standard",
+      "validation_folder": "track_0_internal_B2_model_comparison",
+      "independent_variables": [
+        "case_id"
+      ],
+      "default_values": {
+        "temperature_k": 353.15,
+        "cell_voltage_v": 0.5
+      },
+      "active_models": [
+        "custom_condensation_weighted",
+        "condensation_nucleated_ip",
+        "openpnm_ip_cl_injection_reference"
+      ],
+      "required_core_plots": [
+        "three_case_B2_phase_change_mass_balance.png",
+        "three_case_B2_phase_change_chain_yz_comparison.png"
+      ],
+      "required_supplementary_plots": [
+        "three_case_B2_custom_vs_ip_selection_stability.png"
+      ],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_0_internal_B2_model_comparison",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "capillary_pc_saturation_standard",
+      "validation_folder": "track_1_Pc_S_curves",
+      "independent_variables": [
+        "capillary_pressure_model",
+        "contact_angle_deg",
+        "surface_tension_n_per_m"
+      ],
+      "default_values": {
+        "contact_angle_deg_values": [
+          80,
+          100,
+          120,
+          140
+        ],
+        "surface_tension_n_per_m_values": [
+          0.062,
+          0.072
+        ],
+        "capillary_pressure_models": [
+          "washburn",
+          "purcell",
+          "sinusoidal_toroidal"
+        ]
+      },
+      "active_models": [
+        "openpnm_ip_cl_injection_reference"
+      ],
+      "required_core_plots": [
+        "pressure_vs_saturation.png",
+        "contact_angle_sensitivity_pressure_vs_saturation.png",
+        "surface_tension_sensitivity_pressure_vs_saturation.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_1_Pc_S_curves",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "relative_diffusivity_saturation_standard",
+      "validation_folder": "track_2_relative_diffusivity_saturation",
+      "independent_variables": [
+        "capillary_pressure_model",
+        "pressure_sequence_point",
+        "throat_blocking_rule",
+        "blocked_throat_transport_model"
+      ],
+      "default_values": {
+        "capillary_pressure_models": [
+          "washburn"
+        ],
+        "pressure_sequence_points": 40,
+        "throat_blocking_rules": [
+          "hybrid"
+        ],
+        "gas_conductance_reduction_factors": [
+          1e-06
+        ],
+        "blocked_throat_transport_models": [
+          "liquid_diffusion_physical"
+        ]
+      },
+      "active_models": [
+        "openpnm_ip_cl_injection_reference"
+      ],
+      "required_core_plots": [
+        "relative_diffusivity_vs_saturation.png",
+        "pressure_vs_saturation.png",
+        "in_plane_liquid_saturation_CL_surface.png",
+        "in_plane_liquid_saturation_top_surface.png",
+        "in_plane_O2_accessibility_CL_surface.png",
+        "in_plane_O2_accessibility_top_surface.png"
+      ],
+      "required_supplementary_plots": [
+        "under_rib_vs_under_channel_saturation.png"
+      ],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_2_relative_diffusivity_saturation",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "visual_water_distribution_standard",
+      "validation_folder": "track_3_visual_water_distribution",
+      "independent_variables": [
+        "selected_saturation_level",
+        "visualization_plane",
+        "geometry_profile"
+      ],
+      "default_values": {
+        "selected_saturation_levels": [
+          0.05,
+          0.1,
+          0.2,
+          0.35
+        ]
+      },
+      "active_models": [
+        "openpnm_ip_cl_injection_reference"
+      ],
+      "required_core_plots": [
+        "liquid_occupancy_yz_or_projection.png",
+        "water_thickness_or_projected_liquid_map.png"
+      ],
+      "required_supplementary_plots": [
+        "wettability_pattern_map.png"
+      ],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_3_visual_water_distribution",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "operating_current_rh_standard",
+      "validation_folder": "track_5_qualitative_phase_change_validation",
+      "independent_variables": [
+        "current_density_a_per_m2",
+        "relative_humidity_cathode"
+      ],
+      "default_values": {
+        "current_density_a_per_m2_values": [
+          0,
+          2500,
+          5000,
+          7500,
+          10000,
+          12500,
+          15000,
+          17500,
+          20000
+        ],
+        "relative_humidity_cathode_values": [
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9,
+          1.0
+        ]
+      },
+      "active_models": [
+        "condensation_nucleated_ip"
+      ],
+      "required_core_plots": [
+        "AghighiGostick2017_phase_change_chain_yz_comparison.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [
+        "condensation_excess_yz.png"
+      ],
+      "output_folder": "outputs/comparison_panels/track_5_qualitative_phase_change_validation",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "two_case_same_current_different_rh",
+      "validation_folder": "track_6_two_case_targeted_checks/two_case_same_current_different_rh",
+      "independent_variables": [
+        "relative_humidity_cathode"
+      ],
+      "default_values": {
+        "current_density_a_per_m2": 20000,
+        "relative_humidity_cathode_values": [
+          0.5,
+          1.0
+        ]
+      },
+      "active_models": [
+        "condensation_nucleated_ip"
+      ],
+      "required_core_plots": [
+        "two_case_mass_balance_comparison.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_6_two_case_targeted_checks/two_case_same_current_different_rh",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "two_case_same_rh_different_current",
+      "validation_folder": "track_6_two_case_targeted_checks/two_case_same_rh_different_current",
+      "independent_variables": [
+        "current_density_a_per_m2"
+      ],
+      "default_values": {
+        "current_density_a_per_m2_values": [
+          2500,
+          20000
+        ],
+        "relative_humidity_cathode": 0.5
+      },
+      "active_models": [
+        "condensation_nucleated_ip"
+      ],
+      "required_core_plots": [
+        "two_case_mass_balance_comparison.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_6_two_case_targeted_checks/two_case_same_rh_different_current",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "two_case_same_operating_point_different_model",
+      "validation_folder": "track_6_two_case_targeted_checks/two_case_same_operating_point_different_model",
+      "independent_variables": [
+        "placement_model"
+      ],
+      "default_values": {
+        "placement_models": [
+          "custom_condensation_weighted",
+          "condensation_nucleated_ip"
+        ],
+        "current_density_a_per_m2": 20000,
+        "relative_humidity_cathode": 0.5,
+        "temperature_k": 353.15,
+        "cell_voltage_v": 0.5
+      },
+      "active_models": [
+        "custom_condensation_weighted",
+        "condensation_nucleated_ip"
+      ],
+      "required_core_plots": [
+        "two_case_o2_diffusivity_comparison.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_6_two_case_targeted_checks/two_case_same_operating_point_different_model",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    },
+    {
+      "preset_name": "two_case_same_model_different_capillary_model",
+      "validation_folder": "track_6_two_case_targeted_checks/two_case_same_model_different_capillary_model",
+      "independent_variables": [
+        "capillary_pressure_model"
+      ],
+      "default_values": {
+        "capillary_pressure_models": [
+          "washburn",
+          "sinusoidal_toroidal"
+        ],
+        "placement_model": "condensation_nucleated_ip",
+        "current_density_a_per_m2": 20000,
+        "relative_humidity_cathode": 0.5,
+        "temperature_k": 353.15,
+        "cell_voltage_v": 0.5
+      },
+      "active_models": [
+        "condensation_nucleated_ip"
+      ],
+      "required_core_plots": [
+        "two_case_liquid_volume_comparison.png"
+      ],
+      "required_supplementary_plots": [],
+      "required_diagnostic_plots": [],
+      "output_folder": "outputs/comparison_panels/track_6_two_case_targeted_checks/two_case_same_model_different_capillary_model",
+      "generated_parameter_table_filename": "generated_parameter_table.csv"
+    }
+  ]
+}

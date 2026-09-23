@@ -1,0 +1,469 @@
+{"kind":"deck","id":"pr/u14m9h","name":"Deck"}
+{"kind":"layout","layoutId":"9942204a-cea2-4659-8955-0fbd2de9933b","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e1cd1ff9-6b0e-4281-863b-bc91beaa7b0b","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/kjnjn2","slide":1,"title":"TECHNICAL EXPLANATION","textShapes":11}
+{"kind":"textbox","id":"sh/t8nmhsny","slide":1,"text":"TECHNICAL EXPLANATION","textPreview":"TECHNICAL EXPLANATION","textChars":21,"textLines":1,"bbox":[68,56,300,20]}
+{"kind":"textbox","id":"sh/65wn6d47","slide":1,"text":"How condensation emerges in the reduced GDL model","textPreview":"How condensation emerges in the reduced GDL model","textChars":49,"textLines":1,"bbox":[68,114,700,144]}
+{"kind":"textbox","id":"sh/7654fi5s","slide":1,"text":"A step-by-step connection from imposed sources and transport fields to nucleation, equilibrium-interface condensation, cluster growth and pseudo-time.","textPreview":"A step-by-step connection from imposed sources and transport fields to nucleation, equilibrium-interface condensation, cluster growth and...","textChars":150,"textLines":1,"bbox":[70,278,620,90]}
+{"kind":"shape","id":"sh/kju543m1","slide":1,"bbox":[760,116,396,430]}
+{"kind":"shape","id":"sh/5k3md8nm","slide":1,"bbox":[796,156,324,74]}
+{"kind":"textbox","id":"sh/yhc32t4b","slide":1,"text":"T field","textPreview":"T field","textChars":7,"textLines":1,"bbox":[812,169,292,28]}
+{"kind":"textbox","id":"sh/jil4by5w","slide":1,"text":"Fourier heat solve","textPreview":"Fourier heat solve","textChars":18,"textLines":1,"bbox":[812,203,292,18]}
+{"kind":"shape","id":"sh/wful03m5","slide":1,"bbox":[925,237,62,26]}
+{"kind":"shape","id":"sh/xg3m98nq","slide":1,"bbox":[796,278,324,74]}
+{"kind":"textbox","id":"sh/1kbalg7y","slide":1,"text":"RH field","textPreview":"RH field","textChars":8,"textLines":1,"bbox":[812,291,292,28]}
+{"kind":"textbox","id":"sh/0j2tsbqd","slide":1,"text":"vapor + saturation pressure","textPreview":"vapor + saturation pressure","textChars":27,"textLines":1,"bbox":[812,325,292,18]}
+{"kind":"shape","id":"sh/fitsj69s","slide":1,"bbox":[925,359,62,26]}
+{"kind":"shape","id":"sh/ehkbq187","slide":1,"bbox":[796,400,324,74]}
+{"kind":"textbox","id":"sh/dgrahgrm","slide":1,"text":"Eq. 16 / Eq. 17","textPreview":"Eq. 16 / Eq. 17","textChars":15,"textLines":1,"bbox":[812,413,292,28]}
+{"kind":"textbox","id":"sh/sfitobqh","slide":1,"text":"nucleation and interface rate","textPreview":"nucleation and interface rate","textChars":29,"textLines":1,"bbox":[812,447,292,18]}
+{"kind":"textbox","id":"sh/re9sf69w","slide":1,"text":"Current reduced route: Eq. 16 and Eq. 17 are active. Eq. 18 and Eq. 19 define the next cluster-evolution layer.","textPreview":"Current reduced route: Eq. 16 and Eq. 17 are active. Eq. 18 and Eq. 19 define the next cluster-evolution layer.","textChars":111,"textLines":1,"bbox":[68,530,1030,60]}
+{"kind":"textbox","id":"sh/qd0rm18b","slide":1,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/kjnjn2","slide":1,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/qgbo1u","slide":2,"title":"1 | PURPOSE AND SCOPE","textShapes":13}
+{"kind":"textbox","id":"sh/5cruh8ne","slide":2,"text":"1 | PURPOSE AND SCOPE","textPreview":"1 | PURPOSE AND SCOPE","textChars":21,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/i9gbmto3","slide":2,"text":"The model asks one focused question","textPreview":"The model asks one focused question","textChars":35,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/japcfy58","slide":2,"bbox":[68,124,1140,2]}
+{"kind":"textbox","id":"sh/szidsnm5","slide":2,"text":"Where and at what rate does liquid water first appear inside a channel-rib-channel GDL?","textPreview":"Where and at what rate does liquid water first appear inside a channel-rib-channel GDL?","textChars":87,"textLines":1,"bbox":[68,158,1060,42]}
+{"kind":"shape","id":"sh/t0rulsnq","slide":2,"bbox":[68,248,250,230]}
+{"kind":"textbox","id":"sh/6d0vqd4z","slide":2,"text":"Externally imposed","textPreview":"Externally imposed","textChars":18,"textLines":1,"bbox":[86,270,214,28]}
+{"kind":"textbox","id":"sh/ry9cji5k","slide":2,"text":"j → H₂O generation j/(2F)\nη → irreversible heat jη","textPreview":"j → H₂O generation j/(2F) | η → irreversible heat jη","textChars":50,"textLines":2,"bbox":[86,318,214,118]}
+{"kind":"shape","id":"sh/032dwnm1","slide":2,"bbox":[353,248,250,230]}
+{"kind":"textbox","id":"sh/14bupsnm","slide":2,"text":"Solved fields","textPreview":"Solved fields","textChars":13,"textLines":1,"bbox":[371,270,214,28]}
+{"kind":"textbox","id":"sh/lkz6pg3e","slide":2,"text":"T, X_B / x_H₂O, RH\nwith OpenPNM FourierConduction + FickianDiffusion","textPreview":"T, X_B / x_H₂O, RH | with OpenPNM FourierConduction + FickianDiffusion","textChars":68,"textLines":2,"bbox":[371,318,214,118]}
+{"kind":"shape","id":"sh/kjqpgb2t","slide":2,"bbox":[638,248,250,230]}
+{"kind":"textbox","id":"sh/jihon6lo","slide":2,"text":"Condensation core","textPreview":"Condensation core","textChars":17,"textLines":1,"bbox":[656,270,214,28]}
+{"kind":"textbox","id":"sh/yh87e1k3","slide":2,"text":"Eq. 16: nucleation trigger/rate\nEq. 17: equilibrium interface rate","textPreview":"Eq. 16: nucleation trigger/rate | Eq. 17: equilibrium interface rate","textChars":66,"textLines":2,"bbox":[656,318,214,118]}
+{"kind":"shape","id":"sh/tojqtg3q","slide":2,"bbox":[923,248,250,230]}
+{"kind":"textbox","id":"sh/snapkb25","slide":2,"text":"Later dynamics","textPreview":"Later dynamics","textChars":14,"textLines":1,"bbox":[941,270,214,28]}
+{"kind":"textbox","id":"sh/7m18rqlk","slide":2,"text":"Eq. 18: cluster net rate\nEq. 19: time to next capillary event","textPreview":"Eq. 18: cluster net rate | Eq. 19: time to next capillary event","textChars":61,"textLines":2,"bbox":[941,318,214,118]}
+{"kind":"textbox","id":"sh/6ls7ilkz","slide":2,"text":"Not yet represented as physical output: liquid volume, saturated pores, grown clusters, breakthrough, O₂ loss or electrochemistry.","textPreview":"Not yet represented as physical output: liquid volume, saturated pores, grown clusters, breakthrough, O₂ loss or electrochemistry.","textChars":130,"textLines":1,"bbox":[68,548,1080,30]}
+{"kind":"textbox","id":"sh/9sf6hw36","slide":2,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/qgbo1u","slide":2,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/nshqf0","slide":3,"title":"ARCHITECTURE | DIRECT RELATIONSHIPS","textShapes":20}
+{"kind":"textbox","id":"sh/svi1wb6x","slide":3,"text":"ARCHITECTURE | DIRECT RELATIONSHIPS","textPreview":"ARCHITECTURE | DIRECT RELATIONSHIPS","textChars":35,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/ru90n65c","slide":3,"text":"Key architecture: inputs become fields, fields become events","textPreview":"Key architecture: inputs become fields, fields become events","textChars":60,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/6tgju1or","slide":3,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/1kritgne","slide":3,"bbox":[272,245,28,20]}
+{"kind":"shape","id":"sh/gzi10b6t","slide":3,"bbox":[504,245,28,20]}
+{"kind":"shape","id":"sh/fy90r65o","slide":3,"bbox":[736,245,28,20]}
+{"kind":"shape","id":"sh/ex0jy1o3","slide":3,"bbox":[968,245,28,20]}
+{"kind":"shape","id":"sh/pob2xgnq","slide":3,"bbox":[490,510,42,20]}
+{"kind":"shape","id":"sh/on214v65","slide":3,"bbox":[1022,510,42,20]}
+{"kind":"shape","id":"sh/yd07qlkf","slide":3,"bbox":[68,190,196,120]}
+{"kind":"textbox","id":"sh/ze9oz6l0","slide":3,"text":"Inputs / BCs","textPreview":"Inputs / BCs","textChars":12,"textLines":1,"bbox":[84,203,164,28]}
+{"kind":"textbox","id":"sh/kfipsb2l","slide":3,"text":"j, eta, RHch, Tch, P\ngeometry and pore radii","textPreview":"j, eta, RHch, Tch, P | geometry and pore radii","textChars":44,"textLines":2,"bbox":[84,237,164,64]}
+{"kind":"shape","id":"sh/lgr61g36","slide":3,"bbox":[300,190,196,120]}
+{"kind":"textbox","id":"sh/mh07ulkr","slide":3,"text":"Heat field","textPreview":"Heat field","textChars":10,"textLines":1,"bbox":[316,203,164,28]}
+{"kind":"textbox","id":"sh/729o3q1c","slide":3,"text":"FourierConduction\nTᵢ","textPreview":"FourierConduction | Tᵢ","textChars":20,"textLines":2,"bbox":[316,237,164,64]}
+{"kind":"shape","id":"sh/83ipwv2h","slide":3,"bbox":[532,190,196,120]}
+{"kind":"textbox","id":"sh/94bq50j2","slide":3,"text":"Vapor field","textPreview":"Vapor field","textChars":11,"textLines":1,"bbox":[548,203,164,28]}
+{"kind":"textbox","id":"sh/2lg7i1k7","slide":3,"text":"FickianDiffusion\nXᴮᵢ, xᴴ²ᴼ,ᵢ","textPreview":"FickianDiffusion | Xᴮᵢ, xᴴ²ᴼ,ᵢ","textChars":28,"textLines":2,"bbox":[548,237,164,64]}
+{"kind":"shape","id":"sh/n6pormls","slide":3,"bbox":[764,190,196,120]}
+{"kind":"textbox","id":"sh/rql4z21k","slide":3,"text":"Thermodynamics","textPreview":"Thermodynamics","textChars":14,"textLines":1,"bbox":[780,203,164,28]}
+{"kind":"textbox","id":"sh/qpc3qx0z","slide":3,"text":"Antoine: pₛₐₜ(Tᵢ)\nRHᵢ and X*ᴮ","textPreview":"Antoine: pₛₐₜ(Tᵢ) | RHᵢ and X*ᴮ","textChars":29,"textLines":2,"bbox":[780,237,164,64]}
+{"kind":"shape","id":"sh/dc3m1sjq","slide":3,"bbox":[996,190,180,120]}
+{"kind":"textbox","id":"sh/srulsni5","slide":3,"text":"Condensation","textPreview":"Condensation","textChars":12,"textLines":1,"bbox":[1012,203,148,28]}
+{"kind":"textbox","id":"sh/3ml4vi1o","slide":3,"text":"Eq. 16 → site\nEq. 17 → ṅₖ","textPreview":"Eq. 16 → site | Eq. 17 → ṅₖ","textChars":26,"textLines":2,"bbox":[1012,237,148,64]}
+{"kind":"shape","id":"sh/ils3md03","slide":3,"bbox":[222,463,250,114]}
+{"kind":"textbox","id":"sh/5o3mxsju","slide":3,"text":"Cluster layer","textPreview":"Cluster layer","textChars":13,"textLines":1,"bbox":[238,476,218,28]}
+{"kind":"textbox","id":"sh/4nuloni9","slide":3,"text":"Eq. 18: ṅnet,ᶜ\nEq. 19: Δtᶜ\nIP: next pore","textPreview":"Eq. 18: ṅnet,ᶜ | Eq. 19: Δtᶜ | IP: next pore","textChars":41,"textLines":3,"bbox":[238,510,218,58]}
+{"kind":"shape","id":"sh/ni547mhs","slide":3,"bbox":[552,463,250,114]}
+{"kind":"textbox","id":"sh/2hwnyh07","slide":3,"text":"Updated topology","textPreview":"Updated topology","textChars":16,"textLines":1,"bbox":[568,476,218,28]}
+{"kind":"textbox","id":"sh/knq1szyp","slide":3,"text":"wet mask and\nnew interfaces","textPreview":"wet mask and | new interfaces","textChars":27,"textLines":2,"bbox":[568,510,218,58]}
+{"kind":"shape","id":"sh/lozi14za","slide":3,"bbox":[882,463,250,114]}
+{"kind":"textbox","id":"sh/y1ojq9gz","slide":3,"text":"Latent heat","textPreview":"Latent heat","textChars":11,"textLines":1,"bbox":[898,476,218,28]}
+{"kind":"textbox","id":"sh/zmx0zeh4","slide":3,"text":"Qlatent,ᵢ = −ṅᵢ ΔHᵥₐₚ\nfeeds next heat solve","textPreview":"Qlatent,ᵢ = −ṅᵢ ΔHᵥₐₚ | feeds next heat solve","textChars":44,"textLines":2,"bbox":[898,510,218,58]}
+{"kind":"textbox","id":"sh/8rq1wjy1","slide":3,"text":"Top arrows: direct field chain. Lower branch: Eq. 17 rates later drive (1) cluster/topology evolution and (2) latent-heat feedback, which requires a new heat-vapor solve.","textPreview":"Top arrows: direct field chain. Lower branch: Eq. 17 rates later drive (1) cluster/topology evolution and (2) latent-heat feedback, which...","textChars":170,"textLines":1,"bbox":[68,610,1110,32]}
+{"kind":"textbox","id":"sh/9szi5ozm","slide":3,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/nshqf0","slide":3,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\nArchitecture sketch created for this deck; no external visual asset."}
+{"kind":"slide","id":"sl/nbgcvx","slide":4,"title":"ARCHITECTURE | DATA TYPES","textShapes":19}
+{"kind":"textbox","id":"sh/m9k7ytw3","slide":4,"text":"ARCHITECTURE | DATA TYPES","textPreview":"ARCHITECTURE | DATA TYPES","textChars":25,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/9cbq98fu","slide":4,"text":"The equations exchange distinct kinds of quantities","textPreview":"The equations exchange distinct kinds of quantities","textChars":51,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/ob2p03e9","slide":4,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/z6983exc","slide":4,"bbox":[68,168,230,54]}
+{"kind":"textbox","id":"sh/e507utw7","slide":4,"text":"Scalar input","textPreview":"Scalar input","textChars":12,"textLines":1,"bbox":[86,184,195,20]}
+{"kind":"textbox","id":"sh/18bq5ofi","slide":4,"text":"j, eta, RHch, Tch, P","textPreview":"j, eta, RHch, Tch, P","textChars":20,"textLines":1,"bbox":[330,182,370,26]}
+{"kind":"textbox","id":"sh/07ipwjex","slide":4,"text":"one operating point / boundary value","textPreview":"one operating point / boundary value","textChars":36,"textLines":1,"bbox":[740,182,440,26]}
+{"kind":"shape","id":"sh/r29ozexg","slide":4,"bbox":[68,246,230,54]}
+{"kind":"textbox","id":"sh/q107q9wv","slide":4,"text":"Pore field","textPreview":"Pore field","textChars":10,"textLines":1,"bbox":[86,262,195,20]}
+{"kind":"textbox","id":"sh/0relc7u9","slide":4,"text":"Tᵢ, Xᴮᵢ, xᴴ²ᴼ,ᵢ, RHᵢ","textPreview":"Tᵢ, Xᴮᵢ, xᴴ²ᴼ,ᵢ, RHᵢ","textChars":20,"textLines":1,"bbox":[330,260,370,26]}
+{"kind":"textbox","id":"sh/1snmlcbu","slide":4,"text":"one value per GDL pore","textPreview":"one value per GDL pore","textChars":22,"textLines":1,"bbox":[740,260,440,26]}
+{"kind":"shape","id":"sh/epc3ahc3","slide":4,"bbox":[68,324,230,54]}
+{"kind":"textbox","id":"sh/zq54j2to","slide":4,"text":"Throat property","textPreview":"Throat property","textChars":15,"textLines":1,"bbox":[86,340,195,20]}
+{"kind":"textbox","id":"sh/cnul87ud","slide":4,"text":"gᵈᵢⱼ","textPreview":"gᵈᵢⱼ","textChars":4,"textLines":1,"bbox":[330,338,370,26]}
+{"kind":"textbox","id":"sh/do3mhcvi","slide":4,"text":"one conductance per pore-throat-pore conduit","textPreview":"one conductance per pore-throat-pore conduit","textChars":44,"textLines":1,"bbox":[740,338,440,26]}
+{"kind":"shape","id":"sh/qlc36xc7","slide":4,"bbox":[68,402,230,54]}
+{"kind":"textbox","id":"sh/rml4f2ds","slide":4,"text":"Topology state","textPreview":"Topology state","textChars":14,"textLines":1,"bbox":[86,418,195,20]}
+{"kind":"textbox","id":"sh/wjy5kruh","slide":4,"text":"wet mask; interface pore set","textPreview":"wet mask; interface pore set","textChars":28,"textLines":1,"bbox":[330,416,370,26]}
+{"kind":"textbox","id":"sh/xk7mtwb2","slide":4,"text":"which vapor links are active or blocked","textPreview":"which vapor links are active or blocked","textChars":39,"textLines":1,"bbox":[740,416,440,26]}
+{"kind":"shape","id":"sh/503mdw36","slide":4,"bbox":[68,480,230,54]}
+{"kind":"textbox","id":"sh/kzul4rml","slide":4,"text":"Event rate","textPreview":"Event rate","textChars":10,"textLines":1,"bbox":[86,496,195,20]}
+{"kind":"textbox","id":"sh/jel4bml0","slide":4,"text":"rᶜₚ, ṅₖ, ṅnet,ᶜ","textPreview":"rᶜₚ, ṅₖ, ṅnet,ᶜ","textChars":17,"textLines":1,"bbox":[330,494,370,26]}
+{"kind":"textbox","id":"sh/idc32h4f","slide":4,"text":"mol/s; drives later inventory update","textPreview":"mol/s; drives later inventory update","textChars":36,"textLines":1,"bbox":[740,494,440,26]}
+{"kind":"textbox","id":"sh/xc3m9c3u","slide":4,"text":"This distinction is essential: Eq. 16/17 use fields and conductances to calculate rates; Eq. 18/19 convert rates into a changing topology and, later, a liquid inventory.","textPreview":"This distinction is essential: Eq. 16/17 use fields and conductances to calculate rates; Eq. 18/19 convert rates into a changing topology...","textChars":169,"textLines":1,"bbox":[68,596,1100,38]}
+{"kind":"textbox","id":"sh/wbal0rmp","slide":4,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/nbgcvx","slide":4,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/gznmv1","slide":5,"title":"2 | PHYSICAL SYSTEM","textShapes":16}
+{"kind":"textbox","id":"sh/dg3uhgba","slide":5,"text":"2 | PHYSICAL SYSTEM","textPreview":"2 | PHYSICAL SYSTEM","textChars":19,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/qdsbm1sj","slide":5,"text":"Inputs become boundary conditions, then spatial fields","textPreview":"Inputs become boundary conditions, then spatial fields","textChars":54,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/re1sf6t4","slide":5,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/03utsba1","slide":5,"bbox":[90,220,260,74]}
+{"kind":"shape","id":"sh/143ulgb6","slide":5,"bbox":[350,220,250,74]}
+{"kind":"shape","id":"sh/ehcbqlsv","slide":5,"bbox":[600,220,260,74]}
+{"kind":"textbox","id":"sh/filcj6tg","slide":5,"text":"channel gas\nRHch, Tch, P","textPreview":"channel gas | RHch, Tch, P","textChars":24,"textLines":2,"bbox":[110,235,220,48]}
+{"kind":"textbox","id":"sh/g7qtgrah","slide":5,"text":"rib / BPP\nT = Trib","textPreview":"rib / BPP | T = Trib","textChars":18,"textLines":2,"bbox":[370,235,210,48]}
+{"kind":"textbox","id":"sh/h8ja9wb2","slide":5,"text":"channel gas\nRHch, Tch, P","textPreview":"channel gas | RHch, Tch, P","textChars":24,"textLines":2,"bbox":[620,235,220,48]}
+{"kind":"shape","id":"sh/p4b6d0b6","slide":5,"bbox":[90,294,770,205]}
+{"kind":"textbox","id":"sh/43i5kvul","slide":5,"text":"GDL pore network: local T, local X_B, local RH","textPreview":"GDL pore network: local T, local X_B, local RH","textChars":46,"textLines":1,"bbox":[120,370,710,32]}
+{"kind":"shape","id":"sh/329obqtg","slide":5,"bbox":[90,499,770,40]}
+{"kind":"textbox","id":"sh/2h0nilcv","slide":5,"text":"bottom GDL boundary: imposed H₂O source j/(2F) and heat source jη","textPreview":"bottom GDL boundary: imposed H₂O source j/(2F) and heat source jη","textChars":65,"textLines":1,"bbox":[100,507,750,24]}
+{"kind":"shape","id":"sh/d8b6h0bi","slide":5,"bbox":[894,370,82,30]}
+{"kind":"shape","id":"sh/c725ovux","slide":5,"bbox":[1004,290,210,128]}
+{"kind":"textbox","id":"sh/r6tofatc","slide":5,"text":"Network equation","textPreview":"Network equation","textChars":16,"textLines":1,"bbox":[1020,303,178,28]}
+{"kind":"textbox","id":"sh/q5knm5cr","slide":5,"text":"each throat connects two pore values; BCs fix or source selected pores","textPreview":"each throat connects two pore values; BCs fix or source selected pores","textChars":70,"textLines":1,"bbox":[1020,337,178,72]}
+{"kind":"textbox","id":"sh/1cv6lkbe","slide":5,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[1004,452,18,24]}
+{"kind":"textbox","id":"sh/0bm5sfut","slide":5,"text":"sides: symmetry / no flux","textPreview":"sides: symmetry / no flux","textChars":25,"textLines":1,"bbox":[1026,452,183,28]}
+{"kind":"textbox","id":"sh/kfupoj25","slide":5,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[1004,497,18,24]}
+{"kind":"textbox","id":"sh/lg3qhojq","slide":5,"text":"rib: T = Trib","textPreview":"rib: T = Trib","textChars":13,"textLines":1,"bbox":[1026,497,183,28]}
+{"kind":"textbox","id":"sh/yds7m9kz","slide":5,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[1004,542,18,24]}
+{"kind":"textbox","id":"sh/je18fe1k","slide":5,"text":"channel: prescribed X_B,ch","textPreview":"channel: prescribed X_B,ch","textChars":26,"textLines":1,"bbox":[1026,542,183,28]}
+{"kind":"textbox","id":"sh/8ju9s321","slide":5,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/gznmv1","slide":5,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/0sxvc8","slide":6,"title":"3 | INDIRECT DRIVER OF CONDENSATION","textShapes":9}
+{"kind":"textbox","id":"sh/a1cfa9cz","slide":6,"text":"3 | INDIRECT DRIVER OF CONDENSATION","textPreview":"3 | INDIRECT DRIVER OF CONDENSATION","textChars":35,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/xony5obq","slide":6,"text":"Heat sets the local saturation condition","textPreview":"Heat sets the local saturation condition","textChars":40,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/wnuxcja5","slide":6,"bbox":[68,124,1140,2]}
+{"kind":"textbox","id":"sh/nylgzeto","slide":6,"text":"OpenPNM FourierConduction solves the steady energy balance on the GDL network. The result is one temperature value Tᵢ per pore.","textPreview":"OpenPNM FourierConduction solves the steady energy balance on the GDL network. The result is one temperature value Tᵢ per pore.","textChars":127,"textLines":1,"bbox":[68,158,1080,33]}
+{"kind":"shape","id":"sh/mxcf69c3","slide":6,"bbox":[68,230,520,190]}
+{"kind":"textbox","id":"sh/903y1obu","slide":6,"text":"Thermal model","textPreview":"Thermal model","textChars":13,"textLines":1,"bbox":[92,252,450,26]}
+{"kind":"textbox","id":"sh/8zux8ju9","slide":6,"text":"Σⱼ gᵀᵢⱼ (Tⱼ − Tᵢ) + Qᵢ = 0\n\nQᵢ: local heat-source term\nQbottom from qʺ = j·eta\nT at the rib: T = Tᵣᵢᵦ","textPreview":"Σⱼ gᵀᵢⱼ (Tⱼ − Tᵢ) + Qᵢ = 0 |  | Qᵢ: local heat-source term | Qbottom from qʺ = j·eta | T at the rib: T = Tᵣᵢᵦ","textChars":101,"textLines":5,"bbox":[92,297,450,112]}
+{"kind":"shape","id":"sh/zu1wvutc","slide":6,"bbox":[608,303,90,34]}
+{"kind":"shape","id":"sh/ytsf2pcr","slide":6,"bbox":[726,230,470,190]}
+{"kind":"textbox","id":"sh/s3ydo7ql","slide":6,"text":"Why temperature matters","textPreview":"Why temperature matters","textChars":23,"textLines":1,"bbox":[750,252,410,26]}
+{"kind":"textbox","id":"sh/t47ehcr6","slide":6,"text":"pₛₐₜ = pₛₐₜ(T)\nHigher T → higher saturation pressure\nAt fixed vapor partial pressure, RH becomes lower.","textPreview":"pₛₐₜ = pₛₐₜ(T) | Higher T → higher saturation pressure | At fixed vapor partial pressure, RH becomes lower.","textChars":103,"textLines":3,"bbox":[750,297,410,100]}
+{"kind":"textbox","id":"sh/6hgvmh8v","slide":6,"text":"Direct link: Tᵢ is a pore field. It enters pₛₐₜ(Tᵢ), RHᵢ, the Eq. 16 threshold and the Eq. 17 equilibrium composition.","textPreview":"Direct link: Tᵢ is a pore field. It enters pₛₐₜ(Tᵢ), RHᵢ, the Eq. 16 threshold and the Eq. 17 equilibrium composition.","textChars":118,"textLines":1,"bbox":[68,497,1100,42]}
+{"kind":"textbox","id":"sh/r2pwfm9g","slide":6,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/0sxvc8","slide":6,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/9u29m8","slide":7,"title":"4 | DIRECT DRIVER OF CONDENSATION","textShapes":9}
+{"kind":"textbox","id":"sh/wvyxg7e5","slide":7,"text":"4 | DIRECT DRIVER OF CONDENSATION","textPreview":"4 | DIRECT DRIVER OF CONDENSATION","textChars":33,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/vupg72dk","slide":7,"text":"Vapor transport creates the humidity field","textPreview":"Vapor transport creates the humidity field","textChars":42,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/utgfexwz","slide":7,"bbox":[68,124,1140,2]}
+{"kind":"textbox","id":"sh/50rydcvm","slide":7,"text":"For diffusion of H₂O through stagnant cathode gas, the solved variable is Xᴮ = ln(xᴮ), where xᴮ = 1 − xᴴ²ᴼ. This is the paper's transformed stagnant-film variable.","textPreview":"For diffusion of H₂O through stagnant cathode gas, the solved variable is Xᴮ = ln(xᴮ), where xᴮ = 1 − xᴴ²ᴼ. This is the paper's transform...","textChars":163,"textLines":1,"bbox":[68,154,1110,38]}
+{"kind":"shape","id":"sh/4zyxk7e1","slide":7,"bbox":[68,224,518,244]}
+{"kind":"textbox","id":"sh/jypgbmdw","slide":7,"text":"Paper transport structure","textPreview":"Paper transport structure","textChars":25,"textLines":1,"bbox":[92,246,420,25]}
+{"kind":"textbox","id":"sh/ixgfihwb","slide":7,"text":"ṅᵢⱼ = gᵈᵢⱼ (Xᴮⱼ − Xᴮᵢ)\n\nXᴮ = ln(xᴮ) = ln(1 − xᴴ²ᴼ)\n\nc = P/(RT)","textPreview":"ṅᵢⱼ = gᵈᵢⱼ (Xᴮⱼ − Xᴮᵢ) |  | Xᴮ = ln(xᴮ) = ln(1 − xᴴ²ᴼ) |  | c = P/(RT)","textChars":63,"textLines":5,"bbox":[92,293,435,145]}
+{"kind":"shape","id":"sh/l4ne1svi","slide":7,"bbox":[606,322,88,34]}
+{"kind":"shape","id":"sh/k3ex8nex","slide":7,"bbox":[722,224,474,244]}
+{"kind":"textbox","id":"sh/qls3a9cj","slide":7,"text":"What provides gᵈᵢⱼ?","textPreview":"What provides gᵈᵢⱼ?","textChars":19,"textLines":1,"bbox":[748,246,398,25]}
+{"kind":"textbox","id":"sh/rm1k3ud4","slide":7,"text":"Eq. 2: gᵈ = c Dᴬᴮ (2r)²/L\nEq. 3: 1/gᵈᵢⱼ = 1/gᵈᵢ + 1/gᵈᵗ + 1/gᵈⱼ\n\nOpenPNM combines pore-i, throat and pore-j resistances using generic_diffusive + conduit size factors.","textPreview":"Eq. 2: gᵈ = c Dᴬᴮ (2r)²/L | Eq. 3: 1/gᵈᵢⱼ = 1/gᵈᵢ + 1/gᵈᵗ + 1/gᵈⱼ |  | OpenPNM combines pore-i, throat and pore-j resistances using gener...","textChars":167,"textLines":4,"bbox":[748,292,412,160]}
+{"kind":"textbox","id":"sh/cnalczup","slide":7,"text":"The flux equation is solved by OpenPNM FickianDiffusion; only the physical property and variable transformation are supplied by this model.","textPreview":"The flux equation is solved by OpenPNM FickianDiffusion; only the physical property and variable transformation are supplied by this model.","textChars":139,"textLines":1,"bbox":[68,526,1100,34]}
+{"kind":"textbox","id":"sh/doj254vu","slide":7,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/9u29m8","slide":7,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/jtfjz8","slide":8,"title":"5 | LOCAL THERMODYNAMIC TEST","textShapes":12}
+{"kind":"textbox","id":"sh/ip4jel87","slide":8,"text":"5 | LOCAL THERMODYNAMIC TEST","textPreview":"5 | LOCAL THERMODYNAMIC TEST","textChars":28,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/5svipg7i","slide":8,"text":"RH is the bridge between vapor transport and condensation","textPreview":"RH is the bridge between vapor transport and condensation","textChars":57,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/4rm1gbqx","slide":8,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/vmt0j6pg","slide":8,"bbox":[68,210,250,130]}
+{"kind":"textbox","id":"sh/a1kza18v","slide":8,"text":"Vapor field","textPreview":"Vapor field","textChars":11,"textLines":1,"bbox":[84,223,218,28]}
+{"kind":"textbox","id":"sh/hobilg7m","slide":8,"text":"xH₂O,i or cH₂O,i\nfrom FickianDiffusion","textPreview":"xH₂O,i or cH₂O,i | from FickianDiffusion","textChars":38,"textLines":2,"bbox":[84,257,218,74]}
+{"kind":"shape","id":"sh/wn21cbq1","slide":8,"bbox":[337,256,66,30]}
+{"kind":"shape","id":"sh/fix0vapk","slide":8,"bbox":[422,210,250,130]}
+{"kind":"textbox","id":"sh/exojm58f","slide":8,"text":"Antoine","textPreview":"Antoine","textChars":7,"textLines":1,"bbox":[438,223,218,28]}
+{"kind":"textbox","id":"sh/4bq10f6h","slide":8,"text":"pₛₐₜ(Tᵢ)\nfrom local Fourier T","textPreview":"pₛₐₜ(Tᵢ) | from local Fourier T","textChars":29,"textLines":2,"bbox":[438,257,218,74]}
+{"kind":"shape","id":"sh/pcji9k72","slide":8,"bbox":[691,256,66,30]}
+{"kind":"shape","id":"sh/2p8jypob","slide":8,"bbox":[776,210,330,130]}
+{"kind":"textbox","id":"sh/3qh07upw","slide":8,"text":"RH field","textPreview":"RH field","textChars":8,"textLines":1,"bbox":[792,223,298,28]}
+{"kind":"textbox","id":"sh/gnq1wf6l","slide":8,"text":"RHᵢ = pH₂O,i / pₛₐₜ(Tᵢ)\n= xH₂O,i Pᵢ / pₛₐₜ(Tᵢ)","textPreview":"RHᵢ = pH₂O,i / pₛₐₜ(Tᵢ) | = xH₂O,i Pᵢ / pₛₐₜ(Tᵢ)","textChars":46,"textLines":2,"bbox":[792,257,298,74]}
+{"kind":"shape","id":"sh/hozi5k76","slide":8,"bbox":[68,426,1038,100]}
+{"kind":"textbox","id":"sh/ul8ju5of","slide":8,"text":"Physical interpretation","textPreview":"Physical interpretation","textChars":23,"textLines":1,"bbox":[92,445,230,24]}
+{"kind":"textbox","id":"sh/fmh03ap0","slide":8,"text":"RH < 1: vapor can remain single phase.    RH = 1: local liquid-vapor equilibrium.    RH > 1: a dry eligible pore can nucleate.","textPreview":"RH < 1: vapor can remain single phase.    RH = 1: local liquid-vapor equilibrium.    RH > 1: a dry eligible pore can nucleate.","textChars":126,"textLines":1,"bbox":[92,478,970,26]}
+{"kind":"textbox","id":"sh/sj6hsv69","slide":8,"text":"One authoritative property: OpenPNM liquid_pure_antoine on pore.water_saturation_pressure [Pa].","textPreview":"One authoritative property: OpenPNM liquid_pure_antoine on pore.water_saturation_pressure [Pa].","textChars":95,"textLines":1,"bbox":[68,576,1040,28]}
+{"kind":"textbox","id":"sh/tkfi107u","slide":8,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/jtfjz8","slide":8,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/urt3mg","slide":9,"title":"6 | NUCLEATION: PAPER EQ. 16","textShapes":9}
+{"kind":"textbox","id":"sh/snu50r2l","slide":9,"text":"6 | NUCLEATION: PAPER EQ. 16","textPreview":"6 | NUCLEATION: PAPER EQ. 16","textChars":28,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/r2l47ml0","slide":9,"text":"Equation 16 turns supersaturation into a nucleation event","textPreview":"Equation 16 turns supersaturation into a nucleation event","textChars":57,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/q1c3y1kv","slide":9,"bbox":[68,124,1140,2]}
+{"kind":"textbox","id":"sh/503m5w3a","slide":9,"text":"Eligibility rule in the reduced route: a dry, unconstrained pore becomes a nucleation site only if RHₚ > 1.","textPreview":"Eligibility rule in the reduced route: a dry, unconstrained pore becomes a nucleation site only if RHₚ > 1.","textChars":107,"textLines":1,"bbox":[68,154,1100,35]}
+{"kind":"shape","id":"sh/4zulwr2p","slide":9,"bbox":[68,220,500,310]}
+{"kind":"textbox","id":"sh/3y143ml4","slide":9,"text":"Two solves for the same pore p","textPreview":"Two solves for the same pore p","textChars":30,"textLines":1,"bbox":[94,242,420,26]}
+{"kind":"textbox","id":"sh/ixs3uhkj","slide":9,"text":"State 1 — dry solution\nr₁ = Σₖ gᵈₖₚ (Xᴮₖ − Xᴮₚ)\n\nState 2 — local equilibrium imposed\nr₂ = Σₖ gᵈₖₚ (Xᴮₖ − X*ᴮₚ)","textPreview":"State 1 — dry solution | r₁ = Σₖ gᵈₖₚ (Xᴮₖ − Xᴮₚ) |  | State 2 — local equilibrium imposed | r₂ = Σₖ gᵈₖₚ (Xᴮₖ − X*ᴮₚ)","textChars":110,"textLines":5,"bbox":[94,292,430,180]}
+{"kind":"shape","id":"sh/pwnmhgje","slide":9,"bbox":[592,348,70,32]}
+{"kind":"shape","id":"sh/ove58b2t","slide":9,"bbox":[690,220,506,310]}
+{"kind":"textbox","id":"sh/u9cra5wr","slide":9,"text":"Eq. 16 rate change","textPreview":"Eq. 16 rate change","textChars":18,"textLines":1,"bbox":[716,242,420,26]}
+{"kind":"textbox","id":"sh/val83adc","slide":9,"text":"rᶜₚ = r₂ − r₁\n     = Σₖ gᵈₖₚ (Xᴮₚ − X*ᴮₚ)\n\nMeaning: the rate change required to move\nthe initially supersaturated dry pore\nto its local equilibrium state.","textPreview":"rᶜₚ = r₂ − r₁ |      = Σₖ gᵈₖₚ (Xᴮₚ − X*ᴮₚ) |  | Meaning: the rate change required to move | the initially supersaturated dry pore | to i...","textChars":154,"textLines":6,"bbox":[716,295,440,190]}
+{"kind":"textbox","id":"sh/wbu9cfex","slide":9,"text":"Important: Eq. 16 detects and diagnoses the birth of a liquid-vapor site. It does not yet assign a finite liquid volume or fill a pore.","textPreview":"Important: Eq. 16 detects and diagnoses the birth of a liquid-vapor site. It does not yet assign a finite liquid volume or fill a pore.","textChars":135,"textLines":1,"bbox":[68,580,1100,33]}
+{"kind":"textbox","id":"sh/hc3q5kvi","slide":9,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/urt3mg","slide":9,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/kuwfnb","slide":10,"title":"DETAIL | NUCLEATION DIAGNOSTIC","textShapes":15}
+{"kind":"textbox","id":"sh/t4je94z2","slide":10,"text":"DETAIL | NUCLEATION DIAGNOSTIC","textPreview":"DETAIL | NUCLEATION DIAGNOSTIC","textChars":30,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/6hsfy9gb","slide":10,"text":"How to read Eq. 16 term by term","textPreview":"How to read Eq. 16 term by term","textChars":31,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/7i1w7ehw","slide":10,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/kfaxwzyl","slide":10,"bbox":[68,175,1120,100]}
+{"kind":"textbox","id":"sh/lgje54zq","slide":10,"text":"rᶜₚ = r₂ − r₁ = Σₖ gᵈₖₚ (Xᴮₚ − X*ᴮₚ)","textPreview":"rᶜₚ = r₂ − r₁ = Σₖ gᵈₖₚ (Xᴮₚ − X*ᴮₚ)","textChars":36,"textLines":1,"bbox":[96,207,1040,34]}
+{"kind":"shape","id":"sh/yd8vupgf","slide":10,"bbox":[68,322,330,92]}
+{"kind":"textbox","id":"sh/jehw3uh0","slide":10,"text":"p","textPreview":"p","textChars":1,"textLines":1,"bbox":[86,338,90,24]}
+{"kind":"textbox","id":"sh/wbqdszy9","slide":10,"text":"candidate dry pore","textPreview":"candidate dry pore","textChars":18,"textLines":1,"bbox":[86,373,290,24]}
+{"kind":"shape","id":"sh/xcze1kzu","slide":10,"bbox":[440,322,330,92]}
+{"kind":"textbox","id":"sh/t4r2h832","slide":10,"text":"k","textPreview":"k","textChars":1,"textLines":1,"bbox":[458,338,90,24]}
+{"kind":"textbox","id":"sh/s3yl832h","slide":10,"text":"neighbor of pore p","textPreview":"neighbor of pore p","textChars":18,"textLines":1,"bbox":[458,373,290,24]}
+{"kind":"shape","id":"sh/72pkfylw","slide":10,"bbox":[812,322,330,92]}
+{"kind":"textbox","id":"sh/61g36tkb","slide":10,"text":"gᵈₖₚ","textPreview":"gᵈₖₚ","textChars":4,"textLines":1,"bbox":[830,338,90,24]}
+{"kind":"textbox","id":"sh/5072do3q","slide":10,"text":"diffusive conductance of k-p conduit","textPreview":"diffusive conductance of k-p conduit","textChars":36,"textLines":1,"bbox":[830,373,290,24]}
+{"kind":"shape","id":"sh/kfyl4j25","slide":10,"bbox":[68,444,330,92]}
+{"kind":"textbox","id":"sh/jepkbelk","slide":10,"text":"Xᴮₚ","textPreview":"Xᴮₚ","textChars":3,"textLines":1,"bbox":[86,460,90,24]}
+{"kind":"textbox","id":"sh/idgj29kf","slide":10,"text":"dry vapor state from first solve","textPreview":"dry vapor state from first solve","textChars":32,"textLines":1,"bbox":[86,495,290,24]}
+{"kind":"shape","id":"sh/xc729o3u","slide":10,"bbox":[440,444,330,92]}
+{"kind":"textbox","id":"sh/wbe10j29","slide":10,"text":"X*ᴮₚ","textPreview":"X*ᴮₚ","textChars":4,"textLines":1,"bbox":[458,460,90,24]}
+{"kind":"textbox","id":"sh/8r2tc3y1","slide":10,"text":"saturated equilibrium state at Tₚ, Pₚ","textPreview":"saturated equilibrium state at Tₚ, Pₚ","textChars":37,"textLines":1,"bbox":[458,495,290,24]}
+{"kind":"textbox","id":"sh/9sbu58fm","slide":10,"text":"Interpretation: the pore is first solved as dry. If RHₚ > 1, Eq. 16 quantifies the change in diffusive rate caused by replacing its dry value Xᴮₚ with local equilibrium X*ᴮₚ. It is a nucleation diagnostic, not a liquid-volume update.","textPreview":"Interpretation: the pore is first solved as dry. If RHₚ > 1, Eq. 16 quantifies the change in diffusive rate caused by replacing its dry v...","textChars":233,"textLines":1,"bbox":[68,604,1110,50]}
+{"kind":"textbox","id":"sh/m5kbadgb","slide":10,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/kuwfnb","slide":10,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/8t58i5","slide":11,"title":"7 | EQUILIBRIUM INTERFACE: PAPER EQ. 17","textShapes":8}
+{"kind":"textbox","id":"sh/ny1svq10","slide":11,"text":"7 | EQUILIBRIUM INTERFACE: PAPER EQ. 17","textPreview":"7 | EQUILIBRIUM INTERFACE: PAPER EQ. 17","textChars":39,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/oza9ovil","slide":11,"text":"Equation 17 is the physical vapor-to-liquid interface rate","textPreview":"Equation 17 is the physical vapor-to-liquid interface rate","textChars":58,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/p0jax0jq","slide":11,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/a1crq50b","slide":11,"bbox":[68,184,438,332]}
+{"kind":"textbox","id":"sh/b2lszq1w","slide":11,"text":"At each wet pore k","textPreview":"At each wet pore k","textChars":18,"textLines":1,"bbox":[94,207,330,26]}
+{"kind":"textbox","id":"sh/c3u9svih","slide":11,"text":"pᴴ²ᴼ,ₖ = pₛₐₜ(Tₖ)\nx*ᴴ²ᴼ,ₖ = pₛₐₜ(Tₖ)/Pₖ\nx*ᴮ,ₖ = 1 − x*ᴴ²ᴼ,ₖ\nX*ᴮ,ₖ = ln(x*ᴮ,ₖ)","textPreview":"pᴴ²ᴼ,ₖ = pₛₐₜ(Tₖ) | x*ᴴ²ᴼ,ₖ = pₛₐₜ(Tₖ)/Pₖ | x*ᴮ,ₖ = 1 − x*ᴴ²ᴼ,ₖ | X*ᴮ,ₖ = ln(x*ᴮ,ₖ)","textChars":77,"textLines":4,"bbox":[94,254,360,190]}
+{"kind":"shape","id":"sh/x43a10j2","slide":11,"bbox":[530,335,72,32]}
+{"kind":"shape","id":"sh/y5cru50n","slide":11,"bbox":[628,184,568,332]}
+{"kind":"textbox","id":"sh/z6ls3a18","slide":11,"text":"Eq. 17","textPreview":"Eq. 17","textChars":6,"textLines":1,"bbox":[654,207,220,26]}
+{"kind":"textbox","id":"sh/7mtcb654","slide":11,"text":"ṅₖ = Σₚ gᵈₖₚ [ ln(xᴮₚ) − ln(x*ᴮₖ) ]\n     = Σₚ gᵈₖₚ (Xᴮₚ − X*ᴮₖ)\n\nProject sign convention:\n+ ṅliq,ₖ = condensation / liquid gain\n− ṅliq,ₖ = evaporation / liquid loss","textPreview":"ṅₖ = Σₚ gᵈₖₚ [ ln(xᴮₚ) − ln(x*ᴮₖ) ] |      = Σₚ gᵈₖₚ (Xᴮₚ − X*ᴮₖ) |  | Project sign convention: | + ṅliq,ₖ = condensation / liquid gain...","textChars":167,"textLines":6,"bbox":[654,255,500,210]}
+{"kind":"textbox","id":"sh/m1kbi14j","slide":11,"text":"Implementation: set_value_BC(X*B,k) at interface pores and obtain the net pore rate from OpenPNM FickianDiffusion.","textPreview":"Implementation: set_value_BC(X*B,k) at interface pores and obtain the net pore rate from OpenPNM FickianDiffusion.","textChars":114,"textLines":1,"bbox":[68,570,1120,32]}
+{"kind":"textbox","id":"sh/9ovudgna","slide":11,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/8t58i5","slide":11,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/3fdngj","slide":12,"title":"DETAIL | INTERFACE MASS BALANCE","textShapes":11}
+{"kind":"textbox","id":"sh/87yls7q9","slide":12,"text":"DETAIL | INTERFACE MASS BALANCE","textPreview":"DETAIL | INTERFACE MASS BALANCE","textChars":31,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/76pkz2po","slide":12,"text":"How to read Eq. 17 term by term","textPreview":"How to read Eq. 17 term by term","textChars":31,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/mlg3qh83","slide":12,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/hcr25w7q","slide":12,"bbox":[68,175,1120,100]}
+{"kind":"textbox","id":"sh/wbilwrq5","slide":12,"text":"ṅₖ = Σₚ gᵈₖₚ (Xᴮₚ − X*ᴮₖ)","textPreview":"ṅₖ = Σₚ gᵈₖₚ (Xᴮₚ − X*ᴮₖ)","textChars":26,"textLines":1,"bbox":[96,207,1040,34]}
+{"kind":"shape","id":"sh/va9k3mpk","slide":12,"bbox":[68,330,330,155]}
+{"kind":"textbox","id":"sh/u903uh8z","slide":12,"text":"1. Fix equilibrium","textPreview":"1. Fix equilibrium","textChars":18,"textLines":1,"bbox":[86,350,290,24]}
+{"kind":"textbox","id":"sh/xgn2ts7m","slide":12,"text":"At wet pore k: Xᴮ = X*ᴮₖ. This is an OpenPNM Dirichlet boundary.","textPreview":"At wet pore k: Xᴮ = X*ᴮₖ. This is an OpenPNM Dirichlet boundary.","textChars":64,"textLines":1,"bbox":[86,395,288,64]}
+{"kind":"shape","id":"sh/cfe1knq1","slide":12,"bbox":[440,330,330,155]}
+{"kind":"textbox","id":"sh/ixwryto7","slide":12,"text":"2. Re-solve vapor","textPreview":"2. Re-solve vapor","textChars":17,"textLines":1,"bbox":[458,350,290,24]}
+{"kind":"textbox","id":"sh/jy5sreps","slide":12,"text":"Every neighboring dry pore p supplies or removes vapor through gᵈₖₚ.","textPreview":"Every neighboring dry pore p supplies or removes vapor through gᵈₖₚ.","textChars":68,"textLines":1,"bbox":[458,395,288,64]}
+{"kind":"shape","id":"sh/kzet0j6d","slide":12,"bbox":[812,330,330,155]}
+{"kind":"textbox","id":"sh/507ato7y","slide":12,"text":"3. Sum the interface flux","textPreview":"3. Sum the interface flux","textChars":25,"textLines":1,"bbox":[830,350,290,24]}
+{"kind":"textbox","id":"sh/6lgb2toj","slide":12,"text":"Positive project value = condensation; negative value = evaporation.","textPreview":"Positive project value = condensation; negative value = evaporation.","textChars":68,"textLines":1,"bbox":[830,395,288,64]}
+{"kind":"textbox","id":"sh/7mpsvyp4","slide":12,"text":"The rate is not imposed by a separate interface coefficient. It is the conservative net rate returned by the same OpenPNM FickianDiffusion solution that supplies the vapor field.","textPreview":"The rate is not imposed by a separate interface coefficient. It is the conservative net rate returned by the same OpenPNM FickianDiffusio...","textChars":178,"textLines":1,"bbox":[68,555,1110,40]}
+{"kind":"textbox","id":"sh/snyt436p","slide":12,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/3fdngj","slide":12,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/r7gts4","slide":13,"title":"8 | DIRECT RELATION","textShapes":16}
+{"kind":"textbox","id":"sh/je1kva1k","slide":13,"text":"8 | DIRECT RELATION","textPreview":"8 | DIRECT RELATION","textChars":19,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/kfa1of25","slide":13,"text":"Eq. 16 and Eq. 17 answer different but connected questions","textPreview":"Eq. 16 and Eq. 17 answer different but connected questions","textChars":58,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/lgj2x0jq","slide":13,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/6hsjq5kb","slide":13,"bbox":[68,222,230,210]}
+{"kind":"textbox","id":"sh/7ilkza1w","slide":13,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[86,243,35,34]}
+{"kind":"textbox","id":"sh/8ju1sf21","slide":13,"text":"Dry fields","textPreview":"Dry fields","textChars":10,"textLines":1,"bbox":[86,287,190,25]}
+{"kind":"textbox","id":"sh/tk321kjm","slide":13,"text":"Fourier T + vapor X_B\n→ RH","textPreview":"Fourier T + vapor X_B | → RH","textChars":26,"textLines":2,"bbox":[86,327,190,70]}
+{"kind":"shape","id":"sh/u5cjupk7","slide":13,"bbox":[304,310,34,20]}
+{"kind":"shape","id":"sh/v6lk3u1s","slide":13,"bbox":[348,222,230,210]}
+{"kind":"textbox","id":"sh/7itsbmlo","slide":13,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[366,243,35,34]}
+{"kind":"textbox","id":"sh/6hkr2hk3","slide":13,"text":"Eq. 16","textPreview":"Eq. 16","textChars":6,"textLines":1,"bbox":[366,287,190,25]}
+{"kind":"textbox","id":"sh/tkbadw3e","slide":13,"text":"Does RH > 1 create an eligible\nequilibrium interface?","textPreview":"Does RH > 1 create an eligible | equilibrium interface?","textChars":53,"textLines":2,"bbox":[366,327,190,70]}
+{"kind":"shape","id":"sh/8j294r2t","slide":13,"bbox":[584,310,34,20]}
+{"kind":"shape","id":"sh/jets72lc","slide":13,"bbox":[628,222,230,210]}
+{"kind":"textbox","id":"sh/ytkryh4r","slide":13,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[646,243,35,34]}
+{"kind":"textbox","id":"sh/lgba9c3i","slide":13,"text":"Topology","textPreview":"Topology","textChars":8,"textLines":1,"bbox":[646,287,190,25]}
+{"kind":"textbox","id":"sh/kf2907mx","slide":13,"text":"Wet mask; dry-wet links active;\nwet-wet vapor links blocked","textPreview":"Wet mask; dry-wet links active; | wet-wet vapor links blocked","textChars":59,"textLines":2,"bbox":[646,327,190,70]}
+{"kind":"shape","id":"sh/3adsj6lg","slide":13,"bbox":[864,310,34,20]}
+{"kind":"shape","id":"sh/2p4ra1kb","slide":13,"bbox":[908,222,230,210]}
+{"kind":"textbox","id":"sh/e58v254j","slide":13,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[926,243,35,34]}
+{"kind":"textbox","id":"sh/z6hcba5o","slide":13,"text":"Eq. 17","textPreview":"Eq. 17","textChars":6,"textLines":1,"bbox":[926,287,190,25]}
+{"kind":"textbox","id":"sh/07qd4fm9","slide":13,"text":"What is the signed rate at\neach physical interface?","textPreview":"What is the signed rate at | each physical interface?","textChars":51,"textLines":2,"bbox":[926,327,190,70]}
+{"kind":"shape","id":"sh/18zudknu","slide":13,"bbox":[68,500,1060,70]}
+{"kind":"textbox","id":"sh/m98v6p4f","slide":13,"text":"Direct connection: Eq. 16 provides the first X*B Dirichlet location; Eq. 17 re-solves the whole gas field with that boundary and returns the actual interface flux.","textPreview":"Direct connection: Eq. 16 provides the first X*B Dirichlet location; Eq. 17 re-solves the whole gas field with that boundary and returns ...","textChars":163,"textLines":1,"bbox":[92,520,1015,28]}
+{"kind":"textbox","id":"sh/nahcfa50","slide":13,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/r7gts4","slide":13,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/a8h8y7","slide":14,"title":"9 | NECESSARY SUPPORT FOR EQ. 17","textShapes":13}
+{"kind":"textbox","id":"sh/xobulcv2","slide":14,"text":"9 | NECESSARY SUPPORT FOR EQ. 17","textPreview":"9 | NECESSARY SUPPORT FOR EQ. 17","textChars":32,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/a10baxwr","slide":14,"text":"The wet/dry topology prevents nonphysical vapor paths","textPreview":"The wet/dry topology prevents nonphysical vapor paths","textChars":53,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/bm9cj2dc","slide":14,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/kr2tg7et","slide":14,"bbox":[82,220,310,220]}
+{"kind":"shape","id":"sh/lsbupcve","slide":14,"bbox":[137,280,58,58]}
+{"kind":"shape","id":"sh/ypkbehwn","slide":14,"bbox":[276,280,58,58]}
+{"kind":"shape","id":"sh/zqtcn2d8","slide":14,"bbox":[208,294,62,22]}
+{"kind":"textbox","id":"sh/0vit4nep","slide":14,"text":"dry–dry","textPreview":"dry–dry","textChars":7,"textLines":1,"bbox":[108,240,255,25]}
+{"kind":"textbox","id":"sh/1wrudsvu","slide":14,"text":"normal g_d","textPreview":"normal g_d","textChars":10,"textLines":1,"bbox":[108,360,255,25]}
+{"kind":"textbox","id":"sh/x8jypoz2","slide":14,"text":"gas diffusion continues","textPreview":"gas diffusion continues","textChars":23,"textLines":1,"bbox":[108,397,255,28]}
+{"kind":"shape","id":"sh/cnaxgjyh","slide":14,"bbox":[447,220,310,220]}
+{"kind":"shape","id":"sh/bm1gnehw","slide":14,"bbox":[502,280,58,58]}
+{"kind":"shape","id":"sh/alsfe9gb","slide":14,"bbox":[641,280,58,58]}
+{"kind":"shape","id":"sh/lc3ytozy","slide":14,"bbox":[573,294,62,22]}
+{"kind":"textbox","id":"sh/kbuxkjyd","slide":14,"text":"dry–wet","textPreview":"dry–wet","textChars":7,"textLines":1,"bbox":[473,240,255,25]}
+{"kind":"textbox","id":"sh/zalgrehs","slide":14,"text":"normal g_d","textPreview":"normal g_d","textChars":10,"textLines":1,"bbox":[473,360,255,25]}
+{"kind":"textbox","id":"sh/y9sfi9gn","slide":14,"text":"wet pore is X*B Dirichlet","textPreview":"wet pore is X*B Dirichlet","textChars":25,"textLines":1,"bbox":[473,397,255,28]}
+{"kind":"shape","id":"sh/9g3yx8za","slide":14,"bbox":[812,220,310,220]}
+{"kind":"shape","id":"sh/8fuho3yp","slide":14,"bbox":[867,280,58,58]}
+{"kind":"shape","id":"sh/svm9gbax","slide":14,"bbox":[1006,280,58,58]}
+{"kind":"shape","id":"sh/dwvq9wbi","slide":14,"bbox":[938,294,62,22]}
+{"kind":"textbox","id":"sh/qt4re1sr","slide":14,"text":"wet–wet","textPreview":"wet–wet","textChars":7,"textLines":1,"bbox":[838,240,255,25]}
+{"kind":"textbox","id":"sh/rud876tc","slide":14,"text":"g_d = 0","textPreview":"g_d = 0","textChars":7,"textLines":1,"bbox":[838,360,255,25]}
+{"kind":"textbox","id":"sh/0z69kba9","slide":14,"text":"no direct vapor flux through liquid","textPreview":"no direct vapor flux through liquid","textChars":35,"textLines":1,"bbox":[838,397,255,28]}
+{"kind":"textbox","id":"sh/10fadgbe","slide":14,"text":"Only wet pores with a dry neighbor are Eq. 17 gas-liquid interface pores. Fully internal wet pores are numerical anchors, not separate vapor interfaces.","textPreview":"Only wet pores with a dry neighbor are Eq. 17 gas-liquid interface pores. Fully internal wet pores are numerical anchors, not separate va...","textChars":152,"textLines":1,"bbox":[82,530,1080,32]}
+{"kind":"textbox","id":"sh/ex4ri1s3","slide":14,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/a8h8y7","slide":14,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/4olgk2","slide":15,"title":"10 | WHY EQ. 18 IS NEEDED","textShapes":11}
+{"kind":"textbox","id":"sh/dsbep8n6","slide":15,"text":"10 | WHY EQ. 18 IS NEEDED","textPreview":"10 | WHY EQ. 18 IS NEEDED","textChars":25,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/q5kfud4v","slide":15,"text":"Equation 18 converts local interface rates into a cluster-level balance","textPreview":"Equation 18 converts local interface rates into a cluster-level balance","textChars":71,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/r6twni5g","slide":15,"bbox":[68,124,1140,2]}
+{"kind":"textbox","id":"sh/432xs3mp","slide":15,"text":"Eq. 17 gives many local rates ṅₖ. A capillary cluster can grow or shrink only from their net amount.","textPreview":"Eq. 17 gives many local rates ṅₖ. A capillary cluster can grow or shrink only from their net amount.","textChars":101,"textLines":1,"bbox":[68,155,1110,34]}
+{"kind":"shape","id":"sh/54bel8na","slide":15,"bbox":[68,224,430,300]}
+{"kind":"textbox","id":"sh/i1kfqt4j","slide":15,"text":"Cluster c","textPreview":"Cluster c","textChars":9,"textLines":1,"bbox":[96,244,220,26]}
+{"kind":"shape","id":"sh/32twjy54","slide":15,"bbox":[150,330,70,70]}
+{"kind":"textbox","id":"sh/ozmx4nmt","slide":15,"text":"ṅ₁","textPreview":"ṅ₁","textChars":3,"textLines":1,"bbox":[162,352,48,25]}
+{"kind":"shape","id":"sh/p0fyxsne","slide":15,"bbox":[276,290,70,70]}
+{"kind":"textbox","id":"sh/lczehg7m","slide":15,"text":"ṅ₂","textPreview":"ṅ₂","textChars":3,"textLines":1,"bbox":[288,312,48,25]}
+{"kind":"shape","id":"sh/kbqxov61","slide":15,"bbox":[365,370,70,70]}
+{"kind":"textbox","id":"sh/jaxwfqpg","slide":15,"text":"ṅ₃","textPreview":"ṅ₃","textChars":3,"textLines":1,"bbox":[377,392,48,25]}
+{"kind":"shape","id":"sh/y9ovmlob","slide":15,"bbox":[520,350,72,32]}
+{"kind":"shape","id":"sh/xofedg7q","slide":15,"bbox":[620,224,548,300]}
+{"kind":"textbox","id":"sh/wn6dkb65","slide":15,"text":"Paper Eq. 18","textPreview":"Paper Eq. 18","textChars":12,"textLines":1,"bbox":[650,247,300,27]}
+{"kind":"textbox","id":"sh/bmxwb6pk","slide":15,"text":"ṅnet,ᶜ = Σₖ₌₁ᴺ ṅₖ\n\npositive: cluster receives liquid\nnegative: cluster loses liquid\n\nThe sum includes only interface pores that\nbelong to the same connected cluster.","textPreview":"ṅnet,ᶜ = Σₖ₌₁ᴺ ṅₖ |  | positive: cluster receives liquid | negative: cluster loses liquid |  | The sum includes only interface pores th...","textChars":167,"textLines":7,"bbox":[650,298,460,170]}
+{"kind":"textbox","id":"sh/alovi1oz","slide":15,"text":"Without Eq. 18, Eq. 17 reports condensation and evaporation but cannot determine the net fate of a connected liquid cluster.","textPreview":"Without Eq. 18, Eq. 17 reports condensation and evaporation but cannot determine the net fate of a connected liquid cluster.","textChars":124,"textLines":1,"bbox":[68,570,1100,30]}
+{"kind":"textbox","id":"sh/hkjepk7u","slide":15,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/4olgk2","slide":15,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/91clzg","slide":16,"title":"11 | WHY EQ. 19 IS NEEDED","textShapes":8}
+{"kind":"textbox","id":"sh/ozypgf6l","slide":16,"text":"11 | WHY EQ. 19 IS NEEDED","textPreview":"11 | WHY EQ. 19 IS NEEDED","textChars":25,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/nyponap0","slide":16,"text":"Equation 19 maps a cluster rate to the next pore-filling or drainage event","textPreview":"Equation 19 maps a cluster rate to the next pore-filling or drainage event","textChars":74,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/2xg7epof","slide":16,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/1w76lk7u","slide":16,"bbox":[68,190,470,320]}
+{"kind":"textbox","id":"sh/0vypcf6p","slide":16,"text":"Next capillary event","textPreview":"Next capillary event","textChars":20,"textLines":1,"bbox":[96,214,300,26]}
+{"kind":"textbox","id":"sh/fupojap4","slide":16,"text":"IP identifies the next pore l\nthat this cluster would fill or drain.\n\nv_l = pore volume + connecting throat\nvolume + partial filling correction","textPreview":"IP identifies the next pore l | that this cluster would fill or drain. |  | v_l = pore volume + connecting throat | volume + partial fill...","textChars":143,"textLines":5,"bbox":[96,267,380,170]}
+{"kind":"shape","id":"sh/etg7a5oj","slide":16,"bbox":[568,334,80,34]}
+{"kind":"shape","id":"sh/ts76h07y","slide":16,"bbox":[678,190,500,320]}
+{"kind":"textbox","id":"sh/sre58v6d","slide":16,"text":"Paper Eq. 19","textPreview":"Paper Eq. 19","textChars":12,"textLines":1,"bbox":[706,214,280,26]}
+{"kind":"textbox","id":"sh/q943ad03","slide":16,"text":"Paper:  Δtᶜ = vₗ / ṅnet,ᶜ\n\nSystem step:  Δt = minᶜ(Δtᶜ)\n\nFor unit consistency, if ṅ is mol/s use\nV̇ᶜ = ṅnet,ᶜ V̄ₗ before comparing to vₗ.\nThen inventory and the selected capillary\nevent are advanced.","textPreview":"Paper:  Δtᶜ = vₗ / ṅnet,ᶜ |  | System step:  Δt = minᶜ(Δtᶜ) |  | For unit consistency, if ṅ is mol/s use | V̇ᶜ = ṅnet,ᶜ V̄ₗ before com...","textChars":202,"textLines":8,"bbox":[706,267,410,190]}
+{"kind":"textbox","id":"sh/bax4ji1o","slide":16,"text":"Eq. 19 is a pseudo-time rule, not a physical flow solver: it synchronizes multiple clusters through the earliest fill/drain event.","textPreview":"Eq. 19 is a pseudo-time rule, not a physical flow solver: it synchronizes multiple clusters through the earliest fill/drain event.","textChars":130,"textLines":1,"bbox":[68,570,1120,32]}
+{"kind":"textbox","id":"sh/cb6lcni9","slide":16,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/91clzg","slide":16,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/c2bwuz","slide":17,"title":"12 | HOW ALL EQUATIONS COUPLE","textShapes":19}
+{"kind":"textbox","id":"sh/54nqtgjq","slide":17,"text":"12 | HOW ALL EQUATIONS COUPLE","textPreview":"12 | HOW ALL EQUATIONS COUPLE","textChars":29,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/i1w7il0f","slide":17,"text":"The full paper procedure is a field-event-field feedback loop","textPreview":"The full paper procedure is a field-event-field feedback loop","textChars":61,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/j258rq10","slide":17,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/s7y9ovih","slide":17,"bbox":[90,165,230,62]}
+{"kind":"textbox","id":"sh/ts7qx0j2","slide":17,"text":"Heat solve","textPreview":"Heat solve","textChars":10,"textLines":1,"bbox":[108,183,190,22]}
+{"kind":"shape","id":"sh/65wrml0b","slide":17,"bbox":[342,185,54,20]}
+{"kind":"shape","id":"sh/r6p8vq1w","slide":17,"bbox":[418,165,230,62]}
+{"kind":"textbox","id":"sh/gvy9sfid","slide":17,"text":"T","textPreview":"T","textChars":1,"textLines":1,"bbox":[436,183,190,22]}
+{"kind":"shape","id":"sh/1w7q10jy","slide":17,"bbox":[670,185,54,20]}
+{"kind":"shape","id":"sh/lozyh8ve","slide":17,"bbox":[746,165,360,62]}
+{"kind":"textbox","id":"sh/knqh8nut","slide":17,"text":"FourierConduction","textPreview":"FourierConduction","textChars":17,"textLines":1,"bbox":[764,183,330,22]}
+{"kind":"shape","id":"sh/zmhgfid8","slide":17,"bbox":[90,253,230,62]}
+{"kind":"textbox","id":"sh/yl8f6dcn","slide":17,"text":"Vapor solve","textPreview":"Vapor solve","textChars":11,"textLines":1,"bbox":[108,271,190,22]}
+{"kind":"shape","id":"sh/9sjylsva","slide":17,"bbox":[342,273,54,20]}
+{"kind":"shape","id":"sh/8rqhcnu5","slide":17,"bbox":[418,253,230,62]}
+{"kind":"textbox","id":"sh/7qhgjidk","slide":17,"text":"X_B, xH₂O","textPreview":"X_B, xH₂O","textChars":9,"textLines":1,"bbox":[436,271,190,22]}
+{"kind":"shape","id":"sh/mp8zadcz","slide":17,"bbox":[670,273,54,20]}
+{"kind":"shape","id":"sh/pwfy9ov6","slide":17,"bbox":[746,253,360,62]}
+{"kind":"textbox","id":"sh/ov6x03ul","slide":17,"text":"FickianDiffusion + Eq. 1–3","textPreview":"FickianDiffusion + Eq. 1–3","textChars":26,"textLines":1,"bbox":[764,271,330,22]}
+{"kind":"shape","id":"sh/gzahw32h","slide":17,"bbox":[90,341,230,62]}
+{"kind":"textbox","id":"sh/10jyp832","slide":17,"text":"Thermodynamics","textPreview":"Thermodynamics","textChars":14,"textLines":1,"bbox":[108,359,190,22]}
+{"kind":"shape","id":"sh/ex8zutkb","slide":17,"bbox":[342,361,54,20]}
+{"kind":"shape","id":"sh/fy1gnylw","slide":17,"bbox":[418,341,230,62]}
+{"kind":"textbox","id":"sh/o3ah032t","slide":17,"text":"RH, X*B","textPreview":"RH, X*B","textChars":7,"textLines":1,"bbox":[436,359,190,22]}
+{"kind":"shape","id":"sh/p4jyt83y","slide":17,"bbox":[670,361,54,20]}
+{"kind":"shape","id":"sh/21szytkn","slide":17,"bbox":[746,341,360,62]}
+{"kind":"textbox","id":"sh/321gryl8","slide":17,"text":"Antoine + local P","textPreview":"Antoine + local P","textChars":17,"textLines":1,"bbox":[764,359,330,22]}
+{"kind":"shape","id":"sh/c7uh4n2p","slide":17,"bbox":[90,429,230,62]}
+{"kind":"textbox","id":"sh/d83yxs3a","slide":17,"text":"Condensation","textPreview":"Condensation","textChars":12,"textLines":1,"bbox":[108,447,190,22]}
+{"kind":"shape","id":"sh/n25knm5c","slide":17,"bbox":[342,449,54,20]}
+{"kind":"shape","id":"sh/m1wjuh4r","slide":17,"bbox":[418,429,230,62]}
+{"kind":"textbox","id":"sh/9on2pwni","slide":17,"text":"ṅliq,k","textPreview":"ṅliq,k","textChars":7,"textLines":1,"bbox":[436,447,190,22]}
+{"kind":"shape","id":"sh/8ne1wrmx","slide":17,"bbox":[670,449,54,20]}
+{"kind":"shape","id":"sh/zy50j25g","slide":17,"bbox":[746,429,360,62]}
+{"kind":"textbox","id":"sh/yxcjqx4v","slide":17,"text":"Eq. 16 → Eq. 17","textPreview":"Eq. 16 → Eq. 17","textChars":15,"textLines":1,"bbox":[764,447,330,22]}
+{"kind":"shape","id":"sh/l0n2lcn6","slide":17,"bbox":[90,517,230,62]}
+{"kind":"textbox","id":"sh/0ze1s7m1","slide":17,"text":"Cluster evolution","textPreview":"Cluster evolution","textChars":17,"textLines":1,"bbox":[108,535,190,22]}
+{"kind":"shape","id":"sh/jupkv65k","slide":17,"bbox":[342,537,54,20]}
+{"kind":"shape","id":"sh/itgj214z","slide":17,"bbox":[418,517,230,62]}
+{"kind":"textbox","id":"sh/61wnql0j","slide":17,"text":"ṅnet,c, Δt","textPreview":"ṅnet,c, Δt","textChars":11,"textLines":1,"bbox":[436,535,190,22]}
+{"kind":"shape","id":"sh/r254jq1o","slide":17,"bbox":[670,537,54,20]}
+{"kind":"shape","id":"sh/s3y5svi9","slide":17,"bbox":[746,517,360,62]}
+{"kind":"textbox","id":"sh/d476l0ju","slide":17,"text":"Eq. 18 → Eq. 19 + IP","textPreview":"Eq. 18 → Eq. 19 + IP","textChars":20,"textLines":1,"bbox":[764,535,330,22]}
+{"kind":"shape","id":"sh/idwnml07","slide":17,"bbox":[560,620,54,20]}
+{"kind":"textbox","id":"sh/je54fq1s","slide":17,"text":"updated T changes pₛₐₜ and RH; updated liquid topology changes Eq. 17 interfaces","textPreview":"updated T changes pₛₐₜ and RH; updated liquid topology changes Eq. 17 interfaces","textChars":80,"textLines":1,"bbox":[186,615,760,30]}
+{"kind":"textbox","id":"sh/4ze5ovid","slide":17,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/c2bwuz","slide":17,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/x0bx5e","slide":18,"title":"13 | IMPLEMENTATION STATUS","textShapes":34}
+{"kind":"textbox","id":"sh/254bat8r","slide":18,"text":"13 | IMPLEMENTATION STATUS","textPreview":"13 | IMPLEMENTATION STATUS","textChars":26,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/psvul872","slide":18,"text":"What is already physical, and what Eq. 18–19 would add","textPreview":"What is already physical, and what Eq. 18–19 would add","textChars":54,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/ormtc3qx","slide":18,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/buxcnyp8","slide":18,"bbox":[68,170,505,370]}
+{"kind":"textbox","id":"sh/atobed8n","slide":18,"text":"Implemented in reduced_aghighi_2017","textPreview":"Implemented in reduced_aghighi_2017","textChars":35,"textLines":1,"bbox":[94,195,440,28]}
+{"kind":"textbox","id":"sh/xwfup87e","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,244,18,24]}
+{"kind":"textbox","id":"sh/cv6tg3qt","slide":18,"text":"Prescribed sources: j/(2F), jη","textPreview":"Prescribed sources: j/(2F), jη","textChars":30,"textLines":1,"bbox":[118,244,413,28]}
+{"kind":"textbox","id":"sh/rytsbe94","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,278,18,24]}
+{"kind":"textbox","id":"sh/6xkb298j","slide":18,"text":"Fourier temperature field","textPreview":"Fourier temperature field","textChars":25,"textLines":1,"bbox":[118,278,413,28]}
+{"kind":"textbox","id":"sh/k7yt0ji1","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,312,18,24]}
+{"kind":"textbox","id":"sh/l8rut4z6","slide":18,"text":"Stagnant-film H₂O transport (Eq. 1–3)","textPreview":"Stagnant-film H₂O transport (Eq. 1–3)","textChars":37,"textLines":1,"bbox":[118,312,413,28]}
+{"kind":"textbox","id":"sh/y5gby90v","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,346,18,24]}
+{"kind":"textbox","id":"sh/j6pcrehg","slide":18,"text":"Antoine RH field","textPreview":"Antoine RH field","textChars":16,"textLines":1,"bbox":[118,346,413,28]}
+{"kind":"textbox","id":"sh/8bitojix","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,380,18,24]}
+{"kind":"textbox","id":"sh/tcruxozi","slide":18,"text":"Strict RH > 1 nucleation + Eq. 16","textPreview":"Strict RH > 1 nucleation + Eq. 16","textChars":33,"textLines":1,"bbox":[118,380,413,28]}
+{"kind":"textbox","id":"sh/690b290r","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,414,18,24]}
+{"kind":"textbox","id":"sh/7a9cvehc","slide":18,"text":"Eq. 17 equilibrium-interface rates","textPreview":"Eq. 17 equilibrium-interface rates","textChars":34,"textLines":1,"bbox":[118,414,413,28]}
+{"kind":"textbox","id":"sh/ofetszit","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,448,18,24]}
+{"kind":"textbox","id":"sh/9g7ulkze","slide":18,"text":"wet-wet vapor blocking and vapor balance","textPreview":"wet-wet vapor blocking and vapor balance","textChars":40,"textLines":1,"bbox":[118,448,413,28]}
+{"kind":"shape","id":"sh/pcfapgr2","slide":18,"bbox":[650,170,530,370]}
+{"kind":"textbox","id":"sh/ob69gbah","slide":18,"text":"Needed for evolved liquid-water distribution","textPreview":"Needed for evolved liquid-water distribution","textChars":44,"textLines":1,"bbox":[676,195,460,28]}
+{"kind":"textbox","id":"sh/3axsn69w","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,244,18,24]}
+{"kind":"textbox","id":"sh/29ore1sb","slide":18,"text":"Persistent cluster identities","textPreview":"Persistent cluster identities","textChars":29,"textLines":1,"bbox":[700,244,433,28]}
+{"kind":"textbox","id":"sh/d0zat0ry","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,278,18,24]}
+{"kind":"textbox","id":"sh/czq9kvad","slide":18,"text":"Eq. 18: rate summed per cluster","textPreview":"Eq. 18: rate summed per cluster","textChars":31,"textLines":1,"bbox":[700,278,433,28]}
+{"kind":"textbox","id":"sh/byhsrq98","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,312,18,24]}
+{"kind":"textbox","id":"sh/qd8rilsn","slide":18,"text":"Capillary/IP selection of next pore","textPreview":"Capillary/IP selection of next pore","textChars":35,"textLines":1,"bbox":[700,312,433,28]}
+{"kind":"textbox","id":"sh/l4jax0ra","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,346,18,24]}
+{"kind":"textbox","id":"sh/03q9ovap","slide":18,"text":"Eq. 19: common pseudo-time step","textPreview":"Eq. 19: common pseudo-time step","textChars":31,"textLines":1,"bbox":[700,346,433,28]}
+{"kind":"textbox","id":"sh/yd0f2d4v","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,380,18,24]}
+{"kind":"textbox","id":"sh/jy9gvylg","slide":18,"text":"Liquid inventory and volume update","textPreview":"Liquid inventory and volume update","textChars":34,"textLines":1,"bbox":[700,380,433,28]}
+{"kind":"textbox","id":"sh/kzix43m1","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,414,18,24]}
+{"kind":"textbox","id":"sh/l0byx83m","slide":18,"text":"Latent heat feedback in next heat solve","textPreview":"Latent heat feedback in next heat solve","textChars":39,"textLines":1,"bbox":[700,414,433,28]}
+{"kind":"textbox","id":"sh/61kf6d4r","slide":18,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[678,448,18,24]}
+{"kind":"textbox","id":"sh/72tgzilc","slide":18,"text":"Termination: stable clusters or channel outlet","textPreview":"Termination: stable clusters or channel outlet","textChars":46,"textLines":1,"bbox":[700,448,433,28]}
+{"kind":"textbox","id":"sh/832x8nmx","slide":18,"text":"Conclusion: Eq. 16 and Eq. 17 explain where condensation begins and its local rate. Eq. 18 and Eq. 19 are required to turn those rates into an evolving liquid distribution.","textPreview":"Conclusion: Eq. 16 and Eq. 17 explain where condensation begins and its local rate. Eq. 18 and Eq. 19 are required to turn those rates in...","textChars":172,"textLines":1,"bbox":[68,590,1110,46]}
+{"kind":"textbox","id":"sh/t4by1s3i","slide":18,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/x0bx5e","slide":18,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}
+{"kind":"slide","id":"sl/ve1f44","slide":19,"title":"APPENDIX | PARAMETER MAP","textShapes":34}
+{"kind":"textbox","id":"sh/k7m5s361","slide":19,"text":"APPENDIX | PARAMETER MAP","textPreview":"APPENDIX | PARAMETER MAP","textChars":24,"textLines":1,"bbox":[68,40,750,20]}
+{"kind":"textbox","id":"sh/z6dozipg","slide":19,"text":"Equation dictionary: every quantity has a distinct physical role","textPreview":"Equation dictionary: every quantity has a distinct physical role","textChars":64,"textLines":1,"bbox":[68,62,1140,55]}
+{"kind":"shape","id":"sh/y5knqdob","slide":19,"bbox":[68,124,1140,2]}
+{"kind":"shape","id":"sh/9cv65s7y","slide":19,"bbox":[68,164,520,430]}
+{"kind":"shape","id":"sh/8bm5wn6d","slide":19,"bbox":[662,164,520,430]}
+{"kind":"textbox","id":"sh/7ado3ips","slide":19,"text":"Inputs and transport","textPreview":"Inputs and transport","textChars":20,"textLines":1,"bbox":[94,188,420,26]}
+{"kind":"textbox","id":"sh/m94nudo7","slide":19,"text":"Equilibrium and evolution","textPreview":"Equilibrium and evolution","textChars":25,"textLines":1,"bbox":[688,188,420,26]}
+{"kind":"textbox","id":"sh/pgbmto7e","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,235,18,24]}
+{"kind":"textbox","id":"sh/of25kj6t","slide":19,"text":"j [A m⁻²] — prescribed current density","textPreview":"j [A m⁻²] — prescribed current density","textChars":38,"textLines":1,"bbox":[118,235,413,28]}
+{"kind":"textbox","id":"sh/u98by9oz","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,282,18,24]}
+{"kind":"textbox","id":"sh/vuhc7e5k","slide":19,"text":"η [V] — prescribed irreversible heat per charge","textPreview":"η [V] — prescribed irreversible heat per charge","textChars":47,"textLines":1,"bbox":[118,282,413,28]}
+{"kind":"textbox","id":"sh/gvqt0j65","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,329,18,24]}
+{"kind":"textbox","id":"sh/hwju9ona","slide":19,"text":"T [K] — local Fourier temperature","textPreview":"T [K] — local Fourier temperature","textChars":33,"textLines":1,"bbox":[118,329,413,28]}
+{"kind":"textbox","id":"sh/ixsb2tov","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,376,18,24]}
+{"kind":"textbox","id":"sh/3y1cby5g","slide":19,"text":"P [Pa] — prescribed gas pressure","textPreview":"P [Pa] — prescribed gas pressure","textChars":32,"textLines":1,"bbox":[118,376,413,28]}
+{"kind":"textbox","id":"sh/4zat4361","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,423,18,24]}
+{"kind":"textbox","id":"sh/50jud8nm","slide":19,"text":"DAB [m² s⁻¹] — H₂O binary diffusivity","textPreview":"DAB [m² s⁻¹] — H₂O binary diffusivity","textChars":37,"textLines":1,"bbox":[118,423,413,28]}
+{"kind":"textbox","id":"sh/q1sb6to7","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,470,18,24]}
+{"kind":"textbox","id":"sh/r21cfy5s","slide":19,"text":"r [m], L [m] — local pore/throat geometry","textPreview":"r [m], L [m] — local pore/throat geometry","textChars":41,"textLines":1,"bbox":[118,470,413,28]}
+{"kind":"textbox","id":"sh/n6ls3ilk","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[96,517,18,24]}
+{"kind":"textbox","id":"sh/m5cbud4z","slide":19,"text":"g_d [mol s⁻¹] — vapor conductance in X_B space","textPreview":"g_d [mol s⁻¹] — vapor conductance in X_B space","textChars":46,"textLines":1,"bbox":[118,517,413,28]}
+{"kind":"textbox","id":"sh/9s3a583q","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,235,18,24]}
+{"kind":"textbox","id":"sh/orutw3m5","slide":19,"text":"xH₂O [–] — H₂O mole fraction","textPreview":"xH₂O [–] — H₂O mole fraction","textChars":28,"textLines":1,"bbox":[712,235,413,28]}
+{"kind":"textbox","id":"sh/z21szylo","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,282,18,24]}
+{"kind":"textbox","id":"sh/e1sbqt43","slide":19,"text":"x_B [–] — stagnant gas fraction = 1 − xH₂O","textPreview":"x_B [–] — stagnant gas fraction = 1 − xH₂O","textChars":42,"textLines":1,"bbox":[712,282,413,28]}
+{"kind":"textbox","id":"sh/143a183u","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,329,18,24]}
+{"kind":"textbox","id":"sh/03uts3m9","slide":19,"text":"X_B [–] — ln(x_B), solved transport variable","textPreview":"X_B [–] — ln(x_B), solved transport variable","textChars":44,"textLines":1,"bbox":[712,329,413,28]}
+{"kind":"textbox","id":"sh/ry1svelc","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,376,18,24]}
+{"kind":"textbox","id":"sh/qxsrmt47","slide":19,"text":"p_sat(T) [Pa] — Antoine saturation pressure","textPreview":"p_sat(T) [Pa] — Antoine saturation pressure","textChars":43,"textLines":1,"bbox":[712,376,413,28]}
+{"kind":"textbox","id":"sh/g36pwf2p","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,423,18,24]}
+{"kind":"textbox","id":"sh/h4zq5kja","slide":19,"text":"RH [–] — pH₂O / p_sat","textPreview":"RH [–] — pH₂O / p_sat","textChars":21,"textLines":1,"bbox":[712,423,413,28]}
+{"kind":"textbox","id":"sh/uho7upkz","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,470,18,24]}
+{"kind":"textbox","id":"sh/v2x83u14","slide":19,"text":"ṅ_k [mol s⁻¹] — interface condensation/evaporation","textPreview":"ṅ_k [mol s⁻¹] — interface condensation/evaporation","textChars":51,"textLines":1,"bbox":[712,470,413,28]}
+{"kind":"textbox","id":"sh/47qp0z21","slide":19,"text":"•","textPreview":"•","textChars":1,"textLines":1,"bbox":[690,517,18,24]}
+{"kind":"textbox","id":"sh/58zq94jm","slide":19,"text":"v_l [m³ mol⁻¹ equivalent] — volume required for next capillary event","textPreview":"v_l [m³ mol⁻¹ equivalent] — volume required for next capillary event","textChars":68,"textLines":1,"bbox":[712,517,413,28]}
+{"kind":"textbox","id":"sh/i587ypkv","slide":19,"text":"Each arrow in the main flow is either a field-to-property relation (for example T → p_sat) or a rate-to-state relation (for example Σṅ_k → Δt).","textPreview":"Each arrow in the main flow is either a field-to-property relation (for example T → p_sat) or a rate-to-state relation (for example Σṅ_k...","textChars":144,"textLines":1,"bbox":[68,625,1110,28]}
+{"kind":"textbox","id":"sh/36h87u1g","slide":19,"text":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textPreview":"Aghighi & Gostick (2017) | Reduced GDL condensation route","textChars":57,"textLines":1,"bbox":[68,682,1140,16]}
+{"kind":"notes","id":"nt/ve1f44","slide":19,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem. Eqs. (1)-(3), (16)-(19), Fig. 3 and Fig. 5.\n- Project implementation: reduced_aghighi_2017, Steps 3-7c.\n"}

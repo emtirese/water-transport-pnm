@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "stage": "0",
+      "diagnostic": "network / labels",
+      "status": "PASS",
+      "metric": "mode=structured_cubic; Np=4, Nt=3",
+      "notes": "Resolved geometry metadata unavailable; bottom=1, rib=1, channel=1"
+    },
+    {
+      "stage": "1",
+      "diagnostic": "Fourier temperature",
+      "status": "PASS",
+      "metric": "{'min': 350.15, 'mean': 350.9125, 'max': 352.0}",
+      "notes": "T_rib=350.15 K; energy balance: not available from current results"
+    },
+    {
+      "stage": "2",
+      "diagnostic": "H\u2082O transport properties",
+      "status": "PASS",
+      "metric": "D_AB={'min': 2.5e-05, 'mean': 2.5e-05, 'max': 2.5e-05}, cD={'min': 0.0008655253107034245, 'mean': 0.0008682110472907303, 'max': 0.000870098270363003}, g_d={'min': 1e-12, 'mean': 1e-12, 'max': 1e-12}",
+      "notes": "Aghighi-Gostick Eq. (2)/(3)"
+    },
+    {
+      "stage": "3",
+      "diagnostic": "dry FickianDiffusion",
+      "status": "PASS",
+      "metric": "X_B={'min': -0.2, 'mean': -0.14250000000000002, 'max': -0.1}, x_H2O={'min': 0.09516258196404048, 'mean': 0.13220085393596084, 'max': 0.18126924692201818}",
+      "notes": "Dry boundary-rate balance is not retained separately after a wet re-solve; no additional solve was performed."
+    },
+    {
+      "stage": "4",
+      "diagnostic": "relative humidity",
+      "status": "PASS",
+      "metric": "RH={'min': 0.7, 'mean': 0.8500000000000001, 'max': 1.1}, RH>1=1, eligible=1",
+      "notes": "excluded channel/bottom supersaturated=0"
+    },
+    {
+      "stage": "5",
+      "diagnostic": "Eq. (16) nucleation",
+      "status": "PASS",
+      "metric": "accepted sites=1, r_c={'min': -1e-12, 'mean': -2.5e-13, 'max': 0.0}",
+      "notes": "r1/r2 use dry neighbours and dry conductance."
+    },
+    {
+      "stage": "6",
+      "diagnostic": "Eq. (17) interface re-solve",
+      "status": "PASS",
+      "metric": "wet=1, interface=1, residual=0.000e+00 mol/s",
+      "notes": "cond=2e-12, evap=0.0, net=2e-12"
+    }
+  ],
+  "limitations": [
+    "No finite liquid pore saturation or liquid-volume evolution.",
+    "No invasion percolation and no Eq. (18)/(19) cluster pseudo-time evolution.",
+    "No latent-heat feedback or repeated global heat-vapor-topology iteration.",
+    "No O\u2082 transport/electrochemistry coupling in the reduced core route.",
+    "The wet mask is an interface/topology representation, not a physical saturation solution."
+  ]
+}

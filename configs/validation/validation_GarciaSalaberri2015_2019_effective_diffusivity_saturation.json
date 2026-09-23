@@ -1,0 +1,64 @@
+{
+  "validation": {
+    "name": "validation_GarciaSalaberri2015_2019_effective_diffusivity_saturation",
+    "folder_name": "track_2_relative_diffusivity_saturation",
+    "literature_reference": [
+      "Garcia-Salaberri et al. 2015, Effective diffusivity in partially saturated carbon-fiber GDLs.",
+      "Garcia-Salaberri et al. 2019, Implications of inherent inhomogeneities in thin carbon fiber-based GDLs."
+    ],
+    "purpose": "Stage 2 validation structure for saturation-dependent oxygen transport and normalized effective diffusivity.",
+    "implementation_stage": "Stage 2: saturation-dependent O2 transport validation",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Current structured synthetic geometry with literature-inspired interpretation of under-rib and under-channel regions.",
+    "wettability_profile": "Shared structured wettability/contact-angle settings from the base configuration.",
+    "placement_models": [
+      "custom_condensation_weighted",
+      "condensation_nucleated_ip",
+      "openpnm_ip_cl_injection_reference"
+    ],
+    "capillary_pressure_models": [
+      "configured current capillary model"
+    ],
+    "active_models_note": [
+      "Dry reference calculation and saturation definition are reported from the shared pipeline outputs.",
+      "Comparison remains surrogate until literature-specific geometries are added.",
+      "Blocked-throat O2 transport defaults to liquid_diffusion_physical; 1e-12 is retained only as an explicit impermeable/heuristic sensitivity, not the default physical model."
+    ],
+    "plots": {
+      "publication_core": [
+        "relative_diffusivity_vs_saturation.png",
+        "pressure_vs_saturation.png",
+        "effective_diffusivity_vs_mean_saturation.png",
+        "local_saturation_vs_diffusivity_summary.png",
+        "in_plane_liquid_saturation_CL_surface.png",
+        "in_plane_liquid_saturation_top_surface.png",
+        "in_plane_O2_accessibility_CL_surface.png",
+        "in_plane_O2_accessibility_top_surface.png",
+        "through_plane_saturation_profile_z.png"
+      ],
+      "supplementary": [
+        "under_rib_vs_under_channel_saturation.png",
+        "under_rib_channel_saturation_ratio.png"
+      ],
+      "diagnostics": []
+    },
+    "output_dir": "outputs/comparison_panels/track_2_relative_diffusivity_saturation",
+    "limitations_note": "This folder is currently a Garcia-Salaberri-inspired transport-validation structure using the existing synthetic geometry.",
+    "acceptance_criteria": [
+      "relative diffusivity D_eff/D_dry vs saturation generated from pressure-sequence states",
+      "many saturation points generated along the capillary-pressure sequence, not one point per geometry",
+      "under-rib vs under-channel metrics generated where geometry supports it",
+      "saturation definition reported",
+      "dry reference D_eff reported when available"
+    ],
+    "track_number": 2,
+    "track_title": "Relative diffusivity versus liquid saturation",
+    "comparison_type": "Gas-transport loss validation",
+    "reference_relevance": [
+      "Garcia-Salaberri et al. 2015/2019 and related Zenyuk/Webers/Gostick work connect local saturation, GDL inhomogeneity, and effective diffusivity.",
+      "This track validates the oxygen-transport submodel by comparing D_eff/D_dry against controlled or pressure-matched liquid saturation states.",
+      "Saturation is used here as a controlled transport state, not as a PEMFC operating input."
+    ],
+    "folder_readme_note": "The key core plot is relative_diffusivity_vs_saturation.png, with x-axis saturation and y-axis D_eff/D_dry. In-plane liquid/O2 maps are split into CL-GDL-facing and top/channel-facing GDL surface figures."
+  }
+}

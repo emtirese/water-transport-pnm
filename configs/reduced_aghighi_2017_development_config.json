@@ -1,0 +1,54 @@
+{
+  "extends": "main_simulation_development_config.json",
+  "project": {
+    "case_name": "reduced_aghighi_2017_development",
+    "description": "Reduced Aghighi-Gostick 2017 routing profile. It retains shared GDL/Fickian/Fourier infrastructure but deliberately disables advanced persistent-cluster, O2, contact-resistance, and electrochemistry features."
+  },
+  "liquid_model": {
+    "active_mode": "reduced_aghighi_2017"
+  },
+  "thermal": {
+    "boundary_model": "paper_rib_dirichlet",
+    "rib_temperature_K": 350.15
+  },
+  "reduced_vapor_transport": {
+    "formulation": "stagnant_film_log_xb",
+    "channel_boundary_mode": "paper_dirichlet",
+    "conductance_model": "paper_eq2_eq3"
+  },
+  "phase_state": {
+    "enabled": false
+  },
+  "interfacial_phase_change": {
+    "enabled": false
+  },
+  "reversible_clusters": {
+    "enabled": false
+  },
+  "global_pseudotime": {
+    "enabled": false
+  },
+  "oxygen_diagnostic": {
+    "enabled": false
+  },
+  "plotting": {
+    "fast_diagnostics_only": false,
+    "save_core_single_case_plots": true,
+    "save_paper_analog_plots": true,
+    "save_fig8_analog_plots": true,
+    "save_vtk_fields": true,
+    "save_voltage_sweep_plot": false,
+    "save_sweep_summary_plots": false,
+    "save_all_case_spatial_plots_in_sweep": false
+  },
+  "model_choices": {
+    "oxygen_diffusion": {
+      "enabled": false,
+      "mode": "disabled"
+    },
+    "electrochemistry": {
+      "enabled": false,
+      "mode": "external_operating_point"
+    }
+  }
+}

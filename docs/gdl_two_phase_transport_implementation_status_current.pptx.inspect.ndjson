@@ -1,0 +1,296 @@
+{"kind":"deck","id":"pr/ecfa02","name":"Deck"}
+{"kind":"layout","layoutId":"8c3564f6-bab2-4e40-949e-fea90e28c074","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"82f63ac9-6706-45e4-b0ed-60af71a680af","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/322zpz","slide":1,"title":"Aktueller Implementierungsstand: Zweiphasentransport im Kanal–Steg-GDL","textShapes":9}
+{"kind":"textbox","id":"sh/7ep0fm18","slide":1,"text":"Aktueller Implementierungsstand: Zweiphasentransport im Kanal–Steg-GDL","textPreview":"Aktueller Implementierungsstand: Zweiphasentransport im Kanal–Steg-GDL","textChars":70,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/8fy18rit","slide":1,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/t0rihwje","slide":1,"text":"Referenzmodell · Temperatur, Dampf, RH und erste Grenzflächenphysik","textPreview":"Referenzmodell · Temperatur, Dampf, RH und erste Grenzflächenphysik","textChars":67,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"textbox","id":"sh/y9gj2h0b","slide":1,"text":"Ziel","textPreview":"Ziel","textChars":4,"textLines":1,"bbox":[60,160,180,30]}
+{"kind":"textbox","id":"sh/jap0bm1w","slide":1,"text":"Resultierende Wasserverteilung unter einem Kanal–Steg-Segment – mit expliziten Wasser- und Wärmeströmen an der CL/GDL-Grenze.","textPreview":"Resultierende Wasserverteilung unter einem Kanal–Steg-Segment – mit expliziten Wasser- und Wärmeströmen an der CL/GDL-Grenze.","textChars":125,"textLines":1,"bbox":[60,200,600,100]}
+{"kind":"shape","id":"sh/kby14rih","slide":1,"bbox":[750,155,410,310]}
+{"kind":"textbox","id":"sh/lc7idwj2","slide":1,"text":"Kernbotschaft","textPreview":"Kernbotschaft","textChars":13,"textLines":1,"bbox":[790,195,300,30]}
+{"kind":"textbox","id":"sh/a5wjyx0f","slide":1,"text":"Phase A liefert die notwendigen trockenen Felder.\n\nPhase B, Schritt 5, besitzt nun Keime, echte Grenzflächen, einen expliziten Phasenwechselstrom und latente Wärme.\n\nClusterbilanz und iterative Pseudozeit fehlen noch.","textPreview":"Phase A liefert die notwendigen trockenen Felder. |  | Phase B, Schritt 5, besitzt nun Keime, echte Grenzflächen, einen expliziten Phasen...","textChars":217,"textLines":5,"bbox":[790,245,320,170]}
+{"kind":"shape","id":"sh/b6507210","slide":1,"bbox":[60,525,210,30]}
+{"kind":"textbox","id":"sh/3u9o3658","slide":1,"text":"Phase A: funktional","textPreview":"Phase A: funktional","textChars":19,"textLines":1,"bbox":[72,531,186,18]}
+{"kind":"shape","id":"sh/2tg7a1on","slide":1,"bbox":[290,525,280,30]}
+{"kind":"textbox","id":"sh/pwr65gne","slide":1,"text":"Phase B / Schritt 5: teilweise","textPreview":"Phase B / Schritt 5: teilweise","textChars":30,"textLines":1,"bbox":[302,531,256,18]}
+{"kind":"shape","id":"sh/ovipcb6t","slide":1,"bbox":[590,525,210,30]}
+{"kind":"textbox","id":"sh/by9o765k","slide":1,"text":"Schritt 6–7: offen","textPreview":"Schritt 6–7: offen","textChars":18,"textLines":1,"bbox":[602,531,186,18]}
+{"kind":"notes","id":"nt/322zpz","slide":1,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/9yh0wn","slide":2,"title":"Die Eingaben (j) und η erzeugen die physikalischen Quellterme","textShapes":13}
+{"kind":"textbox","id":"sh/bml0zu90","slide":2,"text":"Die Eingaben (j) und η erzeugen die physikalischen Quellterme","textPreview":"Die Eingaben (j) und η erzeugen die physikalischen Quellterme","textChars":61,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/cnu1szal","slide":2,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/xo3i14r6","slide":2,"text":"Eingaben stehen im operating point; die Quellen werden abgeleitet, nicht manuell verteilt","textPreview":"Eingaben stehen im operating point; die Quellen werden abgeleitet, nicht manuell verteilt","textChars":89,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/ypcju9sr","slide":2,"bbox":[60,150,330,390]}
+{"kind":"textbox","id":"sh/zql03e9c","slide":2,"text":"Eingegeben","textPreview":"Eingegeben","textChars":10,"textLines":1,"bbox":[86,180,200,26]}
+{"kind":"textbox","id":"sh/kre1wjax","slide":2,"text":"• j: Stromdichte / A m⁻²","textPreview":"• j: Stromdichte / A m⁻²","textChars":24,"textLines":1,"bbox":[86,230,260,38]}
+{"kind":"textbox","id":"sh/lcni5ori","slide":2,"text":"• η: Überspannung / V","textPreview":"• η: Überspannung / V","textChars":21,"textLines":1,"bbox":[86,285,260,38]}
+{"kind":"textbox","id":"sh/mdwjytsn","slide":2,"text":"• T, p, RHch, O₂-Anteil","textPreview":"• T, p, RHch, O₂-Anteil","textChars":23,"textLines":1,"bbox":[86,340,260,38]}
+{"kind":"textbox","id":"sh/7e507e98","slide":2,"text":"• Kanal- und Steg-Wärme-RBs","textPreview":"• Kanal- und Steg-Wärme-RBs","textChars":27,"textLines":1,"bbox":[86,395,260,38]}
+{"kind":"shape","id":"sh/76t87mh0","slide":2,"bbox":[455,150,370,390]}
+{"kind":"textbox","id":"sh/65k7ehgv","slide":2,"text":"Automatisch berechnet","textPreview":"Automatisch berechnet","textChars":21,"textLines":1,"bbox":[480,180,260,26]}
+{"kind":"shape","id":"sh/t8vq9wz6","slide":2,"bbox":[480,230,300,65]}
+{"kind":"textbox","id":"sh/s7mpgryl","slide":2,"text":"ṅ″H₂O = j / (2F)","textPreview":"ṅ″H₂O = j / (2F)","textChars":17,"textLines":1,"bbox":[496,244,268,45]}
+{"kind":"shape","id":"sh/j2t83mh4","slide":2,"bbox":[480,320,300,65]}
+{"kind":"textbox","id":"sh/y1k7ahgj","slide":2,"text":"q̇″irr = j · η","textPreview":"q̇″irr = j · η","textChars":14,"textLines":1,"bbox":[496,334,268,45]}
+{"kind":"textbox","id":"sh/54bq5cza","slide":2,"text":"Beide Flüsse werden auf die unteren CL/GDL-Poren verteilt.","textPreview":"Beide Flüsse werden auf die unteren CL/GDL-Poren verteilt.","textChars":58,"textLines":1,"bbox":[480,415,290,65]}
+{"kind":"shape","id":"sh/k32pc7yp","slide":2,"bbox":[890,150,300,390]}
+{"kind":"textbox","id":"sh/3yx8f6h8","slide":2,"text":"Referenzfall","textPreview":"Referenzfall","textChars":12,"textLines":1,"bbox":[916,180,220,26]}
+{"kind":"textbox","id":"sh/2x4rm1gn","slide":2,"text":"j = 10 000 A m⁻²\nη = 0.25 V\n\nq̇″irr = 2500 W m⁻²\n\nT = 353.15 K\nRHch = 0.80","textPreview":"j = 10 000 A m⁻² | η = 0.25 V |  | q̇″irr = 2500 W m⁻² |  | T = 353.15 K | RHch = 0.80","textChars":74,"textLines":7,"bbox":[916,230,220,200]}
+{"kind":"notes","id":"nt/9yh0wn","slide":2,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\nInput derivation: steps/operating_point_boundary_conditions.py, lines 112-116."}
+{"kind":"slide","id":"sl/uitf9x","slide":3,"title":"Reihenfolge: von Quellen zu einer gekoppelten Wasserverteilung","textShapes":34}
+{"kind":"textbox","id":"sh/d4b21c3u","slide":3,"text":"Reihenfolge: von Quellen zu einer gekoppelten Wasserverteilung","textPreview":"Reihenfolge: von Quellen zu einer gekoppelten Wasserverteilung","textChars":62,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/q1kjqxkj","slide":3,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/b2tkz2lo","slide":3,"text":"Grün = funktional implementiert; Orange = nur teilweise bzw. noch offen","textPreview":"Grün = funktional implementiert; Orange = nur teilweise bzw. noch offen","textChars":71,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/07m1wr2l","slide":3,"bbox":[65,145,1150,48]}
+{"kind":"textbox","id":"sh/l8v25wj6","slide":3,"text":"A1","textPreview":"A1","textChars":2,"textLines":1,"bbox":[84,158,48,20]}
+{"kind":"textbox","id":"sh/y54juhkf","slide":3,"text":"Referenzgeometrie","textPreview":"Referenzgeometrie","textChars":17,"textLines":1,"bbox":[145,157,300,22]}
+{"kind":"textbox","id":"sh/z6dk3ml0","slide":3,"text":"Künstliches Kanal–Steg-GDL-Netz","textPreview":"Künstliches Kanal–Steg-GDL-Netz","textChars":31,"textLines":1,"bbox":[480,157,540,22]}
+{"kind":"shape","id":"sh/gbi1kn21","slide":3,"bbox":[1050,154,135,30]}
+{"kind":"textbox","id":"sh/hcr2ts3m","slide":3,"text":"teilweise / offen","textPreview":"teilweise / offen","textChars":17,"textLines":1,"bbox":[1062,160,111,18]}
+{"kind":"shape","id":"sh/pg7i9sjm","slide":3,"bbox":[65,202,1150,48]}
+{"kind":"textbox","id":"sh/4fehgn21","slide":3,"text":"A2","textPreview":"A2","textChars":2,"textLines":1,"bbox":[84,215,48,20]}
+{"kind":"textbox","id":"sh/3e507i1g","slide":3,"text":"Trockener H₂O-Transport","textPreview":"Trockener H₂O-Transport","textChars":23,"textLines":1,"bbox":[145,214,300,22]}
+{"kind":"textbox","id":"sh/2dwzedkb","slide":3,"text":"Dampfquelle j/(2F) + Diffusion","textPreview":"Dampfquelle j/(2F) + Diffusion","textChars":30,"textLines":1,"bbox":[480,214,540,22]}
+{"kind":"shape","id":"sh/dk7idsjy","slide":3,"bbox":[1050,211,135,30]}
+{"kind":"textbox","id":"sh/cjyhk72d","slide":3,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[1062,217,111,18]}
+{"kind":"shape","id":"sh/rip0b21s","slide":3,"bbox":[65,259,1150,48]}
+{"kind":"textbox","id":"sh/qhgzixk7","slide":3,"text":"A3","textPreview":"A3","textChars":2,"textLines":1,"bbox":[84,272,48,20]}
+{"kind":"textbox","id":"sh/18rihcju","slide":3,"text":"Wärmefeld","textPreview":"Wärmefeld","textChars":9,"textLines":1,"bbox":[145,271,300,22]}
+{"kind":"textbox","id":"sh/07yho729","slide":3,"text":"q″=jη, Kanal-Robin, Steg-Kontakt","textPreview":"q″=jη, Kanal-Robin, Steg-Kontakt","textChars":32,"textLines":1,"bbox":[480,271,540,22]}
+{"kind":"shape","id":"sh/k3qt0fux","slide":3,"bbox":[1050,268,135,30]}
+{"kind":"textbox","id":"sh/5oza9kv2","slide":3,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[1062,274,111,18]}
+{"kind":"shape","id":"sh/y18by5cr","slide":3,"bbox":[65,316,1150,48]}
+{"kind":"textbox","id":"sh/j2hs7adc","slide":3,"text":"A4","textPreview":"A4","textChars":2,"textLines":1,"bbox":[84,329,48,20]}
+{"kind":"textbox","id":"sh/srat4fut","slide":3,"text":"RH aus T und cH₂O","textPreview":"RH aus T und cH₂O","textChars":17,"textLines":1,"bbox":[145,328,300,22]}
+{"kind":"textbox","id":"sh/tsjudkve","slide":3,"text":"lokale Übersättigung sichtbar","textPreview":"lokale Übersättigung sichtbar","textChars":29,"textLines":1,"bbox":[480,328,540,22]}
+{"kind":"shape","id":"sh/6psb2pcn","slide":3,"bbox":[1050,325,135,30]}
+{"kind":"textbox","id":"sh/7q1sbad8","slide":3,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[1062,331,111,18]}
+{"kind":"shape","id":"sh/ov6tsvep","slide":3,"bbox":[65,373,1150,48]}
+{"kind":"textbox","id":"sh/9wfa10va","slide":3,"text":"B5","textPreview":"B5","textChars":2,"textLines":1,"bbox":[84,386,48,20]}
+{"kind":"textbox","id":"sh/rq5w7yxs","slide":3,"text":"Nukleation + Grenzflächenfluss","textPreview":"Nukleation + Grenzflächenfluss","textChars":30,"textLines":1,"bbox":[145,385,300,22]}
+{"kind":"textbox","id":"sh/qpwvytw7","slide":3,"text":"Keime, Γ, Gl. (17), latente Wärme","textPreview":"Keime, Γ, Gl. (17), latente Wärme","textChars":33,"textLines":1,"bbox":[480,385,540,22]}
+{"kind":"shape","id":"sh/dsne98fi","slide":3,"bbox":[1050,382,135,30]}
+{"kind":"textbox","id":"sh/cred03ex","slide":3,"text":"teilweise / offen","textPreview":"teilweise / offen","textChars":17,"textLines":1,"bbox":[1062,388,111,18]}
+{"kind":"shape","id":"sh/3mlw3exg","slide":3,"bbox":[65,430,1150,48]}
+{"kind":"textbox","id":"sh/2lcvutwv","slide":3,"text":"B6","textPreview":"B6","textChars":2,"textLines":1,"bbox":[84,443,48,20]}
+{"kind":"textbox","id":"sh/pone5ofm","slide":3,"text":"Reversible Wassercluster","textPreview":"Reversible Wassercluster","textChars":24,"textLines":1,"bbox":[145,442,300,22]}
+{"kind":"textbox","id":"sh/4nudwje1","slide":3,"text":"Cluster wachsen / schrumpfen","textPreview":"Cluster wachsen / schrumpfen","textChars":28,"textLines":1,"bbox":[480,442,540,22]}
+{"kind":"shape","id":"sh/filwzexk","slide":3,"bbox":[1050,439,135,30]}
+{"kind":"textbox","id":"sh/uxcvq9wz","slide":3,"text":"teilweise / offen","textPreview":"teilweise / offen","textChars":17,"textLines":1,"bbox":[1062,445,111,18]}
+{"kind":"shape","id":"sh/a5wzahsj","slide":3,"bbox":[65,487,1150,48]}
+{"kind":"textbox","id":"sh/vq5032t4","slide":3,"text":"B7","textPreview":"B7","textChars":2,"textLines":1,"bbox":[84,500,48,20]}
+{"kind":"textbox","id":"sh/wrehc7ap","slide":3,"text":"Gekoppelte Pseudozeit","textPreview":"Gekoppelte Pseudozeit","textChars":21,"textLines":1,"bbox":[145,499,300,22]}
+{"kind":"textbox","id":"sh/xsni5cba","slide":3,"text":"bis Feld- und Bilanzkonvergenz","textPreview":"bis Feld- und Bilanzkonvergenz","textChars":30,"textLines":1,"bbox":[480,499,540,22]}
+{"kind":"shape","id":"sh/m1cz6xcn","slide":3,"bbox":[1050,496,135,30]}
+{"kind":"textbox","id":"sh/n2l0z2ts","slide":3,"text":"teilweise / offen","textPreview":"teilweise / offen","textChars":17,"textLines":1,"bbox":[1062,502,111,18]}
+{"kind":"shape","id":"sh/83eh87ud","slide":3,"bbox":[65,544,1150,48]}
+{"kind":"textbox","id":"sh/94ni1cby","slide":3,"text":"B8","textPreview":"B8","textChars":2,"textLines":1,"bbox":[84,557,48,20]}
+{"kind":"textbox","id":"sh/yxcz2xcb","slide":3,"text":"Verifikation / Validierung","textPreview":"Verifikation / Validierung","textChars":26,"textLines":1,"bbox":[145,556,300,22]}
+{"kind":"textbox","id":"sh/zylgvitw","slide":3,"text":"analytisch, Verfeinerung, XRM","textPreview":"analytisch, Verfeinerung, XRM","textChars":29,"textLines":1,"bbox":[480,556,540,22]}
+{"kind":"shape","id":"sh/1sr210ve","slide":3,"bbox":[1050,553,135,30]}
+{"kind":"textbox","id":"sh/gril8vut","slide":3,"text":"teilweise / offen","textPreview":"teilweise / offen","textChars":17,"textLines":1,"bbox":[1062,559,111,18]}
+{"kind":"notes","id":"nt/uitf9x","slide":3,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/tdka2h","slide":4,"title":"Phase A stellt die trockenen Felder bereit","textShapes":15}
+{"kind":"textbox","id":"sh/ofqtcjq5","slide":4,"text":"Phase A stellt die trockenen Felder bereit","textPreview":"Phase A stellt die trockenen Felder bereit","textChars":42,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/nehc3epk","slide":4,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/2d8ba98z","slide":4,"text":"Sie ist als schneller Referenztest funktional – nicht als materialkalibriertes GDL-Modell abgeschlossen","textPreview":"Sie ist als schneller Referenztest funktional – nicht als materialkalibriertes GDL-Modell abgeschlossen","textChars":103,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/1cfu1ore","slide":4,"bbox":[65,165,260,350]}
+{"kind":"textbox","id":"sh/0b6t8jq9","slide":4,"text":"A1 Geometrie","textPreview":"A1 Geometrie","textChars":12,"textLines":1,"bbox":[85,190,210,28]}
+{"kind":"textbox","id":"sh/faxcze9o","slide":4,"text":"OpenPNM-Cubic-Netz\nKanal/Rib-Labels\n\nGrenze: künstlich, nicht kalibriert.","textPreview":"OpenPNM-Cubic-Netz | Kanal/Rib-Labels |  | Grenze: künstlich, nicht kalibriert.","textChars":73,"textLines":4,"bbox":[85,245,215,210]}
+{"kind":"shape","id":"sh/epob6983","slide":4,"bbox":[85,465,190,30]}
+{"kind":"textbox","id":"sh/tofux4ri","slide":4,"text":"nicht kalibriert","textPreview":"nicht kalibriert","textChars":16,"textLines":1,"bbox":[97,471,166,18]}
+{"kind":"shape","id":"sh/sn6t4zqx","slide":4,"bbox":[355,165,260,350]}
+{"kind":"textbox","id":"sh/6dc3ulsv","slide":4,"text":"A2 Dampf","textPreview":"A2 Dampf","textChars":8,"textLines":1,"bbox":[375,190,210,28]}
+{"kind":"textbox","id":"sh/7elk3q9g","slide":4,"text":"FickianDiffusion\nCL-Quelle j/(2F)\nKanal: cH₂O,RH\n\nMessbar: Wasserbilanz.","textPreview":"FickianDiffusion | CL-Quelle j/(2F) | Kanal: cH₂O,RH |  | Messbar: Wasserbilanz.","textChars":72,"textLines":5,"bbox":[375,245,215,210]}
+{"kind":"shape","id":"sh/8fulwva1","slide":4,"bbox":[375,465,190,30]}
+{"kind":"textbox","id":"sh/tg3250rm","slide":4,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[387,471,166,18]}
+{"kind":"shape","id":"sh/yps3qlsz","slide":4,"bbox":[645,165,260,350]}
+{"kind":"textbox","id":"sh/ja1kzq9k","slide":4,"text":"A3 Wärme","textPreview":"A3 Wärme","textChars":8,"textLines":1,"bbox":[665,190,210,28]}
+{"kind":"textbox","id":"sh/kbalsvap","slide":4,"text":"FourierConduction\nq″=jη unten\nKanal: Robin\nSteg: Kontakt-R\n\nMessbar: Energiebilanz.","textPreview":"FourierConduction | q″=jη unten | Kanal: Robin | Steg: Kontakt-R |  | Messbar: Energiebilanz.","textChars":83,"textLines":6,"bbox":[665,245,215,210]}
+{"kind":"shape","id":"sh/lcj210ra","slide":4,"bbox":[665,465,190,30]}
+{"kind":"textbox","id":"sh/alsjm1sn","slide":4,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[677,471,166,18]}
+{"kind":"shape","id":"sh/bm1kv6t8","slide":4,"bbox":[935,165,260,350]}
+{"kind":"textbox","id":"sh/fqx032p0","slide":4,"text":"A4 RH","textPreview":"A4 RH","textChars":5,"textLines":1,"bbox":[955,190,210,28]}
+{"kind":"textbox","id":"sh/epozuh8f","slide":4,"text":"c_sat(T)=p_sat/(RT)\nRH=cH₂O/c_sat(T)\n\nMessbar: Ort und Stärke der Übersättigung.","textPreview":"c_sat(T)=p_sat/(RT) | RH=cH₂O/c_sat(T) |  | Messbar: Ort und Stärke der Übersättigung.","textChars":80,"textLines":4,"bbox":[955,245,215,210]}
+{"kind":"shape","id":"sh/1sfi5c76","slide":4,"bbox":[955,465,190,30]}
+{"kind":"textbox","id":"sh/0r6hw7ql","slide":4,"text":"implementiert","textPreview":"implementiert","textChars":13,"textLines":1,"bbox":[967,471,166,18]}
+{"kind":"textbox","id":"sh/nuh07mpc","slide":4,"text":"Ergebnis: Ein physikalisch konsistentes Kanal–Steg-Temperaturfeld und ein lokales RH-Feld als notwendige Eingabe für Phase B.","textPreview":"Ergebnis: Ein physikalisch konsistentes Kanal–Steg-Temperaturfeld und ein lokales RH-Feld als notwendige Eingabe für Phase B.","textChars":125,"textLines":1,"bbox":[65,570,1130,50]}
+{"kind":"notes","id":"nt/tdka2h","slide":4,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/4jljnq","slide":5,"title":"Phase B: aktueller Zustand und klare Grenze","textShapes":12}
+{"kind":"textbox","id":"sh/pwbahozu","slide":5,"text":"Phase B: aktueller Zustand und klare Grenze","textPreview":"Phase B: aktueller Zustand und klare Grenze","textChars":43,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/2tkrmtgj","slide":5,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/3utsfyh4","slide":5,"text":"Phase B erzeugt erst nach Schritt 6–7 die physikalische Wasserverteilung","textPreview":"Phase B erzeugt erst nach Schritt 6–7 die physikalische Wasserverteilung","textChars":72,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/g7i9kjyd","slide":5,"bbox":[60,150,355,410]}
+{"kind":"textbox","id":"sh/h8rqdozy","slide":5,"text":"B5 implementiert: expliziter Schritt","textPreview":"B5 implementiert: expliziter Schritt","textChars":36,"textLines":1,"bbox":[85,180,290,50]}
+{"kind":"textbox","id":"sh/u50ri9g7","slide":5,"text":"• RH-geeignete Keime","textPreview":"• RH-geeignete Keime","textChars":20,"textLines":1,"bbox":[85,250,280,38]}
+{"kind":"textbox","id":"sh/f698behs","slide":5,"text":"• Gas–Flüssig-Grenzfläche Γ","textPreview":"• Gas–Flüssig-Grenzfläche Γ","textChars":27,"textLines":1,"bbox":[85,300,280,38]}
+{"kind":"textbox","id":"sh/s3i9gzy1","slide":5,"text":"• Gl. (17) nur auf Γ","textPreview":"• Gl. (17) nur auf Γ","textChars":20,"textLines":1,"bbox":[85,350,280,38]}
+{"kind":"textbox","id":"sh/t4rq94zm","slide":5,"text":"• Flüssigkeitsinventar begrenzt","textPreview":"• Flüssigkeitsinventar begrenzt","textChars":31,"textLines":1,"bbox":[85,400,280,38]}
+{"kind":"textbox","id":"sh/pcnu1oru","slide":5,"text":"• Latente Wärme zurückgeführt","textPreview":"• Latente Wärme zurückgeführt","textChars":29,"textLines":1,"bbox":[85,450,280,38]}
+{"kind":"shape","id":"sh/oret8ja9","slide":5,"bbox":[463,150,325,410]}
+{"kind":"textbox","id":"sh/nq5cze9o","slide":5,"text":"B6 noch offen","textPreview":"B6 noch offen","textChars":13,"textLines":1,"bbox":[488,180,250,32]}
+{"kind":"textbox","id":"sh/2pcb69s3","slide":5,"text":"Reversible Clusterbilanz:\n\n• Kondensat einem Cluster zuordnen\n• Wachstum über IP / Kapillardruck\n• Verdampfung und Rückbildung\n• Keine künstliche Platzierung","textPreview":"Reversible Clusterbilanz: |  | • Kondensat einem Cluster zuordnen | • Wachstum über IP / Kapillardruck | • Verdampfung und Rückbildung | ...","textChars":157,"textLines":6,"bbox":[488,245,250,190]}
+{"kind":"shape","id":"sh/1o3ux4ri","slide":5,"bbox":[836,150,325,410]}
+{"kind":"textbox","id":"sh/0nut4zad","slide":5,"text":"B7 noch offen","textPreview":"B7 noch offen","textChars":13,"textLines":1,"bbox":[861,180,250,32]}
+{"kind":"textbox","id":"sh/fmlsvu9s","slide":5,"text":"Pseudozeit bis Konvergenz:\n\nDampf → T → RH → Phase → Cluster → Dampf\n\nKonvergenz: Wasser-, Energie- und Feldbilanz.","textPreview":"Pseudozeit bis Konvergenz: |  | Dampf → T → RH → Phase → Cluster → Dampf |  | Konvergenz: Wasser-, Energie- und Feldbilanz.","textChars":115,"textLines":5,"bbox":[861,245,250,190]}
+{"kind":"notes","id":"nt/4jljnq","slide":5,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/u0tgdb","slide":6,"title":"Papiergleichungen: Was ist tatsächlich implementiert?","textShapes":28}
+{"kind":"textbox","id":"sh/8nit8325","slide":6,"text":"Papiergleichungen: Was ist tatsächlich implementiert?","textPreview":"Papiergleichungen: Was ist tatsächlich implementiert?","textChars":53,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/729sfy1k","slide":6,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/610b6tkz","slide":6,"text":"„Analog“ bedeutet gleiche physikalische Rolle, aber keine 1:1-Reproduktion des Paper-Modells","textPreview":"„Analog“ bedeutet gleiche physikalische Rolle, aber keine 1:1-Reproduktion des Paper-Modells","textChars":92,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"textbox","id":"sh/hsbalsjm","slide":6,"text":"Paper","textPreview":"Paper","textChars":5,"textLines":1,"bbox":[65,145,120,28]}
+{"kind":"textbox","id":"sh/gr2tcn21","slide":6,"text":"Bedeutung","textPreview":"Bedeutung","textChars":9,"textLines":1,"bbox":[210,145,190,28]}
+{"kind":"textbox","id":"sh/vqtsji1g","slide":6,"text":"Status / Modell","textPreview":"Status / Modell","textChars":15,"textLines":1,"bbox":[425,145,300,28]}
+{"kind":"textbox","id":"sh/upkbadkv","slide":6,"text":"Technische Umsetzung","textPreview":"Technische Umsetzung","textChars":20,"textLines":1,"bbox":[755,145,260,28]}
+{"kind":"textbox","id":"sh/xw7a9oji","slide":6,"text":"Präs.","textPreview":"Präs.","textChars":5,"textLines":1,"bbox":[1040,145,120,28]}
+{"kind":"shape","id":"sh/cvy90j2x","slide":6,"bbox":[60,185,1150,77]}
+{"kind":"textbox","id":"sh/yhg7q9gv","slide":6,"text":"Gl. (1)–(3)","textPreview":"Gl. (1)–(3)","textChars":11,"textLines":1,"bbox":[65,199,120,45]}
+{"kind":"textbox","id":"sh/zipojeh0","slide":6,"text":"Diffusion / Stoffbilanz","textPreview":"Diffusion / Stoffbilanz","textChars":23,"textLines":1,"bbox":[210,199,190,45]}
+{"kind":"textbox","id":"sh/0jypsjyl","slide":6,"text":"Implementiert als Netzwerk-Fick-Diffusion","textPreview":"Implementiert als Netzwerk-Fick-Diffusion","textChars":41,"textLines":1,"bbox":[425,199,300,45]}
+{"kind":"textbox","id":"sh/lk76loz6","slide":6,"text":"OpenPNM FickianDiffusion","textPreview":"OpenPNM FickianDiffusion","textChars":24,"textLines":1,"bbox":[755,199,260,45]}
+{"kind":"textbox","id":"sh/mlg7u9gr","slide":6,"text":"A2","textPreview":"A2","textChars":2,"textLines":1,"bbox":[1040,199,120,45]}
+{"kind":"shape","id":"sh/n6p8nexc","slide":6,"bbox":[60,271,1150,77]}
+{"kind":"textbox","id":"sh/87ypwjyx","slide":6,"text":"Gl. (14)","textPreview":"Gl. (14)","textChars":8,"textLines":1,"bbox":[65,285,120,45]}
+{"kind":"textbox","id":"sh/98rqpofi","slide":6,"text":"Fourier-Wärmeleitung","textPreview":"Fourier-Wärmeleitung","textChars":20,"textLines":1,"bbox":[210,285,190,45]}
+{"kind":"textbox","id":"sh/u907ytgn","slide":6,"text":"Implementiert als effektives Feststoff-GDL-Netz","textPreview":"Implementiert als effektives Feststoff-GDL-Netz","textChars":47,"textLines":1,"bbox":[425,285,300,45]}
+{"kind":"textbox","id":"sh/va98ryx8","slide":6,"text":"OpenPNM FourierConduction","textPreview":"OpenPNM FourierConduction","textChars":25,"textLines":1,"bbox":[755,285,260,45]}
+{"kind":"textbox","id":"sh/re9ofydg","slide":6,"text":"A3","textPreview":"A3","textChars":2,"textLines":1,"bbox":[1040,285,120,45]}
+{"kind":"shape","id":"sh/6d0n6twv","slide":6,"bbox":[60,357,1150,77]}
+{"kind":"textbox","id":"sh/tgb6h8vm","slide":6,"text":"Gl. (15)","textPreview":"Gl. (15)","textChars":8,"textLines":1,"bbox":[65,371,120,45]}
+{"kind":"textbox","id":"sh/sf2p83e1","slide":6,"text":"Energiebilanz mit Phasenwärme","textPreview":"Energiebilanz mit Phasenwärme","textChars":29,"textLines":1,"bbox":[210,371,190,45]}
+{"kind":"textbox","id":"sh/ja9obedk","slide":6,"text":"Teilweise: jη + lokale latente Wärme","textPreview":"Teilweise: jη + lokale latente Wärme","textChars":36,"textLines":1,"bbox":[425,371,300,45]}
+{"kind":"textbox","id":"sh/i90n2twz","slide":6,"text":"OpenPNM + neue Wärmesource","textPreview":"OpenPNM + neue Wärmesource","textChars":26,"textLines":1,"bbox":[755,371,260,45]}
+{"kind":"textbox","id":"sh/5cr6dova","slide":6,"text":"A3 / B5","textPreview":"A3 / B5","textChars":7,"textLines":1,"bbox":[1040,371,120,45]}
+{"kind":"shape","id":"sh/4bi54je5","slide":6,"bbox":[60,443,1150,77]}
+{"kind":"textbox","id":"sh/vmpo7ed8","slide":6,"text":"Gl. (16)","textPreview":"Gl. (16)","textChars":8,"textLines":1,"bbox":[65,457,120,45]}
+{"kind":"textbox","id":"sh/ulgny9wn","slide":6,"text":"Nukleation","textPreview":"Nukleation","textChars":10,"textLines":1,"bbox":[210,457,190,45]}
+{"kind":"textbox","id":"sh/0rel8ful","slide":6,"text":"Test-Analog: RH ≥ 1.02, kleine Poren, begrenzt","textPreview":"Test-Analog: RH ≥ 1.02, kleine Poren, begrenzt","textChars":46,"textLines":1,"bbox":[425,457,300,45]}
+{"kind":"textbox","id":"sh/lsnmhkb6","slide":6,"text":"Neu: phase_state","textPreview":"Neu: phase_state","textChars":16,"textLines":1,"bbox":[755,457,260,45]}
+{"kind":"textbox","id":"sh/ypw365cf","slide":6,"text":"B5","textPreview":"B5","textChars":2,"textLines":1,"bbox":[1040,457,120,45]}
+{"kind":"textbox","id":"sh/zq5kfat0","slide":6,"text":"Nicht implementiert: Papier-Gl. (4)–(13) zur elektrochemischen I–V-Kopplung; sie sind für die erste Wasserverteilung optional.","textPreview":"Nicht implementiert: Papier-Gl. (4)–(13) zur elektrochemischen I–V-Kopplung; sie sind für die erste Wasserverteilung optional.","textChars":126,"textLines":1,"bbox":[65,558,1120,48]}
+{"kind":"notes","id":"nt/u0tgdb","slide":6,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/xh0hob","slide":7,"title":"Gl. (17) ist jetzt als lokaler Grenzflächenfluss umgesetzt","textShapes":17}
+{"kind":"textbox","id":"sh/x43mpwfi","slide":7,"text":"Gl. (17) ist jetzt als lokaler Grenzflächenfluss umgesetzt","textPreview":"Gl. (17) ist jetzt als lokaler Grenzflächenfluss umgesetzt","textChars":58,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/ahcnuhg7","slide":7,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/b2l4nmxc","slide":7,"text":"Die Rate wirkt ausschließlich zwischen einer Gas- und einer Flüssigpore","textPreview":"Die Rate wirkt ausschließlich zwischen einer Gas- und einer Flüssigpore","textChars":71,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/k7e50by9","slide":7,"bbox":[70,155,620,75]}
+{"kind":"textbox","id":"sh/l8nmtwfu","slide":7,"text":"ṅpc,t = gΓ,t · [cH₂O,g − c_sat(Tg)]","textPreview":"ṅpc,t = gΓ,t · [cH₂O,g − c_sat(Tg)]","textChars":36,"textLines":1,"bbox":[86,169,588,55]}
+{"kind":"shape","id":"sh/y5wny1g3","slide":7,"bbox":[740,155,430,75]}
+{"kind":"textbox","id":"sh/z654r6xo","slide":7,"text":"+ Kondensation  →  Wärme frei\n− Verdampfung →  Wärme wird aufgenommen","textPreview":"+ Kondensation  →  Wärme frei | − Verdampfung →  Wärme wird aufgenommen","textChars":69,"textLines":2,"bbox":[765,174,350,45]}
+{"kind":"shape","id":"sh/0balo7yp","slide":7,"bbox":[75,280,1080,62]}
+{"kind":"shape","id":"sh/1cjmhcfa","slide":7,"bbox":[90,292,38,38]}
+{"kind":"textbox","id":"sh/lsnehszi","slide":7,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[103,300,16,18]}
+{"kind":"textbox","id":"sh/0red8nyx","slide":7,"text":"Γ bestimmen","textPreview":"Γ bestimmen","textChars":11,"textLines":1,"bbox":[150,294,270,25]}
+{"kind":"textbox","id":"sh/z65wfihc","slide":7,"text":"nur Flüssig–Gas-Throats","textPreview":"nur Flüssig–Gas-Throats","textChars":23,"textLines":1,"bbox":[450,296,620,22]}
+{"kind":"shape","id":"sh/y5wv6dgr","slide":7,"bbox":[75,352,1080,62]}
+{"kind":"shape","id":"sh/9w7elsze","slide":7,"bbox":[90,364,38,38]}
+{"kind":"textbox","id":"sh/8vedcny9","slide":7,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[103,372,16,18]}
+{"kind":"textbox","id":"sh/nu5wjiho","slide":7,"text":"gΓ verwenden","textPreview":"gΓ verwenden","textChars":12,"textLines":1,"bbox":[150,366,270,25]}
+{"kind":"textbox","id":"sh/mtwvaxg3","slide":7,"text":"OpenPNM-Dampfleitfähigkeit des Throats","textPreview":"OpenPNM-Dampfleitfähigkeit des Throats","textChars":38,"textLines":1,"bbox":[450,368,620,22]}
+{"kind":"shape","id":"sh/x07epczq","slide":7,"bbox":[75,424,1080,62]}
+{"kind":"shape","id":"sh/wzyxg7y5","slide":7,"bbox":[90,436,38,38]}
+{"kind":"textbox","id":"sh/gfqp8fad","slide":7,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[103,444,16,18]}
+{"kind":"textbox","id":"sh/hgzq1kry","slide":7,"text":"Inventar aktualisieren","textPreview":"Inventar aktualisieren","textChars":22,"textLines":1,"bbox":[150,438,270,25]}
+{"kind":"textbox","id":"sh/ud8765sn","slide":7,"text":"0 ≤ Vℓ ≤ Vpore","textPreview":"0 ≤ Vℓ ≤ Vpore","textChars":14,"textLines":1,"bbox":[450,440,620,22]}
+{"kind":"shape","id":"sh/fehoza98","slide":7,"bbox":[75,496,1080,62]}
+{"kind":"shape","id":"sh/ojqpwfap","slide":7,"bbox":[90,508,38,38]}
+{"kind":"textbox","id":"sh/pkzq5kra","slide":7,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[103,516,16,18]}
+{"kind":"textbox","id":"sh/2h87u5sj","slide":7,"text":"Wärme koppeln","textPreview":"Wärme koppeln","textChars":13,"textLines":1,"bbox":[150,510,270,25]}
+{"kind":"textbox","id":"sh/3ih83a94","slide":7,"text":"Q̇lat = ṅpc Δhvap","textPreview":"Q̇lat = ṅpc Δhvap","textChars":18,"textLines":1,"bbox":[450,512,620,22]}
+{"kind":"textbox","id":"sh/kn6p0va5","slide":7,"text":"Noch nicht: Die Dampfgleichung wird mit dieser Rate noch nicht erneut gelöst. Das ist die erforderliche Schritt-7-Rückkopplung.","textPreview":"Noch nicht: Die Dampfgleichung wird mit dieser Rate noch nicht erneut gelöst. Das ist die erforderliche Schritt-7-Rückkopplung.","textChars":127,"textLines":1,"bbox":[75,586,1080,44]}
+{"kind":"notes","id":"nt/xh0hob","slide":7,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/doqqoo","slide":8,"title":"OpenPNM liefert die Standardlöser; die Phasenlogik ist neu","textShapes":15}
+{"kind":"textbox","id":"sh/hk3e9kje","slide":8,"text":"OpenPNM liefert die Standardlöser; die Phasenlogik ist neu","textPreview":"OpenPNM liefert die Standardlöser; die Phasenlogik ist neu","textChars":58,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/uxsfe5kn","slide":8,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/vylw7a18","slide":8,"text":"Die Erweiterung benutzt keine Volumensenke als Ersatz für eine Grenzfläche","textPreview":"Die Erweiterung benutzt keine Volumensenke als Ersatz für eine Grenzfläche","textChars":74,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/8vaxcv2h","slide":8,"bbox":[65,145,520,430]}
+{"kind":"textbox","id":"sh/twje50j2","slide":8,"text":"Vorhandene OpenPNM-Modelle","textPreview":"Vorhandene OpenPNM-Modelle","textChars":26,"textLines":1,"bbox":[92,180,380,28]}
+{"kind":"textbox","id":"sh/6tsvalkr","slide":8,"text":"• Cubic: Poren–Throat-Netz","textPreview":"• Cubic: Poren–Throat-Netz","textChars":26,"textLines":1,"bbox":[92,235,410,38]}
+{"kind":"textbox","id":"sh/7u1w3q1w","slide":8,"text":"• spheres_and_cylinders: Geometriegrößen","textPreview":"• spheres_and_cylinders: Geometriegrößen","textChars":40,"textLines":1,"bbox":[92,285,410,38]}
+{"kind":"textbox","id":"sh/krad8v2l","slide":8,"text":"• FickianDiffusion: H₂O-Dampf und O₂","textPreview":"• FickianDiffusion: H₂O-Dampf und O₂","textChars":36,"textLines":1,"bbox":[92,335,410,38]}
+{"kind":"textbox","id":"sh/lsje10j6","slide":8,"text":"• FourierConduction: Wärmeleitung","textPreview":"• FourierConduction: Wärmeleitung","textChars":33,"textLines":1,"bbox":[92,385,410,38]}
+{"kind":"textbox","id":"sh/lkredkrq","slide":8,"text":"• InvasionPercolation: bestehender Wasser-Proxy","textPreview":"• InvasionPercolation: bestehender Wasser-Proxy","textChars":47,"textLines":1,"bbox":[92,435,410,38]}
+{"kind":"shape","id":"sh/kjixkfa5","slide":8,"bbox":[650,145,520,430]}
+{"kind":"textbox","id":"sh/jipwba9k","slide":8,"text":"Neue Projektalgorithmen","textPreview":"Neue Projektalgorithmen","textChars":23,"textLines":1,"bbox":[677,180,380,28]}
+{"kind":"textbox","id":"sh/yhgfi5sz","slide":8,"text":"• Bedingungen aus j, η, T, RH","textPreview":"• Bedingungen aus j, η, T, RH","textChars":29,"textLines":1,"bbox":[677,235,410,38]}
+{"kind":"textbox","id":"sh/xg7e90re","slide":8,"text":"• lokales c_sat(T) und RH-Feld","textPreview":"• lokales c_sat(T) und RH-Feld","textChars":30,"textLines":1,"bbox":[677,285,410,38]}
+{"kind":"textbox","id":"sh/wfydgvat","slide":8,"text":"• Keime, Sℓ, Vℓ und Grenzfläche Γ","textPreview":"• Keime, Sℓ, Vℓ und Grenzfläche Γ","textChars":33,"textLines":1,"bbox":[677,335,410,38]}
+{"kind":"textbox","id":"sh/bepw7q98","slide":8,"text":"• Gl. (17) + Inventargrenzen","textPreview":"• Gl. (17) + Inventargrenzen","textChars":28,"textLines":1,"bbox":[677,385,410,38]}
+{"kind":"textbox","id":"sh/adgve5s3","slide":8,"text":"• Latente Wärmesource / -senke","textPreview":"• Latente Wärmesource / -senke","textChars":30,"textLines":1,"bbox":[677,435,410,38]}
+{"kind":"textbox","id":"sh/9c7e50ri","slide":8,"text":"Wichtige Trennung: Die bestehende IP-Karte ist nicht die neue explizite Grenzflächen-Wasserverteilung.","textPreview":"Wichtige Trennung: Die bestehende IP-Karte ist nicht die neue explizite Grenzflächen-Wasserverteilung.","textChars":102,"textLines":1,"bbox":[65,610,1100,32]}
+{"kind":"notes","id":"nt/doqqoo","slide":8,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/gvhfvs","slide":9,"title":"Die bisherigen Tests bestätigen Quellen, Grenzflächenlogik und Bilanzen","textShapes":20}
+{"kind":"textbox","id":"sh/ipkzy5kz","slide":9,"text":"Die bisherigen Tests bestätigen Quellen, Grenzflächenlogik und Bilanzen","textPreview":"Die bisherigen Tests bestätigen Quellen, Grenzflächenlogik und Bilanzen","textChars":71,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/5sbyt03q","slide":9,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/4r2h0v25","slide":9,"text":"Sie validieren noch nicht das vollständige reversible Zweiphasenmodell","textPreview":"Sie validieren noch nicht das vollständige reversible Zweiphasenmodell","textChars":70,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/rutgvalw","slide":9,"bbox":[65,145,520,100]}
+{"kind":"textbox","id":"sh/6tkz25kb","slide":9,"text":"Referenzfall","textPreview":"Referenzfall","textChars":12,"textLines":1,"bbox":[85,162,180,24]}
+{"kind":"textbox","id":"sh/twvyxk3m","slide":9,"text":"187 aktive Interface-Throats","textPreview":"187 aktive Interface-Throats","textChars":28,"textLines":1,"bbox":[85,191,445,22]}
+{"kind":"textbox","id":"sh/sv2h4f21","slide":9,"text":"Γ wird aus dem Phasenzustand erzeugt.","textPreview":"Γ wird aus dem Phasenzustand erzeugt.","textChars":37,"textLines":1,"bbox":[85,217,460,18]}
+{"kind":"shape","id":"sh/fid0zals","slide":9,"bbox":[630,145,520,100]}
+{"kind":"textbox","id":"sh/ex4z6pk7","slide":9,"text":"Phasenwechsel","textPreview":"Phasenwechsel","textChars":13,"textLines":1,"bbox":[650,162,180,24]}
+{"kind":"textbox","id":"sh/sjup8ne9","slide":9,"text":"≈ 4.3 × 10⁻¹¹ mol s⁻¹ Kondensation","textPreview":"≈ 4.3 × 10⁻¹¹ mol s⁻¹ Kondensation","textChars":34,"textLines":1,"bbox":[650,191,445,22]}
+{"kind":"textbox","id":"sh/dk36hsfu","slide":9,"text":"Nur auf Γ; keine Volumensenke.","textPreview":"Nur auf Γ; keine Volumensenke.","textChars":30,"textLines":1,"bbox":[650,217,460,18]}
+{"kind":"shape","id":"sh/qhc76xwj","slide":9,"bbox":[65,270,520,100]}
+{"kind":"textbox","id":"sh/rilofix4","slide":9,"text":"Latente Wärme","textPreview":"Latente Wärme","textChars":13,"textLines":1,"bbox":[85,287,180,24]}
+{"kind":"textbox","id":"sh/0nupc7el","slide":9,"text":"≈ 1.7 × 10⁻⁶ W","textPreview":"≈ 1.7 × 10⁻⁶ W","textChars":14,"textLines":1,"bbox":[85,316,445,22]}
+{"kind":"textbox","id":"sh/1on6lcv6","slide":9,"text":"Als lokale Wärmequelle gekoppelt.","textPreview":"Als lokale Wärmequelle gekoppelt.","textChars":33,"textLines":1,"bbox":[85,342,460,18]}
+{"kind":"shape","id":"sh/elc7axwf","slide":9,"bbox":[630,270,520,100]}
+{"kind":"textbox","id":"sh/fmloj2d0","slide":9,"text":"Lokale Massenbilanz","textPreview":"Lokale Massenbilanz","textChars":19,"textLines":1,"bbox":[650,287,180,24]}
+{"kind":"textbox","id":"sh/obepg7eh","slide":9,"text":"≈ 10⁻²⁶ mol s⁻¹ Fehler","textPreview":"≈ 10⁻²⁶ mol s⁻¹ Fehler","textChars":22,"textLines":1,"bbox":[650,316,445,22]}
+{"kind":"textbox","id":"sh/pcn6pcv2","slide":9,"text":"Phasenfluss = Änderung Flüssigkeitsinventar.","textPreview":"Phasenfluss = Änderung Flüssigkeitsinventar.","textChars":44,"textLines":1,"bbox":[650,342,460,18]}
+{"kind":"shape","id":"sh/xwzyd8ju","slide":9,"bbox":[65,395,520,100]}
+{"kind":"textbox","id":"sh/cvqxkn2p","slide":9,"text":"Energiebilanz","textPreview":"Energiebilanz","textChars":13,"textLines":1,"bbox":[85,412,180,24]}
+{"kind":"textbox","id":"sh/buhgbi14","slide":9,"text":"≈ 2.6 × 10⁻¹³ W Residuum","textPreview":"≈ 2.6 × 10⁻¹³ W Residuum","textChars":24,"textLines":1,"bbox":[85,441,445,22]}
+{"kind":"textbox","id":"sh/at8fidkj","slide":9,"text":"Wärmequelle jη + latente Wärme = Abfuhr.","textPreview":"Wärmequelle jη + latente Wärme = Abfuhr.","textChars":40,"textLines":1,"bbox":[85,467,460,18]}
+{"kind":"shape","id":"sh/lkjyhsj6","slide":9,"bbox":[630,395,520,100]}
+{"kind":"textbox","id":"sh/kjaxon2l","slide":9,"text":"Nullstromtest","textPreview":"Nullstromtest","textChars":13,"textLines":1,"bbox":[650,412,180,24]}
+{"kind":"textbox","id":"sh/zy1gfi10","slide":9,"text":"0 Keime · 0 Phasenfluss","textPreview":"0 Keime · 0 Phasenfluss","textChars":23,"textLines":1,"bbox":[650,441,445,22]}
+{"kind":"textbox","id":"sh/yxsfmdkf","slide":9,"text":"Keine unphysikalische Wassererzeugung.","textPreview":"Keine unphysikalische Wassererzeugung.","textChars":38,"textLines":1,"bbox":[650,467,460,18]}
+{"kind":"notes","id":"nt/gvhfvs","slide":9,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\nResults from outputs/structured_main/main_reference_case."}
+{"kind":"slide","id":"sl/8gk2x0","slide":10,"title":"Was die aktuelle Simulation ausgibt – und was noch nicht","textShapes":14}
+{"kind":"textbox","id":"sh/ad0jehcj","slide":10,"text":"Was die aktuelle Simulation ausgibt – und was noch nicht","textPreview":"Was die aktuelle Simulation ausgibt – und was noch nicht","textChars":56,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/xgr29wba","slide":10,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/wfilgrup","slide":10,"text":"Diese Trennung verhindert eine unphysikalische Interpretation der Wasserkarte","textPreview":"Diese Trennung verhindert eine unphysikalische Interpretation der Wasserkarte","textChars":77,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/jitkb6tg","slide":10,"bbox":[65,160,500,350]}
+{"kind":"textbox","id":"sh/yh03i1cv","slide":10,"text":"Physikalisch interpretierbar","textPreview":"Physikalisch interpretierbar","textChars":28,"textLines":1,"bbox":[90,190,350,30]}
+{"kind":"textbox","id":"sh/l4b2dgb6","slide":10,"text":"• Temperaturfeld unter Kanal und Steg","textPreview":"• Temperaturfeld unter Kanal und Steg","textChars":37,"textLines":1,"bbox":[90,250,420,38]}
+{"kind":"textbox","id":"sh/kj2lkbu1","slide":10,"text":"• Dampfkonzentration und lokales RH","textPreview":"• Dampfkonzentration und lokales RH","textChars":35,"textLines":1,"bbox":[90,300,420,38]}
+{"kind":"textbox","id":"sh/zmpkz2dw","slide":10,"text":"• Keime und Gas–Flüssig-Grenzflächen","textPreview":"• Keime und Gas–Flüssig-Grenzflächen","textChars":36,"textLines":1,"bbox":[90,350,420,38]}
+{"kind":"textbox","id":"sh/elgj6xcr","slide":10,"text":"• lokale Kondensations-/Verdampfungsrate","textPreview":"• lokale Kondensations-/Verdampfungsrate","textChars":40,"textLines":1,"bbox":[90,400,420,38]}
+{"kind":"textbox","id":"sh/obqtw36l","slide":10,"text":"• latente Wärme und lokale Inventaränderung","textPreview":"• latente Wärme und lokale Inventaränderung","textChars":43,"textLines":1,"bbox":[90,450,420,38]}
+{"kind":"shape","id":"sh/pcza58n6","slide":10,"bbox":[650,160,500,350]}
+{"kind":"textbox","id":"sh/29obutof","slide":10,"text":"Noch nicht als Endergebnis ausgeben","textPreview":"Noch nicht als Endergebnis ausgeben","textChars":35,"textLines":1,"bbox":[675,190,420,30]}
+{"kind":"textbox","id":"sh/naxs3y50","slide":10,"text":"• IP-Wasserkarte als physikalische Verteilung","textPreview":"• IP-Wasserkarte als physikalische Verteilung","textChars":45,"textLines":1,"bbox":[675,250,420,38]}
+{"kind":"textbox","id":"sh/cfqt0n6h","slide":10,"text":"• reversible Flüssigwassercluster","textPreview":"• reversible Flüssigwassercluster","textChars":33,"textLines":1,"bbox":[675,300,420,38]}
+{"kind":"textbox","id":"sh/xgzu98n2","slide":10,"text":"• konvergierte Zweiphasenlösung","textPreview":"• konvergierte Zweiphasenlösung","textChars":31,"textLines":1,"bbox":[675,350,420,38]}
+{"kind":"textbox","id":"sh/ad8bydor","slide":10,"text":"• I–V-Kurve aus diesem Transportmodell","textPreview":"• I–V-Kurve aus diesem Transportmodell","textChars":38,"textLines":1,"bbox":[675,400,420,38]}
+{"kind":"textbox","id":"sh/behc7i5w","slide":10,"text":"Nächster notwendiger Schritt: Gl. (18) als Clusterbilanz und reversible Wachstums-/Rückbildungslogik.","textPreview":"Nächster notwendiger Schritt: Gl. (18) als Clusterbilanz und reversible Wachstums-/Rückbildungslogik.","textChars":101,"textLines":1,"bbox":[65,575,1090,42]}
+{"kind":"notes","id":"nt/8gk2x0","slide":10,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}
+{"kind":"slide","id":"sl/7oh455","slide":11,"title":"Empfohlener nächster Aktionsplan","textShapes":15}
+{"kind":"textbox","id":"sh/yp83ulo3","slide":11,"text":"Empfohlener nächster Aktionsplan","textPreview":"Empfohlener nächster Aktionsplan","textChars":32,"textLines":1,"bbox":[58,35,1160,47]}
+{"kind":"shape","id":"sh/lcj25gne","slide":11,"bbox":[58,94,1160,3]}
+{"kind":"textbox","id":"sh/kralwb6t","slide":11,"text":"Erst Flüssigkeitscluster physikalisch schließen, dann die globale Rückkopplung iterieren","textPreview":"Erst Flüssigkeitscluster physikalisch schließen, dann die globale Rückkopplung iterieren","textChars":88,"textLines":1,"bbox":[58,106,1160,25]}
+{"kind":"shape","id":"sh/7e1k7q5k","slide":11,"bbox":[70,155,1090,85]}
+{"kind":"shape","id":"sh/6ds3yloz","slide":11,"bbox":[90,174,75,46]}
+{"kind":"textbox","id":"sh/tgj290nq","slide":11,"text":"B6","textPreview":"B6","textChars":2,"textLines":1,"bbox":[109,186,40,20]}
+{"kind":"textbox","id":"sh/8fal0v65","slide":11,"text":"Clusterbilanz","textPreview":"Clusterbilanz","textChars":13,"textLines":1,"bbox":[190,172,210,25]}
+{"kind":"textbox","id":"sh/vi14ba5g","slide":11,"text":"Grenzflächenflüsse pro Flüssigkeitscluster summieren; Wachstum/Rückzug über Kapillardruck und verfügbare Masse.","textPreview":"Grenzflächenflüsse pro Flüssigkeitscluster summieren; Wachstum/Rückzug über Kapillardruck und verfügbare Masse.","textChars":111,"textLines":1,"bbox":[425,172,700,48]}
+{"kind":"shape","id":"sh/uhs325ov","slide":11,"bbox":[70,253,1090,85]}
+{"kind":"shape","id":"sh/onuhc725","slide":11,"bbox":[90,272,75,46]}
+{"kind":"textbox","id":"sh/983ylc3q","slide":11,"text":"B7","textPreview":"B7","textChars":2,"textLines":1,"bbox":[109,284,40,20]}
+{"kind":"textbox","id":"sh/mlcfax4f","slide":11,"text":"Pseudozeit","textPreview":"Pseudozeit","textChars":10,"textLines":1,"bbox":[190,270,210,25]}
+{"kind":"textbox","id":"sh/nmlgj2l0","slide":11,"text":"Dampf, Wärme, RH, Phase und Cluster wiederholen bis Massen-, Energie- und Feldkonvergenz.","textPreview":"Dampf, Wärme, RH, Phase und Cluster wiederholen bis Massen-, Energie- und Feldkonvergenz.","textChars":89,"textLines":1,"bbox":[425,270,700,48]}
+{"kind":"shape","id":"sh/wbehg72h","slide":11,"bbox":[70,351,1090,85]}
+{"kind":"shape","id":"sh/xcnypc32","slide":11,"bbox":[90,370,75,46]}
+{"kind":"textbox","id":"sh/a9wzexkb","slide":11,"text":"B8","textPreview":"B8","textChars":2,"textLines":1,"bbox":[109,382,40,20]}
+{"kind":"textbox","id":"sh/ba5gn2lw","slide":11,"text":"Validierung","textPreview":"Validierung","textChars":11,"textLines":1,"bbox":[190,368,210,25]}
+{"kind":"textbox","id":"sh/kfehkr2d","slide":11,"text":"Nullstrom, Einzelfläche, Verdampfung, Gitterverfeinerung, Symmetrie; später XRM.","textPreview":"Nullstrom, Einzelfläche, Verdampfung, Gitterverfeinerung, Symmetrie; später XRM.","textChars":80,"textLines":1,"bbox":[425,368,700,48]}
+{"kind":"shape","id":"sh/lg7ytw3y","slide":11,"bbox":[70,449,1090,85]}
+{"kind":"shape","id":"sh/tw3yxcv2","slide":11,"bbox":[90,468,75,46]}
+{"kind":"textbox","id":"sh/svux47uh","slide":11,"text":"A1+","textPreview":"A1+","textChars":3,"textLines":1,"bbox":[109,480,40,20]}
+{"kind":"textbox","id":"sh/7u1gvmdc","slide":11,"text":"Kalibrierung","textPreview":"Kalibrierung","textChars":12,"textLines":1,"bbox":[190,466,210,25]}
+{"kind":"textbox","id":"sh/6tsf2hcr","slide":11,"text":"Geometrie, effektive Wärmeleitung, Kontaktwiderstand und Benetzbarkeit mit GDL-Daten kalibrieren.","textPreview":"Geometrie, effektive Wärmeleitung, Kontaktwiderstand und Benetzbarkeit mit GDL-Daten kalibrieren.","textChars":97,"textLines":1,"bbox":[425,466,700,48]}
+{"kind":"textbox","id":"sh/h03y1wve","slide":11,"text":"Entscheidungspunkt: Die aktuelle Grenzflächenphysik ist die richtige Basis für B6; sie darf nicht durch die IP-Proxykarte ersetzt werden.","textPreview":"Entscheidungspunkt: Die aktuelle Grenzflächenphysik ist die richtige Basis für B6; sie darf nicht durch die IP-Proxykarte ersetzt werden.","textChars":137,"textLines":1,"bbox":[70,578,1090,42]}
+{"kind":"notes","id":"nt/7oh455","slide":11,"text":"[Sources]\nAghighi & Gostick (2017), J. Appl. Electrochem. 47, 1323-1338; DOI: 10.1007/s10800-017-1126-6.\nCode audit: water_transport_pnm/openpnm_project; current implementation.\n"}

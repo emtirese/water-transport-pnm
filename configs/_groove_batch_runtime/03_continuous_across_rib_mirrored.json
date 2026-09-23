@@ -1,0 +1,121 @@
+{
+  "project": {
+    "case_name": "separate_groove_analysis",
+    "description": "Separate groove analysis step. For now this remains outside the main GDL simulation and can later be connected by changing the rib surface."
+  },
+  "reference_paths": {
+    "groove_benchmark_root": "bpp_under_rib_groove_openpnm"
+  },
+  "network": {
+    "channel_length_m": 0.001,
+    "channel_width_full_m": 0.0001,
+    "included_channel_fraction": 0.5,
+    "rib_width_m": 0.0005,
+    "gdl_slice_thickness_m": 2e-06,
+    "z_min_m": 0,
+    "z_max_m": 2e-06,
+    "dx_m": 8e-06,
+    "dy_m": 8e-06,
+    "dz_m": 1e-06
+  },
+  "fluid": {
+    "surface_tension_N_per_m": 0.072,
+    "viscosity_Pa_s": 0.001
+  },
+  "background": {
+    "throat_diameter_m": 6e-06,
+    "pore_diameter_m": 1.2e-05,
+    "contact_angle_deg": 120.0
+  },
+  "groove": {
+    "enabled": true,
+    "density_definition": "top_rib_groove_area_fraction",
+    "target_groove_area_fraction": 0.3,
+    "density_tolerance": 0.02,
+    "groove_count": -1,
+    "throat_diameter_m": 1.2e-05,
+    "contact_angle_deg": 90.0,
+    "groove_width_m": 5e-05,
+    "land_width_m": 5e-05,
+    "top_surface_layer_count": 1,
+    "phase_offset_m": 2.5e-05,
+    "geometry_mode": "centerline_symmetric_two_channel",
+    "pattern_mode": "continuous_across_rib",
+    "two_sided_outlets": true,
+    "mirror_grooves_about_rib_centerline": true,
+    "centerline_seed_band_width_mode": "fraction_of_rib",
+    "centerline_seed_band_width_m": 0.1
+  },
+  "groove_density_sweep": {
+    "enabled": true,
+    "fixed_angle_deg": 45,
+    "include_no_groove_baseline": true,
+    "density_definition": "top_rib_groove_area_fraction",
+    "density_tolerance": 0.02,
+    "cases": [
+      {
+        "name": "no_groove",
+        "target_groove_area_fraction": 0.0
+      },
+      {
+        "name": "low_density",
+        "target_groove_area_fraction": 0.1
+      },
+      {
+        "name": "medium_density",
+        "target_groove_area_fraction": 0.2
+      },
+      {
+        "name": "high_density",
+        "target_groove_area_fraction": 0.3
+      }
+    ]
+  },
+  "angle_sweep": {
+    "enabled": true,
+    "fixed_target_groove_area_fraction": 0.3,
+    "density_definition": "top_rib_groove_area_fraction",
+    "density_tolerance": 0.02,
+    "angles_deg": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ]
+  },
+  "model": {
+    "groove_angles_deg": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+    ],
+    "reference_volume_m3": 1e-12,
+    "flow_pressure_drop_Pa": 1000.0,
+    "theory_floor_deg": 1.0
+  },
+  "transport_constraints": {
+    "inlet_band_fraction_of_rib": 0.2,
+    "channel_capture_rows": 1,
+    "inactive_entry_pressure_pa": 1000000000.0,
+    "inactive_conductance_scale": 1e-10,
+    "gif_n_frames": 18
+  },
+  "plotting": {
+    "plot_groups": [
+      "final",
+      "support",
+      "gif"
+    ],
+    "initial_condition_angle_deg": 45,
+    "z_display_min_um": 0.0
+  },
+  "output": {
+    "directory": "outputs/separate_groove_analysis",
+    "dpi": 140
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "case_A_low_i_rh_05",
+  "source": "notebook_override",
+  "temperature_k": 353.15,
+  "total_pressure_pa": 101325.0,
+  "relative_humidity_cathode": 0.5,
+  "relative_humidity_anode": 1.0,
+  "current_density_a_per_m2": 2500.0,
+  "cell_voltage_v": 0.5,
+  "overpotential_v": 0.25,
+  "oxygen_utilization": 0.3,
+  "oxygen_mole_fraction_dry_air": 0.21
+}

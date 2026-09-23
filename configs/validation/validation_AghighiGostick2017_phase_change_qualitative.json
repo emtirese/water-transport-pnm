@@ -1,0 +1,66 @@
+{
+  "validation": {
+    "name": "validation_AghighiGostick2017_phase_change_qualitative",
+    "folder_name": "track_5_qualitative_phase_change_validation",
+    "literature_reference": [
+      "Aghighi and Gostick 2017, Pore network modeling of phase change in PEM fuel cell fibrous cathode."
+    ],
+    "purpose": "Stage 3 qualitative validation of the phase-change chain: vapor/RH field, condensation field, selected liquid clusters, and O2 transport consequence.",
+    "implementation_stage": "Track 5 qualitative phase-change validation using current/RH operating states.",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Aghighi/Gostick-inspired structured surrogate geometry using the current shared network.",
+    "wettability_profile": "Shared structured wettability/contact-angle settings from the base configuration.",
+    "placement_models": [
+      "condensation_nucleated_ip",
+      "custom_condensation_weighted",
+      "openpnm_ip_cl_injection_reference"
+    ],
+    "capillary_pressure_models": [
+      "configured current capillary model"
+    ],
+    "active_models_note": [
+      "This validation is qualitative. It checks whether the current B2/B2.2 implementation produces the expected phase-change chain, but it does not reproduce the full Aghighi and Gostick model because heat transfer, evaporation, and electrochemical feedback are not yet active.",
+      "Primary visualization uses the condensation_nucleated_ip case outputs."
+    ],
+    "plots": {
+      "publication_core": [
+        "mean_saturation_vs_current_density_by_rh.png",
+        "fig6b_saturation_vs_current_density_by_rh.png",
+        "under_rib_saturation_vs_current_density_by_rh.png",
+        "under_channel_saturation_vs_current_density_by_rh.png",
+        "under_rib_channel_ratio_vs_current_density_by_rh.png",
+        "phase_change_mass_balance_vs_current_density.png",
+        "AghighiGostick2017_phase_change_chain_yz_comparison.png",
+        "AghighiGostick2017_rh_or_vapor_yz.png",
+        "AghighiGostick2017_condensation_yz.png",
+        "AghighiGostick2017_selected_liquid_yz.png",
+        "AghighiGostick2017_o2_transport_consequence.png",
+        "AghighiGostick2017_mass_balance_summary.png"
+      ],
+      "supplementary": [],
+      "diagnostics": [
+        "condensation_excess_yz.png",
+        "openpnm_vapor_rh_yz_validation_clipped.png"
+      ]
+    },
+    "output_dir": "outputs/comparison_panels/track_5_qualitative_phase_change_validation",
+    "limitations_note": "This validation is qualitative only because heat transfer, evaporation, and electrochemical feedback are not yet implemented.",
+    "acceptance_criteria": [
+      "mass balance generated",
+      "RH/vapor field generated",
+      "condensation field generated",
+      "selected liquid field generated",
+      "O2 transport consequence generated",
+      "README states qualitative-only validation"
+    ],
+    "track_number": 5,
+    "track_title": "Qualitative phase-change validation",
+    "comparison_type": "Vapor/RH -> condensation -> liquid -> O2 consequence chain",
+    "reference_relevance": [
+      "Aghighi and Gostick 2017 is the conceptual benchmark because it argues that vapor diffusion and condensation inside the GDL are essential two-phase transport mechanisms.",
+      "This track uses operating current/RH cases to show the qualitative chain: vapor/RH field -> condensation field -> selected liquid cluster -> O2 transport consequence.",
+      "It is qualitative at the current implementation stage because heat transfer, evaporation, and electrochemical feedback are not active."
+    ],
+    "folder_readme_note": "Current/RH operating-map plots are currently produced in this folder because the operating sweep supplies the phase-change states used for the qualitative comparison."
+  }
+}

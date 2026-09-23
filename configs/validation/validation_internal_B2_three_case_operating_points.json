@@ -1,0 +1,65 @@
+{
+  "validation": {
+    "name": "validation_internal_B2_three_case_operating_points",
+    "folder_name": "track_0_internal_B2_model_comparison",
+    "literature_reference": [
+      "Internal A/B/C operating-point regression study for the shared OpenPNM PEMFC-GDL workflow."
+    ],
+    "purpose": "Stage 0 and ongoing regression validation for source scaling, RH sensitivity, phase-change mass balance, liquid placement stability, throat blockage, and O2 transport consequence.",
+    "implementation_stage": "Stage 0: internal B2 three-case regression",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Current structured synthetic geometry from the shared main configuration.",
+    "wettability_profile": "Shared structured wettability/contact-angle settings from the base configuration.",
+    "placement_models": [
+      "custom_condensation_weighted",
+      "condensation_nucleated_ip",
+      "openpnm_ip_cl_injection_reference"
+    ],
+    "capillary_pressure_models": [
+      "configured current capillary model"
+    ],
+    "active_models_note": [
+      "placement_model: custom_condensation_weighted | condensation_nucleated_ip | openpnm_ip_cl_injection_reference",
+      "capillary_pressure_model: inherited from the base config",
+      "vapor_diffusion mode: inherited from the base config",
+      "oxygen_diffusion mode: inherited from the base config",
+      "heat_transfer mode: inherited from the base config",
+      "evaporation: disabled"
+    ],
+    "plots": {
+      "publication_core": [
+        "geometry_boundary_conditions_schematic.png",
+        "three_case_B2_phase_change_mass_balance.png",
+        "three_case_B2_phase_change_chain_yz_comparison.png",
+        "three_case_B2_custom_vs_ip_model_summary.png",
+        "three_case_B2_custom_vs_ip_o2_diffusivity.png",
+        "liquid_volume_accounting_summary.png",
+        "throat_blockage_accounting_summary.png"
+      ],
+      "supplementary": [
+        "three_case_B2_custom_vs_ip_selection_stability.png"
+      ],
+      "diagnostics": []
+    },
+    "output_dir": "outputs/comparison_panels/track_0_internal_B2_model_comparison",
+    "limitations_note": "This validation is intended for internal regression and model-comparison stability. It does not by itself establish literature agreement.",
+    "acceptance_criteria": [
+      "A/B/C cases run",
+      "all three placement models can be compared",
+      "phase-change mass-balance summary generated",
+      "model-comparison plots generated",
+      "liquid-volume accounting plot generated",
+      "throat-blockage accounting plot generated",
+      "no output-path violation"
+    ],
+    "track_number": 0,
+    "track_title": "Internal B2/B2.2 model-implementation comparison",
+    "comparison_type": "Internal regression and model comparison",
+    "reference_relevance": [
+      "Internal code-regression track; not a direct paper reproduction.",
+      "Uses A/B/C operating points to test current-density scaling, cathode-RH sensitivity, phase-change mass balance, liquid-volume accounting, throat blockage, and O2 transport response.",
+      "Supports later interpretation of Aghighi/Gostick-style phase-change behaviour and Garcia-Salaberri-style transport consequences, but should not be treated as a literature validation."
+    ],
+    "folder_readme_note": "This track is kept outside --validation all and is run through --model-comparison internal_B2_three_case."
+  }
+}

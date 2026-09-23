@@ -1,0 +1,11 @@
+{
+  "dx_m": 1e-05,
+  "dy_m": 1.25e-05,
+  "dz_m": 1e-05,
+  "nx": 40,
+  "ny": 80,
+  "nz": 20,
+  "connectivity": 6,
+  "y_total_m": 0.001,
+  "description": "Numerical setup created from artificial channel-rib-GDL geometry."
+}

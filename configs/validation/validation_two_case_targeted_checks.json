@@ -1,0 +1,49 @@
+{
+  "validation": {
+    "name": "validation_two_case_targeted_checks",
+    "folder_name": "track_6_two_case_targeted_checks",
+    "literature_reference": [],
+    "purpose": "Generic two-case regression checks for RH, current density, placement-model, capillary-model, or geometry changes.",
+    "implementation_stage": "Stage 0+: targeted regression comparisons",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Current structured synthetic geometry unless overridden in a future targeted check.",
+    "wettability_profile": "Shared structured wettability/contact-angle settings from the base configuration.",
+    "placement_models": [
+      "condensation_nucleated_ip"
+    ],
+    "capillary_pressure_models": [
+      "configured current capillary model"
+    ],
+    "active_models_note": [
+      "Each two-case subfolder should document the actual pair being compared.",
+      "All targeted checks must remain under outputs/comparison_panels/track_6_two_case_targeted_checks."
+    ],
+    "plots": {
+      "publication_core": [
+        "two_case_mass_balance_comparison.png",
+        "two_case_liquid_volume_comparison.png",
+        "two_case_condensation_localization_comparison.png",
+        "two_case_o2_diffusivity_comparison.png",
+        "two_case_yz_chain_comparison.png"
+      ],
+      "supplementary": [],
+      "diagnostics": []
+    },
+    "output_dir": "outputs/comparison_panels/track_6_two_case_targeted_checks",
+    "limitations_note": "The default template currently instantiates the same-current, different-RH targeted check using existing case outputs.",
+    "acceptance_criteria": [
+      "two-case comparison plots stay under comparison_panels",
+      "two-case summary CSV and JSON are written",
+      "manifest and README are written"
+    ],
+    "track_number": 6,
+    "track_title": "Two-case targeted checks",
+    "comparison_type": "Isolated pairwise regression checks",
+    "reference_relevance": [
+      "Internal regression track for isolating one difference at a time: RH, current density, placement model, or capillary model.",
+      "This is not a direct literature validation. It is used to check whether controlled parameter changes propagate into mass balance, liquid volume, condensation localization, and O2 transport outputs.",
+      "The results support the interpretation of the literature-linked tracks but should not replace them."
+    ],
+    "folder_readme_note": "Each subfolder contains one targeted two-case comparison with its own plot_manifest.json and README.md."
+  }
+}

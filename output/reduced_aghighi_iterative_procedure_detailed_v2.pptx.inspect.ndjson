@@ -1,0 +1,93 @@
+{"kind":"deck","id":"pr/z9cxis","name":"Deck"}
+{"kind":"layout","layoutId":"33989576-0413-48d6-abe1-f1b4cdb259e8","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"25d95a95-c253-4285-b164-179871841b3f","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/u6vzcj","slide":1,"title":"ITERATIVE COMPUTATIONAL PROCEDURE | reduced_aghighi_2017","textShapes":61}
+{"kind":"shape","id":"sh/47qdcnah","slide":1,"name":"setup_to_heat","bbox":[214,337,34,16]}
+{"kind":"shape","id":"sh/36hwjitw","slide":1,"name":"heat_to_props","bbox":[414,337,34,16]}
+{"kind":"shape","id":"sh/i58vadcb","slide":1,"name":"props_to_dry","bbox":[610,337,34,16]}
+{"kind":"shape","id":"sh/h4zeh8b6","slide":1,"name":"dry_to_rh","bbox":[810,337,34,16]}
+{"kind":"shape","id":"sh/g36d83ul","slide":1,"name":"rh_to_eq16","bbox":[970,337,28,16]}
+{"kind":"shape","id":"sh/v2xwfyt0","slide":1,"name":"eq16_to_eq17","bbox":[1087,407,26,16]}
+{"kind":"shape","id":"sh/uhov6tcf","slide":1,"name":"eq17_to_diag","bbox":[1087,540,26,16]}
+{"kind":"shape","id":"sh/10jetsba","slide":1,"name":"temp_to_rh","bbox":[500,415,46,14]}
+{"kind":"shape","id":"sh/0zaxk7ap","slide":1,"name":"eq17_to_future","bbox":[1120,621,25,14]}
+{"kind":"shape","id":"sh/edonap4r","slide":1,"name":"o2_to_feedback","bbox":[268,550,60,12]}
+{"kind":"textbox","id":"sh/feh4julw","slide":1,"name":"eyebrow","text":"ITERATIVE COMPUTATIONAL PROCEDURE | reduced_aghighi_2017","textPreview":"ITERATIVE COMPUTATIONAL PROCEDURE | reduced_aghighi_2017","textChars":56,"textLines":1,"bbox":[68,30,700,18]}
+{"kind":"textbox","id":"sh/gfq5cz2h","slide":1,"name":"title","text":"Current two-solve condensation procedure and its next coupling layers","textPreview":"Current two-solve condensation procedure and its next coupling layers","textChars":69,"textLines":1,"bbox":[68,52,1130,38]}
+{"kind":"shape","id":"sh/1gzml432","slide":1,"name":"rule","bbox":[68,103,1140,2]}
+{"kind":"textbox","id":"sh/6po36p4f","slide":1,"name":"legend","text":"Blue: currently solved fields  •  Orange: Eq. (16) event  •  Green: Eq. (17) equilibrium re-solve  •  Red: required later, not active","textPreview":"Blue: currently solved fields  •  Orange: Eq. (16) event  •  Green: Eq. (17) equilibrium re-solve  •  Red: required later, not active","textChars":133,"textLines":1,"bbox":[68,117,1130,18]}
+{"kind":"shape","id":"sh/rqx4ful0","slide":1,"name":"input_box","bbox":[68,152,258,96]}
+{"kind":"textbox","id":"sh/sr6l8fml","slide":1,"name":"input_tag","text":"INPUTS + GEOMETRY","textPreview":"INPUTS + GEOMETRY","textChars":17,"textLines":1,"bbox":[80,160,234,15]}
+{"kind":"textbox","id":"sh/tsfmhk36","slide":1,"name":"input_title","text":"External operating point","textPreview":"External operating point","textChars":24,"textLines":1,"bbox":[80,179,234,21]}
+{"kind":"textbox","id":"sh/alsni9kj","slide":1,"name":"input_body","text":"j, eta, RHch, Tch, P\nGDL network / pore geometry","textPreview":"j, eta, RHch, Tch, P | GDL network / pore geometry","textChars":48,"textLines":2,"bbox":[80,204,234,22]}
+{"kind":"shape","id":"sh/bm14rel4","slide":1,"name":"heat_bc_box","bbox":[344,152,294,96]}
+{"kind":"textbox","id":"sh/7qtk361w","slide":1,"name":"heat_bc_tag","text":"THERMAL BC | every heat solve","textPreview":"THERMAL BC | every heat solve","textChars":29,"textLines":1,"bbox":[356,160,270,15]}
+{"kind":"textbox","id":"sh/mpkja1kb","slide":1,"name":"heat_bc_title","text":"Heat boundary conditions","textPreview":"Heat boundary conditions","textChars":24,"textLines":1,"bbox":[356,179,270,21]}
+{"kind":"textbox","id":"sh/9sb25gjm","slide":1,"name":"heat_bc_body","text":"Bottom: q'' = j × eta\nTop rib: T = Trib; sides/channel: zero flux","textPreview":"Bottom: q'' = j × eta | Top rib: T = Trib; sides/channel: zero flux","textChars":65,"textLines":2,"bbox":[356,204,270,22]}
+{"kind":"shape","id":"sh/8r21cb21","slide":1,"name":"vapor_bc_box","bbox":[656,152,354,96]}
+{"kind":"textbox","id":"sh/vudk7q1s","slide":1,"name":"vapor_bc_tag","text":"VAPOR BC | dry + wet solve","textPreview":"VAPOR BC | dry + wet solve","textChars":26,"textLines":1,"bbox":[668,160,330,15]}
+{"kind":"textbox","id":"sh/utkjelk7","slide":1,"name":"vapor_bc_title","text":"H₂O boundary conditions","textPreview":"H₂O boundary conditions","textChars":23,"textLines":1,"bbox":[668,179,330,21]}
+{"kind":"textbox","id":"sh/hwv29gjy","slide":1,"name":"vapor_bc_body","text":"Bottom: ṅH₂O = jA/(2F); channel: prescribed Xᴮch\nTop rib + sides: zero vapor flux","textPreview":"Bottom: ṅH₂O = jA/(2F); channel: prescribed Xᴮch | Top rib + sides: zero vapor flux","textChars":82,"textLines":2,"bbox":[668,204,330,22]}
+{"kind":"shape","id":"sh/wvm1gb2d","slide":1,"name":"o2_bc_box","bbox":[1028,152,180,96]}
+{"kind":"textbox","id":"sh/jydkbq1o","slide":1,"name":"o2_bc_tag","text":"FUTURE O₂ BC","textPreview":"FUTURE O₂ BC","textChars":12,"textLines":1,"bbox":[1040,160,156,15]}
+{"kind":"textbox","id":"sh/ix4jil0j","slide":1,"name":"o2_bc_title","text":"O₂ at channel","textPreview":"O₂ at channel","textChars":13,"textLines":1,"bbox":[1040,179,156,21]}
+{"kind":"textbox","id":"sh/gn618vyh","slide":1,"name":"o2_bc_body","text":"xO₂,ch / pO₂,ch\nNo O₂ source at bottom","textPreview":"xO₂,ch / pO₂,ch | No O₂ source at bottom","textChars":38,"textLines":2,"bbox":[1040,204,156,22]}
+{"kind":"shape","id":"sh/1ofi10z2","slide":1,"name":"setup_box","bbox":[68,292,146,124]}
+{"kind":"textbox","id":"sh/el4j6lgb","slide":1,"name":"setup_tag","text":"0. SETUP","textPreview":"0. SETUP","textChars":8,"textLines":1,"bbox":[80,300,122,15]}
+{"kind":"textbox","id":"sh/fmx0zqhw","slide":1,"name":"setup_title","text":"Build case","textPreview":"Build case","textChars":10,"textLines":1,"bbox":[80,319,122,21]}
+{"kind":"textbox","id":"sh/szm14vyl","slide":1,"name":"setup_body","text":"Network, phases,\nproperties, labels","textPreview":"Network, phases, | properties, labels","textChars":35,"textLines":2,"bbox":[80,344,122,36]}
+{"kind":"textbox","id":"sh/t0vix0z6","slide":1,"name":"setup_file","text":"pipeline.py","textPreview":"pipeline.py","textChars":11,"textLines":1,"bbox":[80,397,122,13]}
+{"kind":"shape","id":"sh/6x4z2lgf","slide":1,"name":"heat_box","bbox":[248,292,166,124]}
+{"kind":"textbox","id":"sh/ryd0vqh0","slide":1,"name":"heat_tag","text":"1. HEAT","textPreview":"1. HEAT","textChars":7,"textLines":1,"bbox":[260,300,142,15]}
+{"kind":"textbox","id":"sh/4vmh0by9","slide":1,"name":"heat_title","text":"Fourier solve","textPreview":"Fourier solve","textChars":13,"textLines":1,"bbox":[260,319,142,21]}
+{"kind":"textbox","id":"sh/5wvitgzu","slide":1,"name":"heat_body","text":"FourierConduction\nreturns local Tₚ","textPreview":"FourierConduction | returns local Tₚ","textChars":34,"textLines":2,"bbox":[260,344,142,36]}
+{"kind":"textbox","id":"sh/90ry1cfm","slide":1,"name":"heat_file","text":"heat_transfer.py","textPreview":"heat_transfer.py","textChars":16,"textLines":1,"bbox":[260,397,142,13]}
+{"kind":"shape","id":"sh/8zix87e1","slide":1,"name":"properties_box","bbox":[448,292,162,124]}
+{"kind":"textbox","id":"sh/7y9gz2xg","slide":1,"name":"properties_tag","text":"2. PROPERTY UPDATE","textPreview":"2. PROPERTY UPDATE","textChars":18,"textLines":1,"bbox":[460,300,138,15]}
+{"kind":"textbox","id":"sh/mx0f6xwv","slide":1,"name":"properties_title","text":"H₂O transport","textPreview":"H₂O transport","textChars":13,"textLines":1,"bbox":[460,319,138,21]}
+{"kind":"textbox","id":"sh/h4by5wfy","slide":1,"name":"properties_body","text":"DAB(Tₚ,P), cD\npaper Eq. (2)/(3) gᵈ","textPreview":"DAB(Tₚ,P), cD | paper Eq. (2)/(3) gᵈ","textChars":34,"textLines":2,"bbox":[460,344,138,36]}
+{"kind":"textbox","id":"sh/w32xcred","slide":1,"name":"properties_file","text":"vapor_diffusion.py","textPreview":"vapor_diffusion.py","textChars":18,"textLines":1,"bbox":[460,397,138,13]}
+{"kind":"shape","id":"sh/v2tg3mxs","slide":1,"name":"dry_box","bbox":[644,292,166,124]}
+{"kind":"textbox","id":"sh/u10fahw7","slide":1,"name":"dry_tag","text":"3. DRY SOLVE | iteration 0","textPreview":"3. DRY SOLVE | iteration 0","textChars":26,"textLines":1,"bbox":[656,300,142,15]}
+{"kind":"textbox","id":"sh/x87etsfe","slide":1,"name":"dry_title","text":"Vapor transport","textPreview":"Vapor transport","textChars":15,"textLines":1,"bbox":[656,319,142,21]}
+{"kind":"textbox","id":"sh/c7yx0net","slide":1,"name":"dry_body","text":"FickianDiffusion\nin Xᴮ = ln(xᴮ)","textPreview":"FickianDiffusion | in Xᴮ = ln(xᴮ)","textChars":31,"textLines":2,"bbox":[656,344,142,36]}
+{"kind":"textbox","id":"sh/2dwvutcr","slide":1,"name":"dry_file","text":"vapor_diffusion.py","textPreview":"vapor_diffusion.py","textChars":18,"textLines":1,"bbox":[656,397,142,13]}
+{"kind":"shape","id":"sh/ne5c3ydc","slide":1,"name":"rh_box","bbox":[844,292,126,124]}
+{"kind":"textbox","id":"sh/ofedw3ux","slide":1,"name":"rh_tag","text":"4. LOCAL FIELD","textPreview":"4. LOCAL FIELD","textChars":14,"textLines":1,"bbox":[856,300,102,15]}
+{"kind":"textbox","id":"sh/pgnu58vi","slide":1,"name":"rh_title","text":"RH","textPreview":"RH","textChars":2,"textLines":1,"bbox":[856,319,102,21]}
+{"kind":"textbox","id":"sh/a1wvydcn","slide":1,"name":"rh_body","text":"RHₚ = pH₂O\n/ p_sat(Tₚ)","textPreview":"RHₚ = pH₂O | / p_sat(Tₚ)","textChars":22,"textLines":2,"bbox":[856,344,102,36]}
+{"kind":"textbox","id":"sh/b25c7yd8","slide":1,"name":"rh_file","text":"relative_humidity.py","textPreview":"relative_humidity.py","textChars":20,"textLines":1,"bbox":[856,397,102,13]}
+{"kind":"shape","id":"sh/c3yd03ut","slide":1,"name":"eq16_box","bbox":[998,292,210,116]}
+{"kind":"textbox","id":"sh/x47u98ve","slide":1,"name":"eq16_tag","text":"5. Eq. (16)","textPreview":"5. Eq. (16)","textChars":11,"textLines":1,"bbox":[1010,300,186,15]}
+{"kind":"textbox","id":"sh/6lcbm9cj","slide":1,"name":"eq16_title","text":"Nucleation","textPreview":"Nucleation","textChars":10,"textLines":1,"bbox":[1010,319,186,21]}
+{"kind":"textbox","id":"sh/r6lcved4","slide":1,"name":"eq16_body","text":"Dry eligible pore\nwith RHₚ > 1 → site\n+ wet-pore mask","textPreview":"Dry eligible pore | with RHₚ > 1 → site | + wet-pore mask","textChars":53,"textLines":3,"bbox":[1010,344,186,28]}
+{"kind":"textbox","id":"sh/vex076pk","slide":1,"name":"eq16_file","text":"reduced_nucleation.py","textPreview":"reduced_nucleation.py","textChars":21,"textLines":1,"bbox":[1010,389,186,13]}
+{"kind":"shape","id":"sh/adojeloz","slide":1,"name":"eq17_box","bbox":[998,423,210,116]}
+{"kind":"textbox","id":"sh/x0zi9g7q","slide":1,"name":"eq17_tag","text":"6. Eq. (17) | iteration 1","textPreview":"6. Eq. (17) | iteration 1","textChars":25,"textLines":1,"bbox":[1010,431,186,15]}
+{"kind":"textbox","id":"sh/wfq1gb65","slide":1,"name":"eq17_title","text":"Interface re-solve","textPreview":"Interface re-solve","textChars":18,"textLines":1,"bbox":[1010,450,186,21]}
+{"kind":"textbox","id":"sh/nax036po","slide":1,"name":"eq17_body","text":"Set X*ᴮ(Tₖ,Pₖ); apply\ndry–wet / wet–wet topology\n→ signed ṅliq,k","textPreview":"Set X*ᴮ(Tₖ,Pₖ); apply | dry–wet / wet–wet topology | → signed ṅliq,k","textChars":65,"textLines":3,"bbox":[1010,475,186,28]}
+{"kind":"textbox","id":"sh/m9oza1o3","slide":1,"name":"eq17_file","text":"vapor_diffusion.py","textPreview":"vapor_diffusion.py","textChars":18,"textLines":1,"bbox":[1010,520,186,13]}
+{"kind":"shape","id":"sh/9cfi5g7u","slide":1,"name":"diagnostics_box","bbox":[998,554,210,62]}
+{"kind":"textbox","id":"sh/8b61cb69","slide":1,"name":"diagnostics_tag","text":"7. REPORT","textPreview":"7. REPORT","textChars":9,"textLines":1,"bbox":[1010,562,186,12]}
+{"kind":"textbox","id":"sh/76h0fqps","slide":1,"name":"diagnostics_title","text":"Diagnostics","textPreview":"Diagnostics","textChars":11,"textLines":1,"bbox":[1010,578,186,18]}
+{"kind":"textbox","id":"sh/658jm5o7","slide":1,"name":"diagnostics_body","text":"RH, Eq. 16/17 rates, vapor balance","textPreview":"RH, Eq. 16/17 rates, vapor balance","textChars":34,"textLines":1,"bbox":[1010,598,186,13]}
+{"kind":"textbox","id":"sh/ob2xgnmp","slide":1,"name":"heat_field_label","text":"Tₚ","textPreview":"Tₚ","textChars":2,"textLines":1,"bbox":[425,315,26,18]}
+{"kind":"textbox","id":"sh/pcby9sna","slide":1,"name":"temp_rh_label","text":"Tₚ → p_sat(Tₚ)\nfor RH localisation","textPreview":"Tₚ → p_sat(Tₚ) | for RH localisation","textChars":34,"textLines":2,"bbox":[500,418,128,30]}
+{"kind":"shape","id":"sh/2pkfex4j","slide":1,"name":"temperature_coupling_box","bbox":[418,253,420,28]}
+{"kind":"textbox","id":"sh/3qtg7254","slide":1,"name":"temperature_coupling_text","text":"Tₚ: DAB/gᵈ | p_sat(Tₚ) → RH → Eq. (16) site | X*ᴮ(T,P) for Eq. (16) rate and Eq. (17) BC","textPreview":"Tₚ: DAB/gᵈ | p_sat(Tₚ) → RH → Eq. (16) site | X*ᴮ(T,P) for Eq. (16) rate and Eq. (17) BC","textChars":88,"textLines":1,"bbox":[430,259,398,16]}
+{"kind":"textbox","id":"sh/cf2xk7m1","slide":1,"name":"mask_label","text":"candidate / site mask","textPreview":"candidate / site mask","textChars":21,"textLines":1,"bbox":[1000,398,190,16]}
+{"kind":"shape","id":"sh/dgvydcnm","slide":1,"name":"future_caption","bbox":[68,642,815,49]}
+{"kind":"textbox","id":"sh/qdkfix4v","slide":1,"name":"future_caption_text","text":"Paper Fig. 3 analogy: the active code completes the two solves above once. The following red loop is the required later extension for evolving liquid distribution.","textPreview":"Paper Fig. 3 analogy: the active code completes the two solves above once. The following red loop is the required later extension for evo...","textChars":163,"textLines":1,"bbox":[84,652,780,26]}
+{"kind":"shape","id":"sh/betgb25g","slide":1,"name":"future_evolution_box","bbox":[998,632,210,59]}
+{"kind":"textbox","id":"sh/0jmxo7mx","slide":1,"name":"future_evolution_tag","text":"FUTURE | Eq. (18) → Eq. (19)","textPreview":"FUTURE | Eq. (18) → Eq. (19)","textChars":28,"textLines":1,"bbox":[1010,640,188,12]}
+{"kind":"textbox","id":"sh/lkvyhcni","slide":1,"name":"future_evolution_title","text":"Cluster rate → pseudo-time","textPreview":"Cluster rate → pseudo-time","textChars":26,"textLines":1,"bbox":[1010,657,188,15]}
+{"kind":"textbox","id":"sh/94ja5gba","slide":1,"name":"future_evolution_file","text":"reversible_clusters.py | global_pseudotime.py","textPreview":"reversible_clusters.py | global_pseudotime.py","textChars":45,"textLines":1,"bbox":[1010,675,188,10]}
+{"kind":"shape","id":"sh/o3atwbap","slide":1,"name":"o2_future_box","bbox":[68,507,194,112]}
+{"kind":"textbox","id":"sh/n21s36t4","slide":1,"name":"o2_future_tag","text":"FUTURE O₂ COUPLING","textPreview":"FUTURE O₂ COUPLING","textChars":18,"textLines":1,"bbox":[80,515,170,15]}
+{"kind":"textbox","id":"sh/m1sbu1sj","slide":1,"name":"o2_future_title","text":"O₂ diffusion","textPreview":"O₂ diffusion","textChars":12,"textLines":1,"bbox":[80,534,170,21]}
+{"kind":"textbox","id":"sh/10ja1wby","slide":1,"name":"o2_future_body","text":"Wet topology changes gO₂\nO₂ flux → local j(x,y)","textPreview":"Wet topology changes gO₂ | O₂ flux → local j(x,y)","textChars":47,"textLines":2,"bbox":[80,559,170,24]}
+{"kind":"textbox","id":"sh/0fatsrut","slide":1,"name":"o2_future_file","text":"oxygen_diffusion.py","textPreview":"oxygen_diffusion.py","textChars":19,"textLines":1,"bbox":[80,600,170,13]}
+{"kind":"textbox","id":"sh/ze1szmt8","slide":1,"name":"o2_feedback","text":"feedback: j(x,y) updates\nH₂O and heat sources","textPreview":"feedback: j(x,y) updates | H₂O and heat sources","textChars":45,"textLines":2,"bbox":[332,545,172,28]}
+{"kind":"textbox","id":"sh/ed8bqhcn","slide":1,"name":"scope","text":"Not active: O₂ solve, local electrochemistry, liquid volume, IP, clusters, Eq. (18)/(19), global iteration.","textPreview":"Not active: O₂ solve, local electrochemistry, liquid volume, IP, clusters, Eq. (18)/(19), global iteration.","textChars":107,"textLines":1,"bbox":[68,699,920,13]}
+{"kind":"textbox","id":"sh/dczaxwb2","slide":1,"name":"footer","text":"Aghighi & Gostick (2017) | repository implementation map","textPreview":"Aghighi & Gostick (2017) | repository implementation map","textChars":56,"textLines":1,"bbox":[900,699,308,13]}
+{"kind":"notes","id":"nt/u6vzcj","slide":1,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem.; Fig. 3 and Eqs. (16)–(19).\n- Repository sources: pipeline.py; heat_transfer.py; vapor_diffusion.py; relative_humidity.py; reduced_nucleation.py; oxygen_diffusion.py.\n- Red nodes are future architecture only; they do not describe active reduced-route physics."}

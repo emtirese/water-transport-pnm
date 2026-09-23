@@ -1,0 +1,7 @@
+{
+  "model": "interfacial_phase_change",
+  "enabled": false,
+  "mode": "requires_phase_state",
+  "skipped": true,
+  "description": "Step-5 interfacial flux skipped because a phase state is unavailable."
+}

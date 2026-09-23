@@ -1,0 +1,55 @@
+{
+  "validation": {
+    "name": "validation_Tranter2020_capillary_relative_diffusivity",
+    "folder_name": "track_3_visual_water_distribution",
+    "literature_reference": [
+      "Tranter et al. 2020, Pore Network Modelling of Capillary Transport and Relative Diffusivity in Gas Diffusion Layers with Patterned Wettability."
+    ],
+    "purpose": "Stage 1 validation structure for capillary invasion ordering, saturation trends, liquid occupancy maps, and relative diffusivity.",
+    "implementation_stage": "Stage 1: capillary invasion / IP / relative diffusivity validation",
+    "operating_cases": "common_A_B_C_operating_points",
+    "geometry_profile": "Tranter-inspired surrogate geometry unless real CT/XRM networks are later supplied.",
+    "wettability_profile": "Current structured wettability/contact-angle settings from the base configuration.",
+    "placement_models": [
+      "openpnm_ip_cl_injection_reference"
+    ],
+    "capillary_pressure_models": [
+      "configured current capillary model"
+    ],
+    "active_models_note": [
+      "This is a Tranter-inspired validation structure, not a direct reproduction of the published CT network.",
+      "placement_model: openpnm_ip_cl_injection_reference",
+      "capillary_pressure_model: inherited from the base config"
+    ],
+    "plots": {
+      "publication_core": [
+        "pressure_vs_saturation.png",
+        "relative_diffusivity_vs_saturation.png",
+        "liquid_occupancy_yz_or_projection.png",
+        "water_thickness_or_projected_liquid_map.png"
+      ],
+      "supplementary": [
+        "wettability_pattern_map.png"
+      ],
+      "diagnostics": []
+    },
+    "output_dir": "outputs/comparison_panels/track_3_visual_water_distribution",
+    "limitations_note": "This is a Tranter-inspired validation structure, not a direct reproduction of the published CT network.",
+    "acceptance_criteria": [
+      "pressure_vs_saturation plot generated",
+      "relative_diffusivity_vs_saturation plot generated",
+      "liquid occupancy map generated",
+      "summary reports surrogate geometry usage",
+      "summary reports D_eff trends and saturation definition"
+    ],
+    "track_number": 3,
+    "track_title": "Visual water-distribution and capillary morphology",
+    "comparison_type": "Projected liquid and morphology-map validation",
+    "reference_relevance": [
+      "Tranter et al. 2020 is used as the closest immediate benchmark for capillary invasion, patterned wettability logic, water distribution, and relative diffusivity in GDL pore networks.",
+      "This track generates YZ/projection maps and projected liquid occupancy maps from pressure-matched saturation states.",
+      "Current synthetic-geometry outputs are literature-inspired unless XRM/PoreSpy-derived geometry and paper data are explicitly supplied."
+    ],
+    "folder_readme_note": "This track is primarily visual/morphological. It should not be interpreted as a direct Tranter reproduction unless geometry, wettability fields, and digitized paper data are matched."
+  }
+}

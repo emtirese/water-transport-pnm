@@ -1,0 +1,59 @@
+{"kind":"deck","id":"pr/48j2je","name":"Deck"}
+{"kind":"layout","layoutId":"830c682c-f878-4c28-abd7-fde637b59106","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"a5a06b2a-1594-4ac7-9c20-bb4df139e844","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/40wbr6","slide":1,"title":"CODE TREE | reduced_aghighi_2017","textShapes":34}
+{"kind":"shape","id":"sh/pwbelcvy","slide":1,"name":"input_to_setup","bbox":[252,252,42,18]}
+{"kind":"shape","id":"sh/2t0vahw7","slide":1,"name":"setup_to_heat","bbox":[468,194,50,18]}
+{"kind":"shape","id":"sh/3u9wjmds","slide":1,"name":"setup_to_vapor","bbox":[468,340,50,18]}
+{"kind":"shape","id":"sh/cj2dgru9","slide":1,"name":"temperature_to_vapor_properties","bbox":[724,202,63,18]}
+{"kind":"shape","id":"sh/dkbepwvu","slide":1,"name":"vapor_to_rh","bbox":[724,330,63,18]}
+{"kind":"shape","id":"sh/qxkvehc3","slide":1,"name":"rh_to_eq16","bbox":[962,331,40,18]}
+{"kind":"shape","id":"sh/bytwnmdo","slide":1,"name":"eq16_to_eq17_vertical","bbox":[1090,399,32,15]}
+{"kind":"shape","id":"sh/0nmdkbul","slide":1,"name":"eq17_to_outputs_vertical","bbox":[1090,528,32,15]}
+{"kind":"shape","id":"sh/lovetwvq","slide":1,"name":"outputs_to_future_vertical","bbox":[1090,614,32,15]}
+{"kind":"textbox","id":"sh/h8jad4v6","slide":1,"name":"eyebrow","text":"CODE TREE | reduced_aghighi_2017","textPreview":"CODE TREE | reduced_aghighi_2017","textChars":32,"textLines":1,"bbox":[68,35,500,20]}
+{"kind":"textbox","id":"sh/w7a9kjul","slide":1,"name":"title","text":"Current condensation route as a Fig. 3–style solver tree","textPreview":"Current condensation route as a Fig. 3–style solver tree","textChars":56,"textLines":1,"bbox":[68,58,1110,46]}
+{"kind":"shape","id":"sh/v618bed0","slide":1,"name":"rule","bbox":[68,116,1140,2]}
+{"kind":"textbox","id":"sh/u5sri9cf","slide":1,"name":"legend","text":"Blue = solved field / data transfer   •   orange = Eq. 16 decision   •   green = Eq. 17 re-solve   •   grey dashed = later roadmap","textPreview":"Blue = solved field / data transfer   •   orange = Eq. 16 decision   •   green = Eq. 17 re-solve   •   grey dashed = later roadmap","textChars":130,"textLines":1,"bbox":[68,132,1100,20]}
+{"kind":"shape","id":"sh/5c3ahov2","slide":1,"name":"inputs_box","bbox":[68,210,184,120]}
+{"kind":"textbox","id":"sh/4ba9ojuh","slide":1,"name":"inputs_title","text":"1. Inputs","textPreview":"1. Inputs","textChars":9,"textLines":1,"bbox":[82,221,156,24]}
+{"kind":"textbox","id":"sh/ja1sfedw","slide":1,"name":"inputs_body","text":"j, eta, RHch, Tch, P\nGeometry + config","textPreview":"j, eta, RHch, Tch, P | Geometry + config","textChars":38,"textLines":2,"bbox":[82,252,156,42]}
+{"kind":"textbox","id":"sh/i9srm9cb","slide":1,"name":"inputs_file","text":"run_main_openpnm_case.py","textPreview":"run_main_openpnm_case.py","textChars":24,"textLines":1,"bbox":[82,308,156,15]}
+{"kind":"shape","id":"sh/lgzq5kvy","slide":1,"name":"setup_box","bbox":[294,210,174,120]}
+{"kind":"textbox","id":"sh/kfq9czud","slide":1,"name":"setup_title","text":"2. Case setup","textPreview":"2. Case setup","textChars":13,"textLines":1,"bbox":[308,221,146,24]}
+{"kind":"textbox","id":"sh/cve18j65","slide":1,"name":"setup_body","text":"Network + phases\nH₂O source j/(2F)\nHeat source j × eta","textPreview":"Network + phases | H₂O source j/(2F) | Heat source j × eta","textChars":54,"textLines":3,"bbox":[308,252,146,42]}
+{"kind":"textbox","id":"sh/xwniho7q","slide":1,"name":"setup_file","text":"pipeline.py / case_setup.py","textPreview":"pipeline.py / case_setup.py","textChars":27,"textLines":1,"bbox":[308,308,146,15]}
+{"kind":"shape","id":"sh/atcj6tof","slide":1,"name":"heat_box","bbox":[518,150,206,110]}
+{"kind":"textbox","id":"sh/bul0fep0","slide":1,"name":"heat_title","text":"3a. Heat field","textPreview":"3a. Heat field","textChars":14,"textLines":1,"bbox":[532,161,178,24]}
+{"kind":"textbox","id":"sh/kze1c36h","slide":1,"name":"heat_body","text":"OpenPNM FourierConduction\nTₚ from source + thermal BCs","textPreview":"OpenPNM FourierConduction | Tₚ from source + thermal BCs","textChars":54,"textLines":2,"bbox":[532,192,178,32]}
+{"kind":"textbox","id":"sh/l0nil872","slide":1,"name":"heat_file","text":"steps/heat_transfer.py","textPreview":"steps/heat_transfer.py","textChars":22,"textLines":1,"bbox":[532,238,178,15]}
+{"kind":"shape","id":"sh/yxwjatob","slide":1,"name":"vapor_box","bbox":[518,280,206,122]}
+{"kind":"textbox","id":"sh/zy50jypw","slide":1,"name":"vapor_title","text":"3b. Dry vapor field","textPreview":"3b. Dry vapor field","textChars":19,"textLines":1,"bbox":[532,291,178,24]}
+{"kind":"textbox","id":"sh/83y1g36d","slide":1,"name":"vapor_body","text":"H₂O D(T,P), gᵈ\nFickianDiffusion in Xᴮ = ln(xᴮ)","textPreview":"H₂O D(T,P), gᵈ | FickianDiffusion in Xᴮ = ln(xᴮ)","textChars":46,"textLines":2,"bbox":[532,322,178,44]}
+{"kind":"textbox","id":"sh/9o7ip87y","slide":1,"name":"vapor_file","text":"steps/vapor_diffusion.py","textPreview":"steps/vapor_diffusion.py","textChars":24,"textLines":1,"bbox":[532,380,178,15]}
+{"kind":"shape","id":"sh/3i94f290","slide":1,"name":"rh_box","bbox":[787,280,175,122]}
+{"kind":"textbox","id":"sh/ix03mx8v","slide":1,"name":"rh_title","text":"4. RH field","textPreview":"4. RH field","textChars":11,"textLines":1,"bbox":[801,291,147,24]}
+{"kind":"textbox","id":"sh/5krmhcr6","slide":1,"name":"rh_body","text":"xH₂O + p_sat(Tₚ)\nRH = pH₂O / p_sat","textPreview":"xH₂O + p_sat(Tₚ) | RH = pH₂O / p_sat","textChars":34,"textLines":2,"bbox":[801,322,147,44]}
+{"kind":"textbox","id":"sh/4jilo7ql","slide":1,"name":"rh_file","text":"steps/relative_humidity.py","textPreview":"steps/relative_humidity.py","textChars":26,"textLines":1,"bbox":[801,380,147,15]}
+{"kind":"shape","id":"sh/vu9kb294","slide":1,"name":"eq16_box","bbox":[1002,280,209,118]}
+{"kind":"textbox","id":"sh/utg3ix8j","slide":1,"name":"eq16_title","text":"5. Eq. (16)","textPreview":"5. Eq. (16)","textChars":11,"textLines":1,"bbox":[1016,291,181,24]}
+{"kind":"textbox","id":"sh/hwrmdcra","slide":1,"name":"eq16_body","text":"Strict RHₚ > 1\nDry eligible pore →\nnucleation / wet mask","textPreview":"Strict RHₚ > 1 | Dry eligible pore → | nucleation / wet mask","textChars":56,"textLines":3,"bbox":[1016,322,181,40]}
+{"kind":"textbox","id":"sh/gvilk7qp","slide":1,"name":"eq16_file","text":"steps/reduced_nucleation.py","textPreview":"steps/reduced_nucleation.py","textChars":27,"textLines":1,"bbox":[1016,376,181,15]}
+{"kind":"shape","id":"sh/fqt4nm98","slide":1,"name":"eq17_box","bbox":[1002,415,209,112]}
+{"kind":"textbox","id":"sh/epk3uh8n","slide":1,"name":"eq17_title","text":"6. Eq. (17)","textPreview":"6. Eq. (17)","textChars":11,"textLines":1,"bbox":[1016,426,181,24]}
+{"kind":"textbox","id":"sh/mx07il47","slide":1,"name":"eq17_body","text":"Set X*ᴮ(Tₖ,Pₖ) at interfaces\nRe-solve vapor; obtain ṅliq,k","textPreview":"Set X*ᴮ(Tₖ,Pₖ) at interfaces | Re-solve vapor; obtain ṅliq,k","textChars":59,"textLines":2,"bbox":[1016,457,181,34]}
+{"kind":"textbox","id":"sh/ny9obq5s","slide":1,"name":"eq17_file","text":"steps/vapor_diffusion.py","textPreview":"steps/vapor_diffusion.py","textChars":24,"textLines":1,"bbox":[1016,505,181,15]}
+{"kind":"shape","id":"sh/ozipkvmd","slide":1,"name":"outputs_box","bbox":[1002,544,209,70]}
+{"kind":"textbox","id":"sh/90bqd0ni","slide":1,"name":"outputs_title","text":"7. Diagnostics","textPreview":"7. Diagnostics","textChars":14,"textLines":1,"bbox":[1016,555,181,24]}
+{"kind":"textbox","id":"sh/e907elov","slide":1,"name":"outputs_body","text":"RH, rates, fluxes,\nconservation residual","textPreview":"RH, rates, fluxes, | conservation residual","textChars":40,"textLines":2,"bbox":[1016,586,181,10]}
+{"kind":"textbox","id":"sh/za9o765g","slide":1,"name":"heat_vapor_label","text":"Tₚ synchronizes H₂O transport properties","textPreview":"Tₚ synchronizes H₂O transport properties","textChars":40,"textLines":1,"bbox":[734,172,160,21]}
+{"kind":"textbox","id":"sh/0vipgb61","slide":1,"name":"dry_label","text":"dry solution","textPreview":"dry solution","textChars":12,"textLines":1,"bbox":[837,256,80,18]}
+{"kind":"shape","id":"sh/1wr69gnm","slide":1,"name":"fig3_note_box","bbox":[68,594,740,82]}
+{"kind":"textbox","id":"sh/y5k7q54f","slide":1,"name":"fig3_note_title","text":"Relation to paper Fig. 3","textPreview":"Relation to paper Fig. 3","textChars":24,"textLines":1,"bbox":[88,609,210,20]}
+{"kind":"textbox","id":"sh/jqt8ja50","slide":1,"name":"fig3_note","text":"The implemented path follows the same sequence: solve fields → detect a phase-change site → impose equilibrium → re-solve transport.\nIt currently performs the dry / wet-interface sequence once; it does not yet iterate global pseudo-time.","textPreview":"The implemented path follows the same sequence: solve fields → detect a phase-change site → impose equilibrium → re-solve transport. | It...","textChars":237,"textLines":2,"bbox":[88,634,700,32]}
+{"kind":"shape","id":"sh/tkfa9472","slide":1,"name":"future_box","bbox":[898,630,310,46]}
+{"kind":"textbox","id":"sh/8z69gz6h","slide":1,"name":"future_title","text":"Later, not active","textPreview":"Later, not active","textChars":17,"textLines":1,"bbox":[916,636,178,14]}
+{"kind":"textbox","id":"sh/7yds7upw","slide":1,"name":"future_text","text":"Eq. (18) cluster rate → Eq. (19) pseudo-time → next capillary event","textPreview":"Eq. (18) cluster rate → Eq. (19) pseudo-time → next capillary event","textChars":67,"textLines":1,"bbox":[916,654,274,16]}
+{"kind":"textbox","id":"sh/6x4repob","slide":1,"name":"scope_note","text":"No liquid volume, saturation, IP or cluster growth is claimed by the current reduced Step-7 route.","textPreview":"No liquid volume, saturation, IP or cluster growth is claimed by the current reduced Step-7 route.","textChars":98,"textLines":1,"bbox":[68,685,1000,15]}
+{"kind":"textbox","id":"sh/lwva547q","slide":1,"name":"footer","text":"Aghighi & Gostick (2017) | Code implementation map","textPreview":"Aghighi & Gostick (2017) | Code implementation map","textChars":50,"textLines":1,"bbox":[906,685,302,15]}
+{"kind":"notes","id":"nt/40wbr6","slide":1,"text":"[Sources]\n- Aghighi, M. and Gostick, J. T. (2017), Pore network modeling of phase change in PEM fuel cells, J. Appl. Electrochem.; Fig. 3 and Eqs. (16)–(19).\n- Current repository: openpnm_project/pipeline.py; steps/heat_transfer.py; steps/vapor_diffusion.py; steps/relative_humidity.py; steps/reduced_nucleation.py.\n- Grey Eq. (18)–(19) layer is future work, not active code in the reduced Step-7 route."}

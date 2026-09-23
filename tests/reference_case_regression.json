@@ -1,0 +1,12 @@
+{
+  "total_liquid_volume_m3": 4.1095355137489253e-13,
+  "mean_saturation": 0.008569818311914402,
+  "cluster_count": 30,
+  "breakthrough_state": "not_reached",
+  "temperature_min_k": 350.97153129271237,
+  "temperature_max_k": 352.4745252979259,
+  "relative_humidity_min": 0.7708760109931834,
+  "relative_humidity_max": 1.7229511109256483,
+  "total_phase_change_rate_mol_per_s": 3.794256927984191e-08,
+  "event_count": 3
+}

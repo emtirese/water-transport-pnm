@@ -1,0 +1,786 @@
+Please perform a detailed codebase audit of the current OpenPNM-based PEMFC GDL water-transport simulation project.
+
+Important:
+Do not modify any files in this pass. This is an inspection, verification, and status-report task only.
+
+The purpose is to determine exactly where the code stands after the following recently implemented steps:
+
+1. Model-choice switches for clean workflow control.
+2. Optional XRM comparison metrics, disabled by default.
+
+The resulting audit text will be used as project documentation and as the basis for planning the next implementation steps. Therefore, be precise, structured, and explicit about what is implemented, what is only partially implemented, and what is still planned.
+
+---
+
+# 1. Project goal and intended modeling scope
+
+Start the audit by restating the intended project scope in your own words.
+
+The current model is not intended to solve the full PEMFC current-voltage relation internally. Instead, it should use externally supplied operating points from manual input, synthetic sweep, notebook override, or experimental CSV.
+
+The intended logic is:
+
+```text
+current density
+→ water production rate
+→ water/liquid-distribution model
+```
+
+and:
+
+```text
+overpotential
+→ heat flux
+→ thermal boundary/source term
+```
+
+The model should support qualitative prediction of local liquid-water distribution in a representative GDL volume as a function of:
+
+* pressure,
+* temperature,
+* cathode relative humidity,
+* current density,
+* overpotential,
+* GDL contact angle,
+* artificial or future XRM-derived GDL geometry.
+
+The first target is qualitative evaluation and later comparison against XRM liquid-water visualization, not full electrochemical polarization prediction.
+
+Clearly state whether the current code supports this target fully, partially, or not yet.
+
+---
+
+# 2. Inspect project structure
+
+List the current project tree, focusing on:
+
+* main runner script,
+* main notebook,
+* config files,
+* `openpnm_project/` package,
+* `steps/` modules,
+* geometry modules,
+* plotting/visualization modules,
+* analysis modules,
+* XRM comparison modules,
+* operating-point input modules,
+* boundary-condition modules,
+* model-choice modules or helpers.
+
+Specifically check whether these files exist or whether equivalent files exist under different names:
+
+```text
+run_main_openpnm_case.py
+structured_openpnm_workflow.ipynb
+configs/main_simulation_config.json
+openpnm_project/pipeline.py
+openpnm_project/config.py
+openpnm_project/analysis.py
+openpnm_project/visualization.py
+openpnm_project/geometry/artificial_geometry.py
+openpnm_project/steps/numerical_setup.py
+openpnm_project/steps/network_creation.py
+openpnm_project/steps/case_setup.py
+openpnm_project/steps/operating_point_inputs.py
+openpnm_project/steps/operating_point_boundary_conditions.py
+openpnm_project/steps/oxygen_diffusion.py
+openpnm_project/steps/vapor_diffusion.py
+openpnm_project/steps/heat_transfer.py
+openpnm_project/steps/relative_humidity.py
+openpnm_project/steps/condensation_detection.py
+openpnm_project/steps/liquid_distribution.py
+openpnm_project/steps/invasion.py
+openpnm_project/steps/diffusion.py
+openpnm_project/steps/xrm_comparison.py
+```
+
+Classify each file as one of:
+
+```text
+core model logic
+pipeline/orchestration
+input/config handling
+plotting/visualization
+notebook/front-end only
+documentation
+unused/legacy
+```
+
+Report any duplicated or obsolete files that may cause confusion.
+
+---
+
+# 3. Inspect main execution path
+
+Trace the execution path for the default command:
+
+```bash
+python run_main_openpnm_case.py --config configs/main_simulation_config.json
+```
+
+Report:
+
+1. Which function is called by the main runner.
+2. Which pipeline function is called.
+3. Which config file is loaded.
+4. How operating points are loaded.
+5. How model choices are loaded or resolved.
+6. Which modules are called in sequence.
+7. Which dictionaries/bundles are passed between steps.
+8. Where output directories are created.
+9. Which JSON summaries and figures are written.
+
+Produce an actual execution-flow diagram using the current function names, for example:
+
+```text
+run_main_openpnm_case.py
+→ load_main_config(...)
+→ load_operating_points(...)
+→ resolve_model_choices(...)
+→ for each operating point:
+   → derive_boundary_conditions_from_operating_point(...)
+   → build_artificial_geometry(...)
+   → numerical_setup(...)
+   → create_network(...)
+   → setup_case(...)
+   → optional heat_transfer
+   → optional vapor_diffusion
+   → optional relative_humidity
+   → optional condensation_detection
+   → liquid_distribution
+   → oxygen_diffusion / diffusion
+   → optional xrm_comparison
+   → analysis
+   → plotting
+   → write outputs
+```
+
+Use the actual current names found in the code.
+
+---
+
+# 4. Verify operating-point input modes
+
+Inspect whether the following input modes are implemented and working:
+
+1. `manual`
+2. `synthetic_sweep`
+3. `notebook_override`
+4. `experimental_csv`
+
+For each mode, report:
+
+* status: implemented / partially implemented / missing,
+* config section used,
+* whether it can be selected before running,
+* whether it works from the main `.py` runner,
+* whether it works from the notebook,
+* whether CLI override is possible,
+* whether it writes `operating_point_input.json`,
+* whether it writes `derived_boundary_conditions.json`,
+* whether it creates one output folder per case.
+
+Check whether `operating_point_input.json` is now written for each case.
+
+Verify that it contains the resolved operating point actually used for the case, not the raw base config.
+
+Required fields should include at least:
+
+```python
+{
+    "case_id": "...",
+    "source": "...",
+    "temperature_k": ...,
+    "total_pressure_pa": ...,
+    "relative_humidity_cathode": ...,
+    "relative_humidity_anode": ...,
+    "current_density_a_per_m2": ...,
+    "cell_voltage_v": ...,
+    "overpotential_v": ...,
+    "oxygen_utilization": ...,
+    "oxygen_mole_fraction_dry_air": ...
+}
+```
+
+Also check whether synthetic sweep currently uses:
+
+* full Cartesian product,
+* broadcasted arrays,
+* zip-style matching,
+* or another sweep logic.
+
+State clearly which one is implemented.
+
+---
+
+# 5. Verify boundary-condition equations
+
+Inspect the current implementation of the boundary-condition model.
+
+Find the function that calculates derived boundary conditions, for example:
+
+```python
+derive_boundary_conditions_from_operating_point(config, operating_point)
+```
+
+Check whether these equations are implemented exactly once and are not duplicated in the notebook or pipeline.
+
+## 5.1 Water production from current density
+
+```python
+water_generation_molar_flux_mol_per_m2_s = current_density_a_per_m2 / (2.0 * FARADAY_CONSTANT_C_PER_MOL)
+```
+
+## 5.2 Water production mass flux
+
+```python
+water_generation_mass_flux_kg_per_m2_s = (
+    water_generation_molar_flux_mol_per_m2_s * WATER_MOLAR_MASS_KG_PER_MOL
+)
+```
+
+## 5.3 Heat flux from overpotential
+
+```python
+heat_flux_w_per_m2 = current_density_a_per_m2 * overpotential_v
+```
+
+## 5.4 Saturation vapor pressure
+
+Check whether there is a helper function:
+
+```python
+water_saturation_pressure_pa(temperature_k)
+```
+
+Identify which formula is used, for example Buck equation or Antoine equation.
+
+## 5.5 Cathode channel water vapor partial pressure
+
+```python
+p_h2o_channel_pa = relative_humidity_cathode * water_saturation_pressure_pa(temperature_k)
+```
+
+## 5.6 Dry gas pressure
+
+```python
+p_dry_pa = total_pressure_pa - p_h2o_channel_pa
+```
+
+## 5.7 Oxygen partial pressure
+
+```python
+p_o2_channel_pa = oxygen_mole_fraction_dry_air * p_dry_pa
+```
+
+## 5.8 Oxygen concentration
+
+```python
+c_o2_channel_mol_per_m3 = p_o2_channel_pa / (GAS_CONSTANT_J_PER_MOL_K * temperature_k)
+```
+
+## 5.9 CL-side oxygen estimate
+
+```python
+c_o2_cl_side_estimate_mol_per_m3 = (
+    c_o2_channel_mol_per_m3 * (1.0 - oxygen_utilization)
+)
+```
+
+## 5.10 Channel water vapor concentration
+
+```python
+c_h2o_channel_mol_per_m3 = (
+    p_h2o_channel_pa / (GAS_CONSTANT_J_PER_MOL_K * temperature_k)
+)
+```
+
+## 5.11 Saturation water vapor concentration
+
+```python
+c_h2o_sat_mol_per_m3 = (
+    water_saturation_pressure_pa(temperature_k)
+    / (GAS_CONSTANT_J_PER_MOL_K * temperature_k)
+)
+```
+
+Report:
+
+* equations present,
+* equations missing,
+* equations duplicated,
+* equations still inside notebook,
+* wrapper functions retained for backward compatibility,
+* whether `derived_boundary_conditions.json` is written per case.
+
+Explicitly answer:
+
+```text
+Does the code implement the intended logic:
+current density → water production
+overpotential → heat flux?
+```
+
+---
+
+# 6. Verify validation behavior
+
+Inspect validation logic for:
+
+* `temperature_k > 0`
+* `total_pressure_pa > 0`
+* `current_density_a_per_m2 >= 0`
+* `overpotential_v >= 0`
+* `0 <= oxygen_mole_fraction_dry_air <= 1`
+* `0 <= oxygen_utilization < 1`
+* `0 <= relative_humidity_cathode <= 1`, unless supersaturation is explicitly allowed
+* `p_dry_pa > 0`
+* GDL contact angle between 0 and 180 degrees
+* geometry dimensions positive
+* network spacings positive
+* network shape positive
+* connectivity valid
+* model choices valid
+* XRM input file exists when XRM comparison is enabled.
+
+Report inconsistencies between validation modules, for example if one file allows `oxygen_utilization <= 1.0` while another requires `< 1.0`.
+
+---
+
+# 7. Verify model-choice switches
+
+Inspect whether model-choice switches are now implemented.
+
+Check config section:
+
+```json
+"model_choices": {
+  "oxygen_diffusion": {
+    "enabled": true,
+    "mode": "fickian"
+  },
+  "water_source": {
+    "enabled": true,
+    "mode": "operating_point_flux"
+  },
+  "vapor_diffusion": {
+    "enabled": true,
+    "mode": "heuristic"
+  },
+  "heat_transfer": {
+    "enabled": true,
+    "mode": "uniform"
+  },
+  "relative_humidity": {
+    "enabled": true,
+    "mode": "from_vapor_and_temperature"
+  },
+  "condensation_detection": {
+    "enabled": true,
+    "mode": "rh_greater_than_one"
+  },
+  "liquid_distribution": {
+    "enabled": true,
+    "mode": "invasion_percolation_surrogate"
+  },
+  "electrochemistry": {
+    "enabled": false,
+    "mode": "external_operating_point"
+  },
+  "xrm_comparison": {
+    "enabled": false,
+    "mode": "disabled"
+  }
+}
+```
+
+Report actual current model-choice structure and differences from this target.
+
+For each model choice, report:
+
+* enabled/disabled default,
+* selected mode,
+* implemented modes,
+* unsupported modes,
+* dependency checks,
+* whether disabled models are skipped cleanly,
+* whether unsupported modes raise clear `NotImplementedError`,
+* whether resolved model choices are written to `model_choices.json`,
+* whether model choices are included in terminal summary and case summary.
+
+Also inspect CLI and notebook support:
+
+* Can model choices be changed from the main runner before execution?
+* Can model choices be changed from the notebook before execution?
+* Are notebook model choices passed into the same pipeline?
+* Are choices saved per case?
+
+List actual CLI arguments related to model choices.
+
+---
+
+# 8. Verify optional XRM comparison module
+
+Inspect whether optional XRM comparison is implemented and disabled by default.
+
+Check for module:
+
+```text
+openpnm_project/steps/xrm_comparison.py
+```
+
+Inspect config section, for example:
+
+```json
+"xrm_comparison": {
+  "enabled": false,
+  "mode": "disabled",
+  "input_path": null,
+  "input_type": "none",
+  "voxel_size_m": null,
+  "liquid_threshold": null,
+  "coordinate_mapping": {
+    "simulation_axes": ["x", "y", "z"],
+    "xrm_axes": ["x", "y", "z"],
+    "flip_x": false,
+    "flip_y": false,
+    "flip_z": false
+  },
+  "metrics": {
+    "global_liquid_volume_fraction": true,
+    "through_plane_saturation_profile": true,
+    "under_rib_vs_under_channel_saturation": true,
+    "in_plane_yz_saturation_map": true,
+    "cluster_size_distribution": false,
+    "connected_path_to_channel": false
+  }
+}
+```
+
+Report actual current XRM config and differences from this target.
+
+Check behavior when disabled:
+
+* Does default run succeed without XRM input?
+* Does case summary state XRM comparison was skipped?
+* Is a small `xrm_comparison_summary.json` written or intentionally omitted?
+* Does the code avoid requiring XRM files during normal runs?
+
+Check behavior when enabled:
+
+* Does missing file raise a clear error?
+* Are supported input types implemented?
+
+  * `none`
+  * `npy`
+  * `csv_profile`
+  * any others
+* Are unsupported input types rejected clearly?
+* Does `.npy` segmented liquid array loading work?
+* Does `csv_profile` loading work?
+* Are comparison metrics calculated only when suitable data is available?
+
+Check whether these functions or equivalents exist:
+
+```python
+compute_simulation_liquid_metrics(bundle) -> dict
+load_xrm_data(config) -> dict
+compare_simulation_to_xrm(simulation_metrics, xrm_data, config) -> dict
+```
+
+Check whether simulation-only metrics are calculated even when XRM is disabled:
+
+* mean liquid saturation,
+* under-rib saturation,
+* under-channel saturation,
+* under-rib/channel saturation ratio,
+* through-plane saturation profile,
+* in-plane YZ saturation map if available,
+* effective diffusivity,
+* normalized effective diffusivity if a dry reference exists.
+
+Report output files when XRM is enabled and disabled:
+
+```text
+xrm_comparison_summary.json
+xrm_comparison_metrics.csv
+xrm_through_plane_profile_comparison.png
+```
+
+or actual equivalents.
+
+---
+
+# 9. Verify OpenPNM integration
+
+Inspect how derived values are used in OpenPNM.
+
+Report:
+
+1. Where oxygen concentration boundary values are applied.
+2. Whether oxygen concentration values come from the derived boundary-condition module.
+3. Whether water-generation flux is used directly in an OpenPNM source/rate boundary condition or only indirectly.
+4. Whether heat flux is used directly in a heat-transfer solve or only stored/passed to a uniform-temperature approximation.
+5. Whether water-vapor concentration is used in a real OpenPNM vapor-diffusion solve or a heuristic first-order field.
+6. Whether relative humidity is solved from vapor and temperature fields.
+7. Whether condensation candidates are based on `RH > 1`.
+8. Whether liquid-water distribution is still invasion-percolation surrogate or a more physical RH-driven liquid-placement model.
+9. Whether liquid occupancy is then used to modify gas diffusion conductance.
+10. Whether effective oxygen diffusivity is calculated after liquid blockage.
+
+Explicitly distinguish:
+
+```text
+implemented as physical OpenPNM solve
+implemented as heuristic/surrogate
+stored only for future use
+not implemented
+```
+
+---
+
+# 10. Verify plotting and output files
+
+Inspect plotting and output behavior.
+
+Report:
+
+* which plots are generated by default,
+* which plots are core single-case plots,
+* which plots are debug plots,
+* which plots are paper-analog plots,
+* which plots are sweep-summary plots,
+* whether plotting can be controlled through config/model choices,
+* whether excessive plots are generated for every sweep case,
+* whether GIF/animation generation is disabled by default,
+* whether misleading plots have been renamed, for example CL/MEM plots that are only bottom-interface proxies.
+
+Check whether outputs include:
+
+```text
+operating_point_input.json
+derived_boundary_conditions.json
+model_choices.json
+xrm_comparison_summary.json, if enabled or skipped
+case summary JSON
+config snapshot
+sweep summary CSV/JSON, if sweep mode
+figures
+```
+
+Report any missing traceability files.
+
+---
+
+# 11. Verify notebook integration
+
+Inspect `structured_openpnm_workflow.ipynb`.
+
+Report:
+
+1. Does the notebook call the same pipeline as the main `.py` runner?
+2. Does it avoid duplicating model logic?
+3. Can the user select input mode before running?
+4. Can the user define notebook operating point override?
+5. Can the user select model choices before running?
+6. Can the user enable/disable XRM comparison before running?
+7. Does the notebook display operating-point input?
+8. Does the notebook display derived boundary conditions?
+9. Does the notebook display model choices?
+10. Does the notebook display XRM comparison summary if available?
+11. For multiple sweep cases, does the notebook display only the first bundle or provide a case selector/summary table?
+
+Report any notebook limitations.
+
+---
+
+# 12. Execute smoke tests
+
+If the environment supports it, run the following smoke tests.
+
+## 12.1 Default manual run
+
+```bash
+python run_main_openpnm_case.py --config configs/main_simulation_config.json
+```
+
+Check:
+
+* execution passes,
+* output folder is created,
+* `operating_point_input.json` exists,
+* `derived_boundary_conditions.json` exists,
+* `model_choices.json` exists,
+* default XRM behavior is disabled/skipped,
+* main figures and summaries are written.
+
+## 12.2 Manual run with XRM disabled explicitly
+
+```bash
+python run_main_openpnm_case.py --config configs/main_simulation_config.json --xrm-comparison false
+```
+
+or the actual supported CLI equivalent.
+
+Check:
+
+* execution passes,
+* no XRM file is required.
+
+## 12.3 Synthetic sweep run
+
+Run the supported command or temporarily enable `synthetic_sweep` in config.
+
+Check:
+
+* multiple case folders are created,
+* each case has operating-point input, derived BCs, model choices, summary,
+* aggregate sweep summary is written if implemented.
+
+## 12.4 Experimental CSV missing-file behavior
+
+If safe, test:
+
+```bash
+python run_main_openpnm_case.py --config configs/main_simulation_config.json --input-mode experimental_csv --experimental-csv missing.csv
+```
+
+Check:
+
+* fails with clear file-not-found or validation error,
+* does not produce misleading outputs.
+
+## 12.5 XRM missing-file behavior
+
+If safe, test enabling XRM with a missing file.
+
+Check:
+
+* fails with a clear error,
+* default disabled mode remains unaffected.
+
+If OpenPNM is unavailable in the audit environment, do not refactor anything. Report the missing dependency and perform static inspection only.
+
+---
+
+# 13. Compare with planned implementation roadmap
+
+Compare current implementation to this planned roadmap.
+
+## Already targeted / expected to be implemented now
+
+1. Modular structure.
+2. Manual operating-point input.
+3. Synthetic sweep input.
+4. Notebook override input.
+5. Optional experimental CSV input.
+6. Boundary-condition equations:
+
+   * current density to water production,
+   * overpotential to heat flux,
+   * pressure/RH/temperature to gas/vapor concentrations.
+7. Per-case `operating_point_input.json`.
+8. Per-case `derived_boundary_conditions.json`.
+9. Model-choice switches.
+10. Per-case `model_choices.json`.
+11. Optional XRM comparison module disabled by default.
+12. Simulation-only liquid metrics useful for later XRM comparison.
+
+## Planned later physics improvements
+
+These are not required to be fully implemented yet, but report if anything exists partially:
+
+1. Replace heuristic vapor field with real OpenPNM water-vapor diffusion solve.
+2. Replace uniform-temperature approximation with heat-transfer solve.
+3. Couple local temperature to saturation vapor concentration.
+4. Use local RH field to compute condensation/evaporation rates.
+5. Use RH-driven condensation candidates for liquid placement.
+6. Implement pseudo-transient cluster growth/shrinkage.
+7. Include latent-heat feedback.
+8. Replace surrogate liquid distribution with a more physical phase-change loop.
+9. Import XRM-derived GDL geometry instead of artificial geometry.
+10. Validate simulated liquid distribution against XRM.
+11. Add more advanced contact-angle / wettability sensitivity analysis.
+12. Later, optionally add electrochemistry/polarization calculation.
+
+For each planned item, report:
+
+```text
+not implemented
+partially implemented
+implemented
+not applicable yet
+```
+
+---
+
+# 14. Final status table
+
+Create a table with these rows:
+
+| Feature                               | Status                         | File(s) | Notes          |
+| ------------------------------------- | ------------------------------ | ------- | -------------- |
+| Modular structure                     | Done / partial / missing       | ...     | ...            |
+| Main `.py` runner                     | Done / partial / missing       | ...     | ...            |
+| Notebook front-end only               | Done / partial / missing       | ...     | ...            |
+| Manual input mode                     | Done / partial / missing       | ...     | ...            |
+| Synthetic sweep mode                  | Done / partial / missing       | ...     | ...            |
+| Notebook override mode                | Done / partial / missing       | ...     | ...            |
+| Experimental CSV mode                 | Done / partial / missing       | ...     | ...            |
+| Operating-point input JSON            | Done / partial / missing       | ...     | ...            |
+| Boundary-condition equations          | Done / partial / missing       | ...     | ...            |
+| Current density → water production    | Done / partial / missing       | ...     | ...            |
+| Overpotential → heat flux             | Done / partial / missing       | ...     | ...            |
+| Derived boundary-condition JSON       | Done / partial / missing       | ...     | ...            |
+| Model-choice switches                 | Done / partial / missing       | ...     | ...            |
+| Model-choice JSON                     | Done / partial / missing       | ...     | ...            |
+| CLI model-choice control              | Done / partial / missing       | ...     | ...            |
+| Notebook model-choice control         | Done / partial / missing       | ...     | ...            |
+| Oxygen diffusion with derived BCs     | Done / partial / missing       | ...     | ...            |
+| Water-vapor model                     | physical / heuristic / missing | ...     | ...            |
+| Heat-transfer model                   | physical / uniform / missing   | ...     | ...            |
+| RH field calculation                  | Done / partial / missing       | ...     | ...            |
+| Condensation candidate detection      | Done / partial / missing       | ...     | ...            |
+| Liquid distribution model             | physical / surrogate / missing | ...     | ...            |
+| Effective diffusivity output          | Done / partial / missing       | ...     | ...            |
+| XRM comparison optional switch        | Done / partial / missing       | ...     | ...            |
+| XRM comparison disabled by default    | Done / partial / missing       | ...     | ...            |
+| XRM `.npy` input support              | Done / partial / missing       | ...     | ...            |
+| XRM CSV profile support               | Done / partial / missing       | ...     | ...            |
+| Simulation-only XRM metrics           | Done / partial / missing       | ...     | ...            |
+| Sweep summary plots                   | Done / partial / missing       | ...     | ...            |
+| XRM-derived geometry import           | Done / partial / missing       | ...     | planned later  |
+| Full vapor diffusion solve            | Done / partial / missing       | ...     | planned later  |
+| Full heat-transfer solve              | Done / partial / missing       | ...     | planned later  |
+| Pseudo-transient phase-change loop    | Done / partial / missing       | ...     | planned later  |
+| Electrochemistry / polarization model | Done / partial / missing       | ...     | optional later |
+
+---
+
+# 15. Recommend the next smallest safe implementation step
+
+At the end, recommend exactly one next implementation step.
+
+Choose the next step based on the audit result.
+
+Possible recommendations:
+
+1. If `model_choices.json` is missing, implement per-case model-choice persistence.
+2. If XRM disabled mode is not clean, fix disabled/skipped behavior.
+3. If XRM comparison is implemented but simulation-only metrics are missing, add simulation-only metrics first.
+4. If all workflow-control and XRM hooks are stable, recommend improving plotting/sweep summary.
+5. If plotting is stable, recommend replacing the heuristic vapor field with a real OpenPNM vapor-diffusion solve.
+6. If vapor diffusion is already real, recommend heat-transfer improvement.
+7. If both are implemented, recommend RH-driven condensation and liquid placement.
+
+For the recommended next step, list:
+
+* files to modify,
+* files not to touch,
+* acceptance criteria,
+* risks,
+* expected benefit.
+
+Again: do not modify any files in this audit pass. Only inspect, run tests if possible, and report.
+Update the audit.md file. 
+

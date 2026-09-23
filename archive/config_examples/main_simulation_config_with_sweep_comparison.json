@@ -1,0 +1,114 @@
+{
+  "project": {
+    "case_name": "main_reference_case",
+    "description": "Structured OpenPNM main simulation case for the artificial channel-rib-GDL geometry."
+  },
+  "reference_paths": {
+    "openpnm_env_python": "C:\\Users\\s.erdogan\\AppData\\Local\\miniconda3\\envs\\pnm_env\\python.exe",
+    "openpnm_library_root": "D:\\OpenPNM"
+  },
+  "geometry_source": {
+    "mode": "artificial",
+    "future_mode_note": "Later this can switch to TIFF/XRM-based geometry import."
+  },
+  "geometry": {
+    "gdl_thickness_m": 0.0002,
+    "channel_width_m": 0.0005,
+    "rib_width_m": 0.0005,
+    "channel_length_m": 0.0004,
+    "channel_height_m": 0.0001,
+    "rib_height_m": 0.0001
+  },
+  "network": {
+    "dx_m": 2e-05,
+    "dy_m": 2.5e-05,
+    "dz_m": 2e-05,
+    "connectivity": 6,
+    "rng_seed": 42,
+    "mu_log_m": 2e-05,
+    "sigma_log": 0.35,
+    "min_diameter_m": 2e-06,
+    "max_diameter_fraction_of_min_spacing": 0.9,
+    "throat_diameter_factor": 1.0
+  },
+  "fluid": {
+    "temperature_k": 353.15,
+    "total_pressure_pa": 101325.0,
+    "surface_tension_n_per_m": 0.072,
+    "oxygen_mole_fraction_dry_air": 0.21
+  },
+  "gdl": {
+    "contact_angle_deg": 120.0,
+    "microstructure_note": "Artificial pore network for now; later replace with real geometry."
+  },
+  "operating_point": {
+    "current_density_a_per_m2": 10000.0,
+    "relative_humidity_cathode": 0.8,
+    "relative_humidity_anode": 1.0,
+    "oxygen_utilization": 0.3,
+    "cell_voltage_v": 0.5,
+    "overpotential_v": 0.25
+  },
+  "electrochemistry": {
+    "open_circuit_voltage_v": 0.98,
+    "minimum_voltage_v": 0.05,
+    "limiting_current_density_a_per_m2": 22000.0,
+    "polarization_exponent": 1.35
+  },
+  "water_source": {
+    "mode": "operating_point_generation",
+    "future_mode": "operating_point_generation",
+    "note": "The default structured main workflow now maps CL/GDL-side water generation from operating conditions to a connected invasion state. The simpler bottom_invasion base case is still available in the separate base test notebook."
+  },
+  "water_generation_model": {
+    "reference_water_generation_molar_flux_mol_per_m2_s": 0.08,
+    "condensation_excess_for_full": 0.35,
+    "saturation_scale": 0.82,
+    "dry_saturation_offset": 0.02,
+    "transport_penalty_weight": 0.4,
+    "pseudo_time_s": 1.0,
+    "generation_area_mode": "channel_rib_projected_area",
+    "water_density_kg_per_m3": 997.0,
+    "use_condensation_candidates_as_weights": false
+  },
+  "postprocessing": {
+    "pressure_sweep_points": 16,
+    "voltage_sweep_v": [
+      0.05,
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "voltage_sweep_temperature_k": 313.15,
+    "voltage_sweep_relative_humidity": 0.8
+  },
+  "output": {
+    "directory": "outputs/structured_main",
+    "plot_dpi": 180
+  },
+  "plotting": {
+    "save_core_single_case_plots": true,
+    "save_debug_geometry_plots": false,
+    "save_paper_analog_plots": true,
+    "save_interface_proxy_plots": false,
+    "save_voltage_sweep_plot": false,
+    "save_animation": false,
+    "save_sweep_summary_plots": true,
+    "save_all_case_spatial_plots_in_sweep": false
+  },
+  "sweep_comparison": {
+    "enabled": false,
+    "output_dir": "outputs/sweep_comparison",
+    "sweeps": {
+      "baseline": "outputs/structured_main/baseline_synthetic_sweep_summary/sweep_summary_table.csv",
+      "modified": "outputs/structured_main/modified_synthetic_sweep_summary/sweep_summary_table.csv"
+    },
+    "reference_sweep": "baseline",
+    "comparison_sweep": "modified"
+  }
+}

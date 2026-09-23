@@ -1,0 +1,7 @@
+{
+  "extends": "main_simulation_config.json",
+  "project": {
+    "case_name": "main_reference_physical",
+    "description": "Named physical-run profile. It preserves the reference operating point and uses the physical B7.4 termination policy."
+  }
+}

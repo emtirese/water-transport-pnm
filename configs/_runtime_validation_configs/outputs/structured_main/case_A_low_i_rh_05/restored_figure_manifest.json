@@ -1,0 +1,97 @@
+{
+  "plotting_config": {
+    "save_core_single_case_plots": true,
+    "save_debug_geometry_plots": false,
+    "save_paper_analog_plots": true,
+    "save_animation": false,
+    "save_sweep_summary_plots": true,
+    "save_fig6b_style_plots": true,
+    "save_all_case_spatial_plots_in_sweep": false,
+    "save_interface_proxy_plots": false,
+    "save_voltage_sweep_plot": false
+  },
+  "model_choices": {
+    "oxygen_diffusion": {
+      "enabled": true,
+      "mode": "fickian"
+    },
+    "water_source": {
+      "enabled": true,
+      "mode": "operating_point_flux"
+    },
+    "vapor_diffusion": {
+      "enabled": true,
+      "mode": "openpnm_fickian"
+    },
+    "heat_transfer": {
+      "enabled": true,
+      "mode": "uniform"
+    },
+    "relative_humidity": {
+      "enabled": true,
+      "mode": "from_vapor_and_temperature"
+    },
+    "condensation_detection": {
+      "enabled": true,
+      "mode": "rh_greater_than_one"
+    },
+    "liquid_distribution": {
+      "enabled": true,
+      "mode": "invasion_percolation_surrogate"
+    },
+    "electrochemistry": {
+      "enabled": false,
+      "mode": "external_operating_point"
+    },
+    "xrm_comparison": {
+      "enabled": false,
+      "mode": "disabled"
+    }
+  },
+  "notes": {
+    "relative_humidity_model": "Relative humidity is reconstructed from the vapor concentration field and saturation concentration. Vapor can be heuristic or OpenPNM Fickian depending on model choices; condensation-to-liquid coupling is still simplified.",
+    "voltage_sweep_model": "Disabled by default because the current workflow does not solve the PEMFC current-voltage relation internally. When enabled, it reruns the structured water-generation workflow at each voltage."
+  },
+  "boundary_conditions": {
+    "case_id": "case_A_low_i_rh_05",
+    "source": "notebook_override",
+    "temperature_k": 353.15,
+    "total_pressure_pa": 101325.0,
+    "relative_humidity_cathode": 0.5,
+    "relative_humidity_anode": 1.0,
+    "current_density_a_per_m2": 2500.0,
+    "cell_voltage_v": 0.5,
+    "overpotential_v": 0.25,
+    "oxygen_utilization": 0.3,
+    "oxygen_mole_fraction_dry_air": 0.21,
+    "active_area_m2": null,
+    "water_generation_molar_flux_mol_per_m2_s": 0.012955337070772161,
+    "water_generation_mass_flux_kg_per_m2_s": 0.00023339402482434033,
+    "heat_flux_w_per_m2": 625.0,
+    "water_saturation_pressure_pa": 47410.2672769701,
+    "channel_water_vapor_partial_pressure_pa": 23705.13363848505,
+    "dry_gas_pressure_pa": 77619.86636151496,
+    "oxygen_partial_pressure_pa": 16300.17193591814,
+    "oxygen_concentration_channel_mol_per_m3": 5.5513523046024575,
+    "oxygen_concentration_cl_side_estimate_mol_per_m3": 3.88594661322172,
+    "water_vapor_concentration_channel_mol_per_m3": 8.073261360202999,
+    "water_vapor_saturation_concentration_mol_per_m3": 16.146522720405997,
+    "water_vapor_partial_pressure_channel_pa": 23705.13363848505,
+    "oxygen_concentration_inlet_mol_per_m3": 5.5513523046024575,
+    "oxygen_concentration_outlet_mol_per_m3": 3.88594661322172,
+    "water_vapor_channel_concentration_mol_per_m3": 8.073261360202999,
+    "water_source_mode": "operating_point_generation",
+    "description": "Operating-point-derived PEMFC GDL boundary conditions for oxygen, water-vapor, and heat source terms."
+  },
+  "figures": {
+    "heuristic_rh_yz_diagnostic": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\heuristic_rh_yz_diagnostic.png",
+    "openpnm_vapor_rh_yz_validation": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\openpnm_vapor_rh_yz_validation.png",
+    "openpnm_vapor_rh_yz_validation_clipped": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\openpnm_vapor_rh_yz_validation_clipped.png",
+    "condensation_excess_yz": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\condensation_excess_yz.png",
+    "through_plane_saturation_profile": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\through_plane_saturation_profile.png",
+    "under_rib_vs_under_channel_saturation_summary": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\under_rib_vs_under_channel_saturation_summary.png",
+    "graphical_geometry": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\graphical_abstract_geometry_exact_from_code.png",
+    "saturation_vs_pressure": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\saturation_vs_pressure.png",
+    "effective_diffusivity_vs_saturation": "D:\\Datenverarbeitung\\_Python_General\\Interface\\water_transport_pnm\\configs\\_runtime_validation_configs\\outputs\\structured_main\\case_A_low_i_rh_05\\figure_7b_effective_diffusivity_vs_saturation.png"
+  }
+}

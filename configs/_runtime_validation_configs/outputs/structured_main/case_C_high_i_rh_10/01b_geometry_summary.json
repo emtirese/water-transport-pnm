@@ -1,0 +1,8 @@
+{
+  "gdl_thickness_m": 0.0002,
+  "channel_width_m": 0.0005,
+  "rib_width_m": 0.0005,
+  "channel_length_m": 0.0004,
+  "channel_height_m": 0.0001,
+  "rib_height_m": 0.0001
+}
