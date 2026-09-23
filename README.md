@@ -1,253 +1,287 @@
 # water_transport_pnm
 
-`water_transport_pnm` is a structured OpenPNM-based PEMFC GDL water-transport workflow for qualitative operating-point and parametric-sweep studies.
+`water_transport_pnm` is an OpenPNM-based PEMFC gas-diffusion-layer (GDL) transport model.
 
-## Purpose
+The primary development route is:
 
-The current workflow takes externally supplied operating points and estimates how generated liquid water is distributed in a representative GDL pore network. It is designed for reproducible single-case runs, synthetic sweeps, notebook-driven studies, and optional post-run sweep comparison.
-
-## Current modelling scope
-
-- operating-point-driven rather than fully polarization-solved
-- current density drives water generation through Faraday's law
-- overpotential drives heat flux through `q_dot = current_density * overpotential`
-- generated liquid amount is constrained by a water mass balance with pseudo-time scaling
-- liquid placement follows invasion/percolation order in the OpenPNM network
-- oxygen diffusion is solved with OpenPNM Fickian diffusion through the water-blocked network
-- vapor diffusion can use either a heuristic field or an OpenPNM Fickian diffusion solve, depending on model choices
-- heat transfer is still a uniform-temperature approximation
-- condensation/phase-change coupling is available in staged forms, but heat-transfer and evaporation coupling are still incomplete
-
-## Network geometry
-
-The current reference case uses `network.geometry_mode = "structured_cubic"`.
-Its physical GDL dimensions plus `nx`, `ny`, and `nz` are the only grid inputs:
-`dx = Lx/nx`, `dy = Ly/ny`, and `dz = Lz/nz`.  These spacings define regular
-thermal control volumes; they are never derived from gas-pore or throat radii.
-Those radii remain exclusively part of the vapor conduit geometry.
-
-`geometry_mode = "xrm"` is reserved for a future imported image-derived
-network.  It will use each coordinate connection's `L_ij` and orientation
-`n_ij`, then `k_eff,ij = n_ij^T K n_ij`.  Its thermal conductance additionally
-requires an imported/defined effective interface area; the code intentionally
-refuses to substitute a throat area.
-
-## Reduced predictor/corrector diagnostic states
-
-Completed `reduced_aghighi_2017` cases expose lightweight copied snapshots in
-`result["reduced_diagnostic_states"]`. `dry_predictor` is the dry vapor/RH
-solution before Eq. 16 interface enforcement. `saturated_predictor` uses the
-same predictor temperature with the Eq. 16/Eq. 17 saturated-interface vapor
-re-solve. `latent_corrected` uses the same interface topology after the
-existing one-pass latent-heat temperature correction. By construction,
-`T_dry_predictor == T_saturated_predictor`; temperature changes only between
-the second and third state. These are diagnostics, not additional solves.
-
-## Main entry points
-
-- Main script: [run_main_openpnm_case.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/run_main_openpnm_case.py)
-- Main notebook: [structured_openpnm_workflow.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/structured_openpnm_workflow.ipynb)
-- Main config: [configs/main_simulation_config.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/main_simulation_config.json)
-
-Auxiliary workflows still kept separately:
-- Base benchmark notebook: [base_invasion_diffusion_test_case.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/base_invasion_diffusion_test_case.ipynb)
-- Groove workflow notebook: [structured_groove_workflow.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/structured_groove_workflow.ipynb)
-
-## Groove workflow additions
-
-The separate groove workflow now supports:
-- a flat-rib / no-groove baseline case
-- an optional groove-density sweep at one fixed groove angle
-- liquid-water saturation outputs for the GDL
-
-Enable the no-groove baseline or density sweep in:
-- [configs/groove_analysis_config.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/groove_analysis_config.json)
-
-Example:
-
-```json
-"groove_density_sweep": {
-  "enabled": true,
-  "fixed_angle_deg": 45,
-  "include_no_groove_baseline": true,
-  "cases": [
-    { "name": "no_groove", "groove_count": 0 },
-    { "name": "low_density", "groove_count": 1 },
-    { "name": "medium_density", "groove_count": 3 },
-    { "name": "high_density", "groove_count": 5 }
-  ]
-}
+```text
+reduced_aghighi_2017
 ```
 
-The saturation outputs use the preferred term `liquid-water saturation` or `water-filled pore fraction`.
-For each case, the groove workflow now reports:
-- `S_total_GDL`
-- `S_under_rib`
-- `S_under_groove`
-- `S_under_channel`
+It is a reduced GDL condensation model based on Aghighi & Gostick (2017). OpenPNM supplies the network representation and numerical transport algorithms; this project supplies PEMFC-specific source terms, phase-change logic, and coupling.
 
-If pore volumes are available, these are volume-weighted.
-If pore volumes are missing, the workflow falls back to an unweighted water-filled pore fraction and logs the fallback.
+The reduced route is not a complete electrochemical MEA model or a complete two-phase liquid-cluster model. It currently resolves GDL-scale temperature, H2O vapor transport, relative humidity, nucleation, equilibrium-interface phase change, and one latent-heat correction.
 
-The new groove-water plots include:
-- `water_saturation_xy_<case>.png`
-- `water_saturation_z_profile_vs_groove_angle.png`
-- `water_saturation_z_profile_vs_groove_density.png`
-- `water_saturation_summary_vs_groove_angle.png`
-- `water_saturation_summary_vs_groove_density.png`
+## Scientific reference
 
-Additional baseline-vs-grooved comparison outputs include:
-- `baseline_vs_grooved_saturation_summary.png`
-- `baseline_vs_grooved_breakthrough.png`
-- `baseline_vs_grooved_xy_maps.png`
+M. Aghighi and J. T. Gostick, “Pore network modeling of phase change in PEM fuel cell fibrous cathode”, *Journal of Applied Electrochemistry* 47 (2017), 1323–1338. DOI: `10.1007/s10800-017-1126-6`.
 
-## Run from terminal
+## Routes and configurations
 
-From the project root:
+| Route | Configuration | Purpose |
+| --- | --- | --- |
+| `reduced_aghighi_2017` | `configs/reduced_aghighi_2017_development_config.json` | Current paper-oriented reduced GDL condensation reference route |
+| `advanced_persistent_legacy` | `configs/main_simulation_config.json` | Existing advanced/custom persistent-liquid implementation |
+| legacy IP diagnostic/fallback | Explicit configuration only | Diagnostic or compatibility use; not the reduced reference route |
+
+Important: `run_main_openpnm_case.py` defaults to `configs/main_simulation_config.json`, which currently selects `advanced_persistent_legacy`. Use the reduced configuration explicitly for the reduced reference model:
 
 ```powershell
-python run_main_openpnm_case.py --config configs/main_simulation_config.json
+python run_main_openpnm_case.py --config configs/reduced_aghighi_2017_development_config.json
 ```
 
-Examples:
+## Modelling philosophy
 
-```powershell
-python run_main_openpnm_case.py --config configs/main_simulation_config.json --input-mode manual
-python run_main_openpnm_case.py --config configs/main_simulation_config.json --input-mode synthetic_sweep
-python run_main_openpnm_case.py --config configs/main_simulation_config.json --input-mode experimental_csv --experimental-csv data/operating_points.csv
+```text
+OpenPNM       = network, FickianDiffusion, FourierConduction, geometry utilities
+Project code  = PEMFC source terms, H2O properties, Eq. 2–3 conductance,
+                RH, Eq. 16/17 logic, and latent-heat coupling
 ```
 
-## Run from notebook
+OpenPNM is used for `openpnm.algorithms.FickianDiffusion`, `openpnm.algorithms.FourierConduction`, network topology, and pore/throat geometric properties. Project code adds H2O-specific transport properties, source terms, RH, Eq. (16)/(17) logic, wet/dry topology, and latent heat.
 
-Open [structured_openpnm_workflow.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/structured_openpnm_workflow.ipynb) with the `pnm_env` kernel.
+## Current reduced-model scope
 
-The notebook remains a front-end only. It:
-- loads `configs/main_simulation_config.json`
-- builds a runtime override config
-- writes [configs/_notebook_runtime_config.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/_notebook_runtime_config.json)
-- calls the same shared `run_main_cases(...)` pipeline used by the script
-- displays case summaries, figures, sweep outputs, and optional sweep comparisons
+The reduced route predicts:
 
-## Single-case workflow
+- spatial GDL temperature;
+- H2O vapor mole fraction, concentration, and the transformed stagnant-film variable;
+- relative humidity;
+- strict supersaturation-based nucleation sites;
+- local condensation/evaporation rates at active gas–liquid interfaces;
+- latent-heat-corrected temperature, RH, and Eq. (17) rates.
 
-Use one of these modes:
-- `manual`: use the operating point already stored in the main JSON config
-- `notebook_override`: supply one operating point directly in the notebook
-- `experimental_csv`: later load one or multiple operating points from CSV
+It does **not** yet predict physical liquid saturation, persistent liquid volume, capillary liquid clusters, breakthrough, or a coupled O2/current-density solution.
 
-Per-case traceability files include:
-- `operating_point_input.json`
-- `model_choices.json`
-- `derived_boundary_conditions.json`
-- `config_snapshot.json`
-- case summary JSON files
+| Paper / model element | Reduced-route status |
+| --- | --- |
+| H2O vapor transport, Eqs. (1)–(3) | Implemented |
+| Paper Eq. (2)–(3) conduit conductance | Implemented; reduced reference default |
+| Fourier heat conduction | Implemented with OpenPNM |
+| RH and consistent saturation pressure | Implemented |
+| Eq. (16) nucleation diagnostic | Implemented |
+| Eq. (17) equilibrium-interface flux | Implemented through OpenPNM Dirichlet BCs and rates |
+| One-pass latent-heat predictor/corrector | Implemented |
+| Persistent clusters, Eq. (18), Eq. (19), O2 feedback | Not implemented in the reduced route |
 
-## Synthetic sweep workflow
+## External PEMFC sources
 
-Use `input_mode = synthetic_sweep` and a sweep block with `sweep_mode = cartesian_product` when you want Fig. 6b-style trends.
+The reduced route does not solve local electrochemistry. Current density `j` and overpotential `eta` are external inputs:
 
-Current main config keeps safe defaults:
-- `synthetic_sweep.enabled = false`
-- `synthetic_sweep.sweep_mode = cartesian_product`
-- sweep arrays are usually supplied from the notebook runtime config
+\[
+\dot n''_{\mathrm{H_2O}} = \frac{j}{2F},
+\qquad
+q'' = j\eta .
+\]
 
-Synthetic sweep outputs include:
-- `sweep_summary_table.csv`
-- `sweep_summary_table.json`
-- sweep manifest files
-- aggregate sweep plots
-- Fig. 6b-style grouped plots when enabled
+The lower-GDL H2O flux is distributed to boundary pores by their area weight:
 
-## Fig. 6b-style plots
+\[
+\dot n_{\mathrm{H_2O},i} = \frac{jA_i}{2F}.
+\]
 
-The shared plotting pipeline can write these automatically when sweep summaries are available:
-- `fig6b_saturation_vs_current_density_by_rh.png`
-- `fig6b_under_rib_saturation_vs_current_density_by_rh.png`
-- `fig6b_under_channel_saturation_vs_current_density_by_rh.png`
-- `fig6b_under_rib_channel_ratio_vs_current_density_by_rh.png`
+These source terms replace the complete paper electrochemistry block.
 
-The main notebook also contains a fallback plotting cell that regenerates them from `sweep_summary_table.csv` if needed.
+## Thermal model
 
-These figures are diagnostic trend plots and not direct reproductions of the paper because the current vapor and heat models are still simplified.
+Heat transport uses:
 
-## Sweep-to-sweep comparison
-
-Completed sweeps can be compared without rerunning simulations through:
-- [openpnm_project/plotting/sweep_comparison.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/plotting/sweep_comparison.py)
-
-The main notebook exposes:
-- `RUN_SWEEP_COMPARISON`
-- `SWEEP_COMPARISON_PATHS`
-
-This produces combined tables, line plots, scatter plots, optional heatmaps, and a sweep comparison manifest.
-
-## Output structure
-
-Main outputs are written under:
-- [outputs/structured_main](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/outputs/structured_main)
-
-Validation and comparison outputs are written under:
-- [outputs/comparison_panels](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/outputs/comparison_panels)
-
-Typical per-case outputs:
-- operating-point input JSON
-- model-choice JSON
-- derived boundary-condition JSON
-- config snapshot
-- step summaries
-- case summaries
-- selected liquid distribution plot
-- diffusion and RH diagnostic plots
-- optional sweep summary outputs
-
-## Validation suite
-
-Validation-folder generation is available through:
-- [run_validation_suite.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/run_validation_suite.py)
-
-Examples:
-
-```powershell
-python run_validation_suite.py --model-comparison internal_B2_three_case --core-only
-python run_validation_suite.py --validation Tranter2020_capillary_relative_diffusivity
-python run_validation_suite.py --validation all --supplementary
-python run_validation_suite.py --validation all --diagnostics
+```python
+openpnm.algorithms.FourierConduction
 ```
 
-The validation configs live under:
-- [configs/validation](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/validation)
+The reduced reference configuration uses:
 
-The validation framework keeps:
-- per-case simulation outputs under `outputs/structured_main/<placement_model>/<case_name>`
-- cross-case comparison plots and manifests under `outputs/comparison_panels/<validation_folder>`
+```text
+thermal.boundary_model = "paper_rib_dirichlet"
+```
 
-Each validation folder writes:
-- `README.md`
-- `validation_config_snapshot.json`
-- `validation_summary.csv`
-- `validation_summary.json`
-- `validation_manifest.json`
-- `plot_manifest.json`
+and applies:
 
-Plot categories are tracked through:
-- [docs/plot_inventory.md](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/docs/plot_inventory.md)
-- [outputs/comparison_panels/plot_inventory.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/outputs/comparison_panels/plot_inventory.json)
+\[
+T = T_{\mathrm{rib}}
+\]
 
-## Current physical limitations
+on upper GDL pores beneath the rib. Channel-top and side boundaries retain their defined symmetry/no-flux treatment. The reduced route does not use GDL/BPP contact resistance or channel-side heat convection; these remain optional engineering/advanced implementations.
 
-The current model is:
-- operating-point-driven
-- mass-balance-constrained for liquid amount
-- invasion/percolation-based for liquid placement
-- OpenPNM Fickian for oxygen diffusion
-- heuristic for vapor transport
-- uniform for heat transfer
-- not yet a fully coupled phase-change PEMFC pore-network model
+The thermal representation is an effective GDL network, not the paper’s interpenetrating solid dual network.
 
-Additional factual notes:
-- B2 validation uses OpenPNM Fickian vapor diffusion when that mode is selected.
-- evaporation is not active.
-- current/RH sweeps are independent steady or pseudo-steady cases, not transient simulations.
-- paper-linked validation folders may be direct, surrogate, qualitative, or internal depending on available data and active models.
+## H2O vapor transport
 
-For a fuller description of the present architecture, formulas, supported modes, and model limitations, see [docs/model_status_and_usage.md](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/docs/model_status_and_usage.md).
+Dedicated reduced-route properties prevent reuse of a generic O2/N2 air diffusivity as H2O transport:
+
+```text
+pore.h2o_vapor_diffusivity
+throat.h2o_vapor_diffusivity
+throat.h2o_vapor_diffusive_conductance
+pore.stagnant_film_transport_coefficient
+throat.stagnant_film_diffusive_conductance
+```
+
+The paper’s stagnant-species variable is:
+
+\[
+X_B = \ln(x_B), \qquad x_B = 1-x_{\mathrm{H_2O}}.
+\]
+
+The reduced reference conductance setting is:
+
+```text
+reduced_vapor_transport.conductance_model = "paper_eq2_eq3"
+```
+
+For each pore-half and throat conduit segment:
+
+\[
+g_d=cD_{AB}\frac{(2r)^2}{L},
+\qquad c=\frac{P}{RT},
+\]
+
+with the pore–throat–pore series relation:
+
+\[
+\frac{1}{g_{d,ij}}=\frac{1}{g_{d,i}}+\frac{1}{g_{d,t}}+\frac{1}{g_{d,j}}.
+\]
+
+The existing `FickianDiffusion` solver solves this network. `openpnm_size_factors` remains an explicit comparison option.
+
+The channel H2O Dirichlet state uses the prescribed channel state and the same OpenPNM Antoine saturation-pressure property used elsewhere:
+
+\[
+p_{\mathrm{H_2O,ch}}=RH_{\mathrm{ch}}p_{\mathrm{sat}}(T_{\mathrm{ch}}),
+\qquad
+X_{B,\mathrm{ch}}=\ln(1-p_{\mathrm{H_2O,ch}}/P_{\mathrm{ch}}).
+\]
+
+## RH, Eq. (16), and Eq. (17)
+
+Local RH follows the solved H2O state and local temperature:
+
+\[
+RH_i=\frac{c_{\mathrm{H_2O},i}}{c_{\mathrm{sat}}(T_i)}.
+\]
+
+### Eq. (16) nucleation
+
+A currently dry, unconstrained pore is a site only when:
+
+\[
+RH_i>1.
+\]
+
+This is strict `> 1.0`: there is no 1.02 threshold, diameter sorting, maximum seed count, stochastic selection, or fixed initial saturation.
+
+Channel Dirichlet pores and lower H2O source pores are not converted to conflicting equilibrium Dirichlet pores. If supersaturated, they are reported as constrained-boundary diagnostics. Accepted sites establish equilibrium-interface topology only; they do not create finite liquid volume, saturation, or a persistent cluster.
+
+### Eq. (17) equilibrium interfaces
+
+For each active interface pore:
+
+\[
+x^*_{\mathrm{H_2O},k}=\frac{p_{\mathrm{sat}}(T_k)}{P_k},
+\qquad
+X^*_{B,k}=\ln(1-x^*_{\mathrm{H_2O},k}).
+\]
+
+The OpenPNM vapor solve is repeated with these local value BCs. Project convention is:
+
+\[
+\dot n_{\mathrm{liq},k}>0 \Rightarrow \text{condensation},
+\qquad
+\dot n_{\mathrm{liq},k}<0 \Rightarrow \text{evaporation}.
+\]
+
+Wet topology is explicit:
+
+- dry–dry throat: normal vapor transport;
+- dry–wet throat: normal gas-side transport to a saturated interface;
+- wet–wet throat: exactly zero vapor conductance.
+
+Only a wet pore with at least one dry neighbour is an active Eq. (17) interface. A fully internal wet pore has no vapor flux or independent Eq. (17) rate; its local-equilibrium value is numerical anchoring only.
+
+The signed vapor balance is:
+
+\[
+\dot n_{\mathrm{gen}}-\dot n_{\mathrm{out}}-\sum_k\dot n_{\mathrm{liq},k}=0.
+\]
+
+Gross condensation, gross evaporation, and signed net phase change are reported separately.
+
+## Latent heat
+
+The reduced predictor/corrector sequence is:
+
+\[
+T^{(0)} \rightarrow \text{Eq. (16)/(17)} \rightarrow
+\dot n_{\mathrm{liq}}^{(0)} \rightarrow \dot Q_{\mathrm{lat}}
+\rightarrow T^{(1)} \rightarrow \text{updated RH and Eq. (17)}.
+\]
+
+\[
+\dot Q_{\mathrm{lat},i}=\dot n_{\mathrm{liq},i}\Delta h_{\mathrm{vap}}.
+\]
+
+Condensation is a positive thermal source and evaporation a negative source. Final temperature, RH, and Eq. (17) fields use \(T^{(1)}\), while the latent source uses predictor Eq. (17) rates. No nonlinear Picard loop is used.
+
+A nonzero latent source on a temperature-Dirichlet rib pore is mapped to a neighbouring non-Dirichlet GDL pore, because OpenPNM cannot apply a source and value BC to the same pore. Total latent power is preserved and reported.
+
+Completed reduced cases provide copied diagnostic snapshots in:
+
+```python
+result["reduced_diagnostic_states"]
+```
+
+- `dry_predictor`: dry vapor/RH before Eq. (16);
+- `saturated_predictor`: Eq. (17) vapor re-solve at predictor temperature;
+- `latent_corrected`: same topology after the single latent-heat correction.
+
+## Geometry
+
+The reference network uses `network.geometry_mode = "structured_cubic"`. Configured GDL dimensions and `nx`, `ny`, `nz` define thermal spacing:
+
+\[
+dx=L_x/n_x,\qquad dy=L_y/n_y,\qquad dz=L_z/n_z.
+\]
+
+Pore and throat radii define vapor/capillary conduit geometry and do not redefine thermal spacing. `geometry_mode = "xrm"` is reserved for a future imported network route.
+
+## Notebook and outputs
+
+Open `structured_openpnm_workflow.ipynb` with the configured OpenPNM kernel. The notebook explicitly starts from:
+
+```text
+configs/reduced_aghighi_2017_development_config.json
+```
+
+and calls the shared `run_main_cases(...)` pipeline. It keeps O2/electrochemistry disabled and reduced sweep plotting off by default.
+
+Outputs are written below:
+
+```text
+outputs/structured_main/<case_name>/
+```
+
+Reduced physics figures are in the case `physics/` directory. Numbered figures have two visualizations:
+
+- `XXa_...png`: pore-network rendering;
+- `XXb_...png`: central YZ slice, one discrete cell per selected pore.
+
+The b series uses actual pore values, pore-centre midpoint cell edges, and `pcolormesh(shading="flat")`. It uses no interpolation, smoothing, or averaging; its color normalization and displayed physical extent match the a series. Interface-rate and latent-heat b maps are masked outside active interfaces.
+
+Reduced output emphasizes temperature, H2O vapor, RH, Eq. (16), Eq. (17), latent heat, and mass balance. It must not be interpreted as a Fig. 6 saturation or Fig. 8d evolved-liquid-cluster result.
+
+## Auxiliary workflows and validation
+
+The separate groove workflow uses `structured_groove_workflow.ipynb` and `configs/groove_analysis_config.json`. Its saturation fields may use different liquid-placement logic and are not reduced-route condensation-cluster predictions.
+
+`run_validation_suite.py` creates validation folders from `configs/validation/`. Interpret every validation result together with its active model route.
+
+Focused tests cover routing, thermal BCs, H2O properties, stagnant-film transport, Eq. (2)–(3), Antoine consistency, Eq. (16), Eq. (17), wet/dry connectivity, vapor conservation, latent heat, and deterministic reference behaviour.
+
+## Current limitations and next stage
+
+The reduced route intentionally excludes Butler–Volmer electrochemistry, current-density feedback, O2 feedback, CL/MPL/membrane domains, dual solid-network heat transport, persistent liquid inventory, capillary growth, Eq. (18), Eq. (19), and evaporation-driven air invasion.
+
+The next reduced stage is a persistent liquid-cluster model: establish inventory/connectivity, introduce a validated capillary growth/retraction mechanism, implement Eq. (18) cluster-rate bookkeeping, then add a minimal Eq. (19) pseudo-time coordinator with conservation tests.
+
+The current reduced route is therefore a **GDL vapor-condensation and latent-heat model**, not yet a complete two-phase liquid-water transport model.
