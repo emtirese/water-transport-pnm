@@ -1,0 +1,7 @@
+# Generated outputs, temporary files, archives, documentation, and tests.
+/output/
+/outputs/
+/tmp/
+/archive/
+/docs/
+/tests/

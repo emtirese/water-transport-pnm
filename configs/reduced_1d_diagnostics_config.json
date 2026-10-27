@@ -1,0 +1,22 @@
+{
+  "extends": "reduced_aghighi_2017_development_config.json",
+  "project": {"case_name": "stage7e_1_equation_verification"},
+  "network": {"nx": 1, "ny": 1, "nz": 20},
+  "diagnostics_1d": {
+    "reference_config": "reduced_aghighi_2017_development_config.json",
+    "output_directory": "outputs/structured_main/manual_reference_case/diagnostics_1d",
+    "geometry_policy": "one reference xy control volume; unchanged GDL thickness; uniform diameters from reference nominal and spacing bound",
+    "latent_test_rate_mol_per_s": 1e-11,
+    "physical_response": {
+      "current_densities_a_per_m2": [2500, 10000, 15000],
+      "temperature_offsets_k": [-10, 0, 10],
+      "constricted_throat_index": 9,
+      "constricted_diameter_factor": 0.5,
+      "eq16_reservoir_rh": [0.95, 1.0, 1.05],
+      "eq17_reservoir_rh": [0.90, 0.95, 1.0, 1.05, 1.10],
+      "heat_flux_factors": [0.5, 1.0, 1.5],
+      "thermal_conductivity_factors": [0.5, 1.0, 2.0],
+      "latent_rates_mol_per_s": [-2e-11, -1e-11, 0, 1e-11, 2e-11]
+    }
+  }
+}

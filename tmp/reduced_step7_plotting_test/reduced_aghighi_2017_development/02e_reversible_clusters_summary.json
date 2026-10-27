@@ -1,7 +1,0 @@
-{
-  "model": "reversible_clusters",
-  "enabled": false,
-  "mode": "requires_phase_state",
-  "skipped": true,
-  "description": "B6 reversible-cluster update skipped because a phase state is unavailable."
-}

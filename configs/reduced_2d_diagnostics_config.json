@@ -1,0 +1,13 @@
+{
+  "extends": "reduced_aghighi_2017_development_config.json",
+  "project": {"case_name": "reference"},
+  "network": {"nx": 1, "ny": 30, "nz": 20},
+  "geometry": {"channel_length_m": 0.00004},
+  "output": {"directory": "outputs/structured_main/manual_reference_case/diagnostics_2d"},
+  "plotting": {"save_vtk_fields": false},
+  "diagnostics_2d": {
+    "unused_axis_note": "One original 40 um x control-volume strip; production y rib/channel widths and GDL thickness unchanged.",
+    "current_densities_a_per_m2": [2500, 10000, 15000],
+    "in_plane_conductivity_factors": [0.5, 1.0, 2.0]
+  }
+}

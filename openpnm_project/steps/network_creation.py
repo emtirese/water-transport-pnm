@@ -54,6 +54,11 @@ def create_network(config: dict[str, Any], geometry: dict[str, float], setup: di
     pn.models["pore.seed@all"]["seed"] = rng_seed
     pn.regenerate_models()
 
+    return label_structured_network(pn, geometry, setup)
+
+
+def label_structured_network(pn: Any, geometry: dict[str, Any], setup: dict[str, Any]) -> dict[str, Any]:
+    """Apply the shared physical boundary labels independently of size sampling."""
     coords = pn["pore.coords"]
     x = coords[:, 0]
     y = coords[:, 1]

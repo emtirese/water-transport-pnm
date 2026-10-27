@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -813,6 +813,7 @@ def run_main_case_stepwise(
     xrm_input_path_override: str | None = None,
     xrm_input_type_override: str | None = None,
     enable_case_plots: bool = True,
+    network_factory: Callable | None = None,
 ) -> dict[str, Any]:
     config_path = Path(config_path).resolve()
     config = load_main_config(config_path)
@@ -842,7 +843,9 @@ def run_main_case_stepwise(
 
     geometry = build_geometry(config, project_root=project_root)
     setup = numerical_setup(config, geometry)
-    network_bundle = create_network(config, geometry, setup)
+    # A supplied geometry factory allows deterministic dimensional diagnostics
+    # to use this exact transport/coupling route. The default is unchanged.
+    network_bundle = (create_network if network_factory is None else network_factory)(config, geometry, setup)
 
     bc = derive_boundary_conditions(config)
     case_bundle = setup_case(config, network_bundle)

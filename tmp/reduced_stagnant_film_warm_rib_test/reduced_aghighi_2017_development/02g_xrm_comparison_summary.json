@@ -1,9 +1,0 @@
-{
-  "enabled": false,
-  "skipped": true,
-  "input_type": "none",
-  "description": "XRM comparison disabled by model choice.",
-  "notes": [
-    "Normal simulation run completed without any XRM input."
-  ]
-}

@@ -135,7 +135,13 @@ def _effective_lattice_thermal_conductance(
     axis = np.argmax(delta, axis=1)
     if np.any(spacing <= 0.0) or np.any(np.count_nonzero(delta > NUMERICAL_TOLERANCES.coordinate_direction_m, axis=1) != 1):
         raise ValueError("openpnm_fourier currently requires a 6-connected Cartesian GDL network")
-    inferred = np.asarray([np.min(np.diff(np.unique(coords[:, direction]))) for direction in range(3)], dtype=float)
+    # Singleton axes have no connections from which to infer spacing; their
+    # control-volume width remains the explicitly resolved domain width.
+    inferred = np.asarray([
+        np.min(np.diff(values)) if values.size > 1 else spacing[direction]
+        for direction in range(3)
+        for values in [np.unique(coords[:, direction])]
+    ], dtype=float)
     if not np.allclose(inferred, spacing, rtol=1e-10, atol=NUMERICAL_TOLERANCES.coordinate_direction_m):
         raise ValueError("Structured pore-coordinate spacing is inconsistent with the resolved geometry")
     face_area = np.asarray(
@@ -234,8 +240,10 @@ def _solve_openpnm_fourier(
     bottom = np.asarray(meta["bottom_face"], dtype=int)
     top_channel = np.asarray(meta["top_channel"], dtype=int)
     top_rib = np.asarray(meta["top_rib"], dtype=int)
-    if bottom.size == 0 or top_channel.size == 0 or top_rib.size == 0:
-        raise ValueError("The thermal model requires bottom, top-channel, and top-rib pore labels")
+    if bottom.size == 0 or top_rib.size == 0 or (
+        settings["boundary_model"] == "robin_channel_contact_rib" and top_channel.size == 0
+    ):
+        raise ValueError("The thermal model requires bottom and top-rib pores; engineering Robin mode also requires top-channel pores")
 
     # A separate solid phase uses the existing GDL topology with calibrated,
     # direction-dependent effective conductances.  A resolved fibre network

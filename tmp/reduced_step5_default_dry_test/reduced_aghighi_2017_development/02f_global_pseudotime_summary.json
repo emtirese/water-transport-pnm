@@ -1,7 +1,0 @@
-{
-  "model": "global_pseudotime",
-  "enabled": false,
-  "mode": "requires_phase_state",
-  "skipped": true,
-  "description": "Step 7.4 global pseudo-time coupling skipped because no persistent cluster state is available."
-}
