@@ -1,0 +1,16 @@
+{
+  "gdl_config": "main_simulation_config.json",
+  "bpp_microgrooves": {
+    "enabled": false,
+    "representation": "effective_axial_segments",
+    "domain_x_m": 0.00032,
+    "groove_count": 2,
+    "groove_width_m": 0.00004,
+    "groove_depth_m": 0.00008,
+    "angle_deg": 90,
+    "central_flat_rib_gap_m": 0.0001,
+    "target_segment_length_m": 0.000016,
+    "connect_both_channels": true,
+    "bpp_material_depth_m": null
+  }
+}
