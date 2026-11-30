@@ -1,0 +1,5 @@
+{
+  "angle_config": "bpp_microgroove_angle_840um.json",
+  "axial_bc_mode": "no_flux",
+  "output_directory": "outputs/structured_main/manual_reference_case/micro_groove/g2d_a840_axial_bc_study"
+}

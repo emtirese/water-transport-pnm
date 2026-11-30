@@ -36,10 +36,14 @@ DIVERGING_BLUE_WHITE_RED = LinearSegmentedColormap.from_list(
     "reduced_diverging_blue_white_red", ["#1a4f9f", "#79aee3", "#f7f7f7", "#e69a78", "#b21f2d"]
 )
 RH_SUPERSATURATED_COLOR = "#ff00ff"
+RH_SUPERSATURATION_MAX = 1.35
+RH_SUPERSATURATION_GRADIENT = LinearSegmentedColormap.from_list(
+    "rh_supersaturation_pink_magenta", ["#ffe4f2", "#f5a5d9", "#df56ba", "#ab168e", "#5a0049"], N=4096
+)
 
 
 class _RelativeHumidityPiecewiseColormap(Colormap):
-    """Continuous blue-to-red below saturation and one color above it."""
+    """Retain the existing below-unity map and grade supersaturation."""
 
     def __init__(self, transition: float) -> None:
         super().__init__("relative_humidity_blue_red_magenta", N=256)
@@ -50,20 +54,21 @@ class _RelativeHumidityPiecewiseColormap(Colormap):
         scaled = np.clip(np.asarray(values, dtype=float) / self.transition, 0.0, 1.0)
         rgba = np.array(SEQUENTIAL_BLUE_RED(scaled, alpha=alpha, bytes=bytes), copy=True)
         supersaturated = np.asarray(values, dtype=float) > self.transition
-        magenta = np.asarray(to_rgba(RH_SUPERSATURATED_COLOR, alpha=alpha))
-        if bytes:
-            magenta = np.round(magenta * 255).astype(np.uint8)
-        rgba[supersaturated] = magenta
+        gradient_position = (np.asarray(values, dtype=float) - self.transition) / (1.0 - self.transition)
+        gradient = RH_SUPERSATURATION_GRADIENT(np.clip(gradient_position, 0, 1), alpha=alpha, bytes=bytes)
+        rgba = np.where(np.expand_dims(supersaturated, -1), gradient, rgba)
         return rgba
 
 
 def _relative_humidity_colorbar_mappable(vmin: float, vmax: float) -> ScalarMappable:
-    """Return a full-range RH mappable with a constant supersaturation band."""
+    """Preserve the sub-saturation scale; show 1–1.35 with a graded band."""
     if vmax <= 1.0:
         return ScalarMappable(norm=Normalize(vmin=vmin, vmax=vmax), cmap=SEQUENTIAL_BLUE_RED)
-    transition = (1.0 - vmin) / (vmax - vmin)
+    vmin = min(vmin, 1.0 - 1e-9)
+    upper = RH_SUPERSATURATION_MAX
+    transition = (1.0 - vmin) / (upper - vmin)
     return ScalarMappable(
-        norm=Normalize(vmin=vmin, vmax=vmax),
+        norm=Normalize(vmin=vmin, vmax=upper, clip=False),
         cmap=_RelativeHumidityPiecewiseColormap(transition),
     )
 
@@ -72,7 +77,7 @@ def _relative_humidity_colorbar_ticks(vmin: float, vmax: float, default_ticks: n
     """Keep continuous-range ticks through RH=1 and one true upper endpoint."""
     ticks = np.asarray(default_ticks, dtype=float)
     ticks = ticks[(ticks >= vmin) & (ticks <= 1.0)]
-    return np.unique(np.r_[ticks, 1.0, vmax])
+    return np.unique(np.r_[ticks, 1.0, 1.1, 1.2, 1.3, RH_SUPERSATURATION_MAX]) if vmax > 1 else ticks
 
 
 def _save_reduced_png(fig: plt.Figure, path: Path, dpi: int) -> Path:
@@ -97,6 +102,7 @@ def _add_matched_scalar_colorbar(
     *,
     width: str = "2.8%",
     x_offset: float = 1.035,
+    extend: str = "neither",
 ) -> Any:
     """Add a scalar colorbar exactly aligned to the physical plot box.
 
@@ -113,7 +119,7 @@ def _add_matched_scalar_colorbar(
         bbox_transform=ax.transAxes,
         borderpad=0.0,
     )
-    colorbar = fig.colorbar(mappable, cax=cax)
+    colorbar = fig.colorbar(mappable, cax=cax, extend=extend)
     colorbar.set_label(label)
     return colorbar
 
@@ -790,7 +796,8 @@ def _save_reduced_process_scalar_yz(
         colorbar_mappable = _relative_humidity_colorbar_mappable(
             render_metadata["actual_min"], render_metadata["actual_max"]
         )
-    colorbar = _add_matched_scalar_colorbar(fig, ax, colorbar_mappable, colorbar_label)
+    colorbar = _add_matched_scalar_colorbar(fig, ax, colorbar_mappable, colorbar_label,
+        extend="max" if relative_humidity_piecewise and render_metadata["actual_max"] > RH_SUPERSATURATION_MAX else "neither")
     if relative_humidity_piecewise:
         colorbar.set_ticks(_relative_humidity_colorbar_ticks(
             render_metadata["actual_min"], render_metadata["actual_max"], colorbar.get_ticks()
@@ -1073,7 +1080,8 @@ def _save_reduced_discrete_b_series(
         plot_cmap: Any = cmap
         norm = Normalize(vmin=vmin, vmax=vmax)
         if is_rh:
-            plot_cmap = _relative_humidity_colorbar_mappable(vmin, vmax).cmap
+            rh_mappable = _relative_humidity_colorbar_mappable(vmin, vmax)
+            plot_cmap, norm = rh_mappable.cmap, rh_mappable.norm
         if categorical:
             plot_cmap = ListedColormap(["#d5d5d5", "#d7191c"], name="nucleation_binary")
             norm = BoundaryNorm([-0.5, 0.5, 1.5], plot_cmap.N)
@@ -1085,7 +1093,8 @@ def _save_reduced_discrete_b_series(
         _format_yz_network_axis(ax, meta["geometry"], coords_um, slice_pores)
         display_y_extent, display_z_extent = _yz_display_axis_extents(coords_um, slice_pores)
         ax.set_title(f"{title}\nDiscrete pore-value visualization")
-        colorbar = _add_matched_scalar_colorbar(fig, ax, image, label)
+        colorbar = _add_matched_scalar_colorbar(fig, ax, image, label,
+            extend="max" if is_rh and np.nanmax(values) > RH_SUPERSATURATION_MAX else "neither")
         if is_rh:
             colorbar.set_ticks(_relative_humidity_colorbar_ticks(vmin, vmax, colorbar.get_ticks()))
         if categorical:
@@ -1111,7 +1120,7 @@ def _save_reduced_discrete_b_series(
             "source_actual_max": float(np.max(finite_cells)) if finite_cells.size else None,
             "display_vmin": vmin, "display_vmax": vmax,
             "signed": signed, "relative_humidity_transition": 1.0 if is_rh else None,
-            "relative_humidity_supersaturated_color": RH_SUPERSATURATED_COLOR if is_rh else None,
+            "relative_humidity_supersaturated_color": "graded_pink_to_magenta" if is_rh else None,
             "cell_y_extent_um": [float(cell_data["y_edges_um"][0]), float(cell_data["y_edges_um"][-1])],
             "cell_z_extent_um": [float(cell_data["z_edges_um"][0]), float(cell_data["z_edges_um"][-1])],
             "display_y_extent_um": display_y_extent,
@@ -1493,17 +1502,12 @@ def _plot_pore_network_scalar_yz(
             ax, coords_um, diameter_um, neutral, facecolor="#d5d5d5", edgecolor="0.55", alpha=0.9, zorder=2
         )
     if relative_humidity_piecewise:
-        subsaturated = defined & (values <= 1.0)
-        supersaturated = defined & (values > 1.0)
+        rh_mappable = (_relative_humidity_colorbar_mappable(vmin, vmax) if vmax > 1.0 else
+                       ScalarMappable(norm=Normalize(vmin=vmin, vmax=1.0, clip=True), cmap=cmap))
         artist = _add_physical_pore_circles(
-            ax, coords_um, diameter_um, subsaturated, values=values, cmap=cmap,
-            norm=Normalize(vmin=vmin, vmax=1.0, clip=True), edgecolor="#232323", zorder=3,
+            ax, coords_um, diameter_um, defined, values=values, cmap=rh_mappable.cmap,
+            norm=rh_mappable.norm, edgecolor="#232323", zorder=3,
         )
-        if np.any(supersaturated):
-            _add_physical_pore_circles(
-                ax, coords_um, diameter_um, supersaturated, facecolor=RH_SUPERSATURATED_COLOR,
-                edgecolor="#232323", zorder=4,
-            )
     else:
         artist = _add_physical_pore_circles(
             ax, coords_um, diameter_um, defined, values=values, cmap=cmap,
@@ -1520,9 +1524,9 @@ def _plot_pore_network_scalar_yz(
         "actual_min": float(np.min(displayed_values)),
         "actual_max": float(np.max(displayed_values)),
         "display_vmin": float(vmin),
-        "display_vmax": float(vmax),
+        "display_vmax": float(RH_SUPERSATURATION_MAX if relative_humidity_piecewise and vmax > 1.0 else vmax),
         "relative_humidity_transition": 1.0 if relative_humidity_piecewise else None,
-        "relative_humidity_supersaturated_color": RH_SUPERSATURATED_COLOR if relative_humidity_piecewise else None,
+        "relative_humidity_supersaturated_color": "graded_pink_to_magenta" if relative_humidity_piecewise else None,
         "display_y_extent_um": display_y_extent,
         "display_z_extent_um": display_z_extent,
     }

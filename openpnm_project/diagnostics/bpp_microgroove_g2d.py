@@ -213,7 +213,7 @@ def summarize_vapor(case,name):
         "property_temperature_exact":bool(np.array_equal(T,case["temperature_input_k"])),
         "positive_properties":bool(np.all(np.isfinite(g)) and np.all(g>=0) and np.all(np.isfinite(expected_total)) and np.all(expected_total>0)),
         "cD_relation":bool(np.allclose(expected_total,air["pore.stagnant_film_transport_coefficient"],rtol=TOL.regression_relative,atol=TOL.regression_absolute)),
-        "source_240_original_pores":bool(bottom.sum()==240 and np.array_equal(np.flatnonzero(np.isfinite(fd["pore.bc.rate"])),np.flatnonzero(bottom)) and not np.any(source[~bottom])),
+        "source_240_original_pores":bool(bottom.sum()==len(case["meta"]["bottom_face"]) and np.array_equal(np.flatnonzero(np.isfinite(fd["pore.bc.rate"])),np.flatnonzero(bottom)) and not np.any(source[~bottom])),
         "channel_reservoir_unchanged":bool(np.all(fd["pore.bc.value"][value]==case["channel_log_xb"]) and np.array_equal(value,channel|mouth)),
         "no_internal_groove_Dirichlet":not np.any(value&groove)}
     summary["status"]="PASS" if all(checks.values()) else "FAIL"

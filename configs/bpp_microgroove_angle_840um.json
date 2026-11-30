@@ -1,0 +1,13 @@
+{
+  "reference_config": "bpp_microgroove_config.json",
+  "domain_x_m": 0.00084,
+  "seed": 42,
+  "angles_deg": [90, 60, 45],
+  "midline_x_m": [0.00035, 0.00049],
+  "normal_width_45_m": 0.00004,
+  "depth_m": 0.00008,
+  "segment_target_m": 0.000016,
+  "gas_open_fraction": 0.5,
+  "thermal_interface_area_fraction": 1.0,
+  "wall_roof_volume_fraction": 0.3333333333333333
+}

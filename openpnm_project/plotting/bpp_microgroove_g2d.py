@@ -9,7 +9,10 @@ from mpl_toolkits.mplot3d.art3d import Line3DCollection
 import numpy as np
 
 from .bpp_microgroove_geometry import _save
-from .bpp_microgroove_g2b import _plan, _cavity_wire
+from .bpp_microgroove_g2b import _cavity_wire
+from .main_figures import (_add_physical_pore_circles, SEQUENTIAL_BLUE_RED,
+                           RH_SUPERSATURATION_MAX, _relative_humidity_colorbar_mappable,
+                           _relative_humidity_colorbar_ticks)
 
 FIGURES=("01_flat_vs_grooved_temperature_3d.png","02_flat_vs_grooved_H2O_mole_fraction.png","03_flat_vs_grooved_RH_xy.png",
     "04_delta_RH_grooved_minus_flat.png","05_RH_composition_vs_temperature_contributions.png","06_nonisothermal_vapor_flux_budget.png",
@@ -31,19 +34,69 @@ def _symmetric(values):
     return TwoSlopeNorm(vmin=-extent,vcenter=0,vmax=extent)
 
 
-def _yz(ax,result,values,norm,cmap):
-    a=result["arrays"];xyz=a["coords"]*1e6;xs=np.unique(xyz[a["pore_gdl"],0]);x=xs[np.argmin(abs(xs-90))]
-    mask=a["pore_gdl"]&(xyz[:,0]==x)
-    dots=ax.scatter(xyz[mask,1],xyz[mask,2],c=values[mask],norm=norm,cmap=cmap,s=65,marker="s",linewidths=0)
-    ax.set(xlim=(0,1200),ylim=(0,320),xlabel="y / µm",ylabel="z / µm");ax.set_aspect("equal");ax.set_xticks([0,360,840,1200])
-    for y in (360,840):ax.axvline(y,color="black",ls="--",lw=.7)
+def _circles(ax, xyz, diam, mask, values, norm, cmap, *, rh=False):
+    values=np.asarray(values)
+    if rh and norm.vmax > 1:
+        mappable=_relative_humidity_colorbar_mappable(norm.vmin,norm.vmax)
+        return _add_physical_pore_circles(ax,xyz,diam,mask,values=values,cmap=mappable.cmap,
+                                          norm=mappable.norm,edgecolor="#232323")
+    return _add_physical_pore_circles(ax,xyz,diam,mask,values=values,norm=norm,cmap=cmap,edgecolor="#232323")
+
+
+def _groove_nodes(ax, xyz, mask, values, norm, cmap, *, rh=False):
+    if not np.any(mask):
+        return
+    if rh and norm.vmax > 1:
+        mappable = _relative_humidity_colorbar_mappable(norm.vmin, norm.vmax)
+        norm, cmap = mappable.norm, mappable.cmap
+    ax.scatter(xyz[mask, 1], xyz[mask, 2], c=np.asarray(values)[mask],
+               norm=norm, cmap=cmap, marker="s", s=18, edgecolors="#301028",
+               linewidths=.45, zorder=5, label="Groove nodes (schematic size)")
+
+
+def _plan(ax, result, values, norm, cmap, *, footprints=True, supersaturated=False, show_groove=False):
+    """Top GDL plane only; projected circles use modeled physical diameters."""
+    a=result["arrays"]; xyz=a["coords"]*1e6; mask=a["pore_gdl"] & a["pore_top"]
+    projected=xyz.copy(); projected[:,2]=xyz[:,0]
+    dots=_circles(ax,projected,np.asarray(a["pore_diameter_m"])*1e6,mask,values,norm,cmap,rh=supersaturated)
+    if show_groove:
+        _groove_nodes(ax, projected, a["pore_groove"], values, norm, cmap, rh=supersaturated)
+    ax.set(xlim=(0,1200),ylim=(0,320),xlabel="y [µm]",ylabel="x [µm]")
+    ax.set_aspect("equal")
     return dots
 
 
-def plot_g2d(experiment,output_dir):
+def _yz(ax,result,values,norm,cmap,*,rh=False,show_boundary=False,show_groove=False):
+    a=result["arrays"];xyz=a["coords"]*1e6;xs=np.unique(xyz[a["pore_gdl"],0]);x=xs[np.argmin(abs(xs-90))]
+    mask=a["pore_gdl"]&(xyz[:,0]==x)
+    dots=_circles(ax,xyz,np.asarray(a["pore_diameter_m"])*1e6,mask,values,norm,cmap,rh=rh)
+    if show_boundary:
+        from matplotlib.patches import Rectangle
+        metadata=result["metadata"]["vapor"]; y0,y1=np.array(metadata["rib_y_bounds_m"])*1e6
+        for start,end in ((0,y0),(y1,1200)):
+            ax.add_patch(Rectangle((start,320),end-start,100,facecolor="#9bcdf2",edgecolor="black",lw=.6))
+            ax.text((start+end)/2,370,"Channel",ha="center",va="center",fontsize=7)
+        ax.add_patch(Rectangle((y0,320),y1-y0,100,facecolor="#e8ac7e",edgecolor="black",lw=.6))
+        ax.text((y0+y1)/2,407,"Rib",ha="center",va="center",fontsize=7)
+        for g in metadata.get("grooves",[]):
+            if g["x_start_m"]*1e6 <= x <= g["x_end_m"]*1e6:
+                ax.add_patch(Rectangle((y0,320),y1-y0,g["depth_m"]*1e6,facecolor="white",edgecolor="#ad1f6d",lw=.8))
+                ax.text((y0+y1)/2,350,"Groove cavity",ha="center",fontsize=7)
+    if show_groove:
+        groove_mask = np.zeros(len(xyz), dtype=bool)
+        for g in result["metadata"]["vapor"].get("grooves", []):
+            x0, x1 = g["x_start_m"] * 1e6, g["x_end_m"] * 1e6
+            if x0 <= x <= x1:
+                groove_mask |= a["pore_groove"] & (xyz[:, 0] >= x0) & (xyz[:, 0] <= x1)
+        _groove_nodes(ax, xyz, groove_mask, values, norm, cmap, rh=rh)
+    ax.set(xlim=(0,1200),ylim=(0,420 if show_boundary else 320),xlabel="y [µm]",ylabel="z [µm]");ax.set_aspect("equal");ax.set_xticks([0,360,840,1200])
+    return dots
+
+
+def plot_g2d(experiment,output_dir,*,spatial_only=False):
     folder=Path(output_dir);folder.mkdir(parents=True,exist_ok=True)
     results=experiment["results"];flat,primary=results["C0_Flat"],results["C3_Open50"];af,ag=flat["arrays"],primary["arrays"]
-    tref=primary["thermal"]["summary"]["rib_temperature_K"];paths=[]
+    tref=None if spatial_only else primary["thermal"]["summary"]["rib_temperature_K"];paths=[]
     def save(fig,index,title,footer):
         fig.get_layout_engine().set(rect=(0,.09,1,.91));fig.suptitle(title,fontsize=12)
         fig.text(.5,.02,footer,ha="center",fontsize=8)
@@ -54,7 +107,8 @@ def plot_g2d(experiment,output_dir):
         for i,(r,title) in enumerate(((flat,"C0_Flat — baseline"),(primary,"C3_Open50 — primary grooved reference"))):
             ax=fig.add_subplot(1,2,i+1,projection="3d");axes.append(ax);a=r["arrays"];xyz=a["coords"]*1e6;m=a["pore_gdl"]
             ax.add_collection3d(Line3DCollection(xyz[a["conns"][a["throat_gdl"]]],colors="#aaaaaa",linewidths=.25,alpha=.3))
-            dots=ax.scatter(*xyz[m].T,c=a[field][m],s=8,cmap=cmap,norm=norm,depthshade=False)
+            diam=np.asarray(a["pore_diameter_m"])[m]
+            dots=ax.scatter(*xyz[m].T,c=a[field][m],s=8*(diam/np.median(diam))**2,cmap=cmap,norm=norm,depthshade=False)
             m=a["pore_groove"]
             if m.any():
                 ax.scatter(*xyz[m].T,c=a[field][m],s=25,marker="s",cmap=cmap,norm=norm,depthshade=False,edgecolors="#802660",linewidths=.4)
@@ -62,19 +116,37 @@ def plot_g2d(experiment,output_dir):
             ax.set(xlim=(0,320),ylim=(0,1200),zlim=(0,410),xlabel="x / µm",ylabel="y / µm",zlabel="z / µm",title=title)
             ax.view_init(elev=24,azim=-48);ax.set_box_aspect((320,1200,410));ax.tick_params(labelsize=7)
         fig.colorbar(dots,ax=axes,shrink=.65,pad=.06,label=label)
-        save(fig,index,"G2d | "+label+" — dry one-way Fourier → vapor", "Identical original GDL coordinates, camera and scale. Squares / purple wire: groove gas volumes / cavity. No phase change or liquid state.")
-    paired_3d("fourier_temperature_K",0,"Solved Fourier temperature / K","inferno")
-    paired_3d("h2o_mole_fraction",1,"Nonisothermal H₂O mole fraction [−]","viridis")
+        save(fig,index,"G2d | "+label+" — dry one-way Fourier → vapor", "GDL marker areas scale with diameter squared (3D display units). Squares / purple wire: groove gas volumes / cavity.")
+    paired_3d("fourier_temperature_K",0,"Solved Fourier temperature / K",SEQUENTIAL_BLUE_RED)
+    paired_3d("h2o_mole_fraction",1,"Nonisothermal H₂O mole fraction [−]",SEQUENTIAL_BLUE_RED)
 
     values=np.concatenate([af["relative_humidity"],ag["relative_humidity"]])
-    norm=TwoSlopeNorm(vmin=values.min(),vcenter=1,vmax=values.max()) if values.min()<1<values.max() else Normalize(values.min(),values.max())
+    norm=Normalize(values.min(),values.max())
     fig,axes=plt.subplots(2,2,figsize=(13.5,7.8),layout="constrained")
     for col,r in enumerate((flat,primary)):
-        dots=_plan(axes[0,col],_view(r),r["arrays"]["relative_humidity"],norm,"coolwarm",supersaturated=True)
+        dots=_plan(axes[0,col],_view(r),r["arrays"]["relative_humidity"],norm,"coolwarm",supersaturated=True,show_groove=True)
         axes[0,col].set_title(r["name"]+" — upper GDL",fontsize=10)
-        _yz(axes[1,col],r,r["arrays"]["relative_humidity"],norm,"coolwarm");axes[1,col].set_title("y–z section at x=100 µm",fontsize=10)
-    fig.colorbar(dots,ax=list(axes.flat),shrink=.8,label="RH=xP/p_sat(T_Fourier), uncapped")
-    save(fig,2,"G2d | Nonisothermal RH on identical GDL pores", "Black upper-pore outlines: RH > 1, a dry-model diagnostic. Local Antoine pressure is evaluated at every solved pore temperature.")
+        _yz(axes[1,col],r,r["arrays"]["relative_humidity"],norm,SEQUENTIAL_BLUE_RED,rh=True,show_boundary=True,show_groove=True);axes[1,col].set_title("y–z section at x=100 µm",fontsize=10)
+    cb=fig.colorbar(dots,ax=list(axes.flat),shrink=.8,label="RH [−] — dry-model prediction",
+                    extend="max" if values.max()>RH_SUPERSATURATION_MAX else "neither")
+    cb.set_ticks(_relative_humidity_colorbar_ticks(norm.vmin,norm.vmax,cb.get_ticks()))
+    save(fig,2,"G2d | Nonisothermal RH on identical GDL pores", "GDL circles: modeled diameters; squares: groove nodes (schematic size). RH > 1: dry-model diagnostic, not liquid saturation.")
+
+    temperature=np.concatenate([a["fourier_temperature_K"][a["pore_gdl"] | a["pore_groove"]] for a in (af,ag)])
+    tnorm=Normalize(float(temperature.min()),float(temperature.max()))
+    fig,axes=plt.subplots(2,2,figsize=(13.5,7.8),layout="constrained")
+    for col,r in enumerate((flat,primary)):
+        temp=r["arrays"]["fourier_temperature_K"]
+        dots=_plan(axes[0,col],_view(r),temp,tnorm,SEQUENTIAL_BLUE_RED,show_groove=True)
+        axes[0,col].set_title(r["name"]+" — top GDL",fontsize=10)
+        _yz(axes[1,col],r,temp,tnorm,SEQUENTIAL_BLUE_RED,show_boundary=True,show_groove=True)
+        axes[1,col].set_title("y–z section at x=100 µm",fontsize=10)
+    fig.colorbar(dots,ax=list(axes.flat),shrink=.8,label="Temperature [K]")
+    fig.get_layout_engine().set(rect=(0,.09,1,.91));fig.suptitle("G2d | Temperature: flat and grooved GDL",fontsize=12)
+    fig.text(.5,.02,"Saved temperatures; GDL circles: modeled diameters; squares: groove nodes (schematic size).",ha="center",fontsize=8)
+    temperature_path=folder/"03a_flat_vs_grooved_temperature.png";_save(fig,temperature_path)
+    if spatial_only:
+        paths.append(temperature_path)
 
     decomp=experiment["decomposition"];delta=decomp["delta_RH_total"];dnorm=_symmetric(delta)
     view={"arrays":af,"metadata":primary["metadata"]["vapor"]}
@@ -91,6 +163,9 @@ def plot_g2d(experiment,output_dir):
         mean=np.average(decomp[key][rib],weights=vol[rib]);ax.set_title(label+f"; under-rib mean {mean:+.7f}",fontsize=9)
     fig.colorbar(dots,ax=list(axes),shrink=.85,label="ΔRH [shared scale for all three maps]")
     save(fig,4,"G2d | Exact algebraic RH decomposition via R(x_G,T_F)", f"Maximum sum residual: {decomp['max_absolute_residual']:.3g}. Composition already depends on T-dependent conductance; it is not a pure geometry effect.")
+
+    if spatial_only:
+        return paths
 
     fig,axes=plt.subplots(1,2,figsize=(13,5.9),layout="constrained");xx=np.arange(5)
     for i,(key,label,color) in enumerate((("generation_mol_per_s","Bottom generation","#555555"),("conventional_outlet_mol_per_s","Conventional channel","#377cb1"),

@@ -5,9 +5,9 @@ from uuid import uuid4
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.collections import LineCollection
+from matplotlib.collections import LineCollection, PatchCollection
 from matplotlib.lines import Line2D
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Circle, Rectangle
 from mpl_toolkits.mplot3d.art3d import Line3DCollection, Poly3DCollection
 import numpy as np
 
@@ -121,7 +121,11 @@ def _draw_geometry_3d(ax,bundle):
     y0=geometry["channel_left_width_m"]*1e6;y1=y0+geometry["rib_width_m"]*1e6
     xyz=gdl["pore.coords"]*1e6
     ax.add_collection3d(Line3DCollection(xyz[gdl["throat.conns"]],colors=BLUE,linewidths=.4,alpha=.13))
-    ax.scatter(*xyz.T,s=4,c=BLUE,alpha=.45,depthshade=False)
+    diam=np.asarray(gdl["pore.diameter"],dtype=float)
+    if diam.shape != (gdl.Np,) or not np.all(np.isfinite(diam)) or np.any(diam <= 0):
+        raise ValueError("GDL pore diameters must be positive and finite")
+    # 3D markers use display units; only their relative diameters are physical.
+    ax.scatter(*xyz.T,s=8*(diam/np.median(diam))**2,c="#3e443e",alpha=.65,depthshade=False)
     if grooved:
         xyz_all=pn["pore.coords"]*1e6
         conns=pn["throat.conns"]
@@ -200,7 +204,7 @@ def plot_paired_microgroove_geometry(pair,output_dir):
                         Line2D([],[],color=RED,marker="o",markersize=4,label="Added geometric groove network"),
                         Line2D([],[],color=ORANGE,label="Geometric GDL–groove overlaps")],
                loc="lower center",bbox_to_anchor=(.5,.085),ncol=3,frameon=False,fontsize=9)
-    fig.text(.5,.045,"Identical domain, camera, axis limits, pore positions and display sizes. Red nodes are geometric CVs, not liquid. No transport or BCs applied.",ha="center",fontsize=9)
+    fig.text(.5,.045,"Identical camera. GDL marker areas scale with pore diameter squared; 3D markers are not true-scale spheres.",ha="center",fontsize=9)
     path=folder/"00c_flat_vs_grooved_3d.png";_save(fig,path)
     return path
 
@@ -284,7 +288,10 @@ def plot_microgroove_geometry(bundle,output_dir):
         lines.append(xyz[ij][:,[1,0]])
     ax.add_collection(LineCollection(lines,colors=ORANGE,linewidths=.6,alpha=.5))
     top_ids=mapping["surface_pore_ids"][mapping["area_groove_m2"]>0]
-    ax.scatter(xyz[top_ids,1],xyz[top_ids,0],s=12,c=BLUE,label="Existing upper GDL pores (projected)")
+    diam=np.asarray(pn["pore.diameter"])[top_ids]*1e6
+    circles=[Circle((xyz[i,1],xyz[i,0]),radius=d/2) for i,d in zip(top_ids,diam)]
+    ax.add_collection(PatchCollection(circles,facecolor="#3e443e",edgecolor="white",linewidth=.25,
+                                      label="Upper GDL pores (modeled diameters)"))
     ax.axvline(y0,color=BLUE,ls="--");ax.axvline(y1,color=BLUE,ls="--")
     segment=data["segments"][0]
     volume=sum(s["volume_m3"] for s in data["segments"])*1e12
