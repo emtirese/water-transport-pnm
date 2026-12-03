@@ -79,6 +79,8 @@ class TestReducedStep7Plotting(unittest.TestCase):
             "11b_Relative_Humidity_final.png",
             "12a_Interfacial_Phase_Change_Rate_final.png",
             "12b_Interfacial_Phase_Change_Rate_final.png",
+            "12a_Liquid_Cluster_State_Pore_Level.png",
+            "12b_Liquid_Cluster_State_Overview.png",
         }
         expected_diagnostics = {
             "D01_Vapor_RH_Solver_Validation_YZ.png", "D02_Vapor_Mass_Balance.png",

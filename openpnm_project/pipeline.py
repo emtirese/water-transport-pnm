@@ -44,6 +44,7 @@ from .steps.operating_point_inputs import (
 )
 from .steps.relative_humidity import compute_relative_humidity
 from .steps.reduced_nucleation import detect_reduced_nucleation, finalize_reduced_nucleation
+from .steps.reduced_liquid_state import initialize_reduced_liquid_state, export_reduced_liquid_state
 from .steps.reduced_latent_heat import reduced_latent_heat_source
 from .steps.phase_state import initialize_phase_state
 from .steps.interfacial_phase_change import apply_interfacial_phase_change
@@ -913,6 +914,7 @@ def run_main_case_stepwise(
         )
 
     reduced_nucleation_bundle = None
+    reduced_liquid_state = None
     reduced_latent_heat_bundle = None
     if (
         liquid_model["active_mode"] == "reduced_aghighi_2017"
@@ -1013,6 +1015,9 @@ def run_main_case_stepwise(
             "pore.nucleation_site": reduced_nucleation_bundle["pore.nucleation_site"],
             "reduced_nucleation": reduced_nucleation_bundle,
         }
+        reduced_liquid_state = initialize_reduced_liquid_state(
+            case_bundle["network"], reduced_nucleation_bundle, vapor_bundle
+        )
 
     if rh_choice["enabled"]:
         phase_state_bundle = initialize_phase_state(config, case_bundle, relative_humidity_bundle)
@@ -1197,6 +1202,8 @@ def run_main_case_stepwise(
     diffusion_bundle["final_state"] = final_state
     summary = summarize_case(config, setup, diffusion_bundle)
     summary["model_route"] = dict(liquid_model)
+    if reduced_liquid_state is not None:
+        summary["reduced_liquid_state"] = dict(reduced_liquid_state["diagnostics"])
     summary["model_choices"] = deepcopy(model_choices)
     if reduced_diagnostic_states is not None:
         summary["reduced_diagnostic_states"] = {
@@ -1417,7 +1424,7 @@ def run_main_case_stepwise(
         },
     )
 
-    return {
+    result = {
         "config": config,
         "output_dir": output_dir,
         "geometry": geometry,
@@ -1438,6 +1445,7 @@ def run_main_case_stepwise(
         "vapor_bundle": vapor_bundle,
         "relative_humidity_bundle": relative_humidity_bundle,
         "reduced_nucleation_bundle": reduced_nucleation_bundle,
+        "reduced_liquid_state": reduced_liquid_state,
         "reduced_latent_heat_bundle": reduced_latent_heat_bundle,
         "reduced_diagnostic_states": reduced_diagnostic_states,
         "initial_interfacial_phase_change": initial_interfacial_phase_change_bundle,
@@ -1467,6 +1475,13 @@ def run_main_case_stepwise(
             **restored_figures,
         },
     }
+    if reduced_liquid_state is not None:
+        result["reduced_liquid_state_output_paths"] = export_reduced_liquid_state(result, output_dir)
+        if enable_case_plots and _plotting_config(config)["save_core_single_case_plots"]:
+            from .plotting.reduced_liquid_state import plot_reduced_liquid_state
+            paths = plot_reduced_liquid_state(result, output_dir / "physics")
+            result["figures"].update({path.stem: path for path in paths})
+    return result
 
 
 def run_main_case(config_path: str | Path) -> dict[str, Any]:
