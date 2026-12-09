@@ -196,9 +196,12 @@ def plot_reference(bundle,fields,folder):
         ax.set_title(f"{number}c | Predictor throat flow direction and magnitude\nLongest arrow = {maximum:.3e} {unit}; exact conduit rates",fontsize=10,pad=24)
         _colorbar(fig,arrows,ax=ax,shrink=.72,pad=.025,label=f"Absolute throat rate [{unit}]")
         fig.tight_layout();save(fig,f"{number}c_{name}.png")
-    if bundle.get("reduced_liquid_state") is not None:
-        from .reduced_liquid_state import plot_reduced_liquid_state
-        paths.extend(plot_reduced_liquid_state(bundle, folder))
+    from .reduced_liquid_state import plot_reduced_liquid_state, load_reduced_liquid_state_exports
+    state_bundle = bundle
+    if state_bundle is None and (folder/"reduced_liquid_cluster_state_summary.json").is_file():
+        state_bundle = load_reduced_liquid_state_exports(folder)
+    if state_bundle is not None and state_bundle.get("reduced_liquid_state") is not None:
+        paths.extend(str(path) for path in plot_reduced_liquid_state(state_bundle, folder))
     return paths
 
 

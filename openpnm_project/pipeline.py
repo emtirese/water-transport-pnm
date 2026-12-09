@@ -1426,6 +1426,12 @@ def run_main_case_stepwise(
 
     result = {
         "config": config,
+        "source_config_path": str(config_path),
+        "geometry_generation_policy": (
+            "openpnm_project.steps.network_creation.create_network (configured seeded geometry)"
+            if network_factory is None else f"{network_factory.__module__}.{network_factory.__qualname__} (supplied geometry factory)"
+        ),
+        "geometry_uses_configured_rng": network_factory is None,
         "output_dir": output_dir,
         "geometry": geometry,
         "setup": setup,

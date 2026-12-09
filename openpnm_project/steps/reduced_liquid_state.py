@@ -7,6 +7,7 @@ accepted Eq.16 seeds, Eq.17 interfaces, transport BCs or physical occupancy.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -135,6 +136,26 @@ def export_reduced_liquid_state(result, output_dir):
                "operating_point": result["operating_point_input"],
                "identity_policy": state["identity_policy"], "next_cluster_id": state["next_cluster_id"],
                **state["diagnostics"], "clusters": state["clusters"]}
+    import openpnm as op
+    config = result["config"]
+    configured_seed = config.get("network", {}).get("rng_seed")
+    uses_rng = result.get("geometry_uses_configured_rng")
+    summary["provenance"] = {
+        "source_configuration_path": result.get("source_config_path"),
+        "resolved_configuration_snapshot_path": str(Path(result["output_dir"])/"config_snapshot.json") if result.get("output_dir") else None,
+        "resolved_configuration_sha256": hashlib.sha256(json.dumps(config, sort_keys=True, separators=(",", ":"), default=str).encode()).hexdigest(),
+        "configuration_hash_serialization": "Complete resolved config, JSON sort_keys=True, compact separators, UTF-8",
+        "network_spacing_m": {a: result["setup"].get(f"d{a}_m") for a in "xyz"},
+        "configured_rng_seed": configured_seed,
+        "effective_rng_seed": configured_seed if uses_rng else None,
+        "geometry_uses_configured_rng": uses_rng,
+        "geometry_generation_policy": result.get("geometry_generation_policy", "Not supplied by caller"),
+        "openpnm_version": op.__version__, "component_identification_algorithm": state["diagnostics"]["component_api"],
+        "state_schema_version": state["version"],
+        "seed_connection_rule": state["diagnostics"]["connection_definition"],
+        "domain_eligibility_definition": state["diagnostics"]["eligibility_definition"],
+        "interpretation": "Provisional seed connectivity is not physical liquid connectivity; inventory inactive",
+    }
     paths = [folder / "reduced_liquid_cluster_state_summary.json",
              folder / "reduced_liquid_cluster_pores.csv", folder / "reduced_liquid_cluster_throats.csv"]
     paths[0].write_text(json.dumps(summary, indent=2), encoding="utf-8")
