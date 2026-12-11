@@ -38,7 +38,7 @@ def _reserve(network, state, capillary, events):
     return [{**event,"initiated":bool(event["initiated"])} for event in reservation["events"]]
 
 
-def plan_growth(*, network, state, capillary, pending, **rates):
+def plan_growth(*, network, state, capillary, pending, arbitration=None, delegate_retraction=False, **rates):
     """Continue existing obligations first, then select per-owner capillary stages."""
     validate_evolution_state(network,state,capillary)
     if not state["evolution_compatible"] or np.any(state["throat.isolated"] & (state["throat.liquid_volume"]>0)):
@@ -52,9 +52,17 @@ def plan_growth(*, network, state, capillary, pending, **rates):
         boundary=rates["boundary"],provenance=rates["provenance"],fingerprint=rates["fingerprint"],
         water_density_kg_per_m3=rates["water_density_kg_per_m3"])
     negative = [row for row in budget["records"] if row["net_mol_per_s"]<0]
-    if negative:
+    if negative and not delegate_retraction:
         raise GrowthBlocked("signed_rate_requires_retraction",owners=negative)
     selected = select_reduced_invasion_candidates(network,state,capillary,pending_events=pending)
+    if arbitration is not None:
+        live = arbitration(network,state,capillary,pending,selected,budget)
+        timing = evaluate_event_timing(network=network,state=state,capillary=capillary,pending=live,
+                                       delegate_retraction=delegate_retraction,**rates)
+        if timing["status"]!="ready":
+            raise GrowthBlocked("no_positive_growth_event" if timing["status"]=="quiescent" else "timing_not_authorized",
+                                blocks=timing["blocks"],minimum_s=timing["minimum_s"])
+        return timing,live
     live = [e for e in pending if e["status"] in LIVE]
     for owner in {e["owner_id"] for e in live if e["owner_kind"]=="physical"}:
         if sum(e["owner_kind"]=="physical" and e["owner_id"]==owner for e in live)>1:
@@ -99,7 +107,7 @@ def _storage_value(old, cap, rate, interval, limiting, *, element, index):
     return stored,error,bound
 
 
-def apply_growth_plan(network, state, capillary, timing, events):
+def apply_growth_plan(network, state, capillary, timing, events, *, contact_policy=None, shared_interval=None):
     """Stage growth on a copy. Caller must validate the post-event vapor before publication."""
     if timing["event_revision"]!=event_revision(state,capillary) or timing["elapsed_time_s"]!=state["elapsed_time_s"]:
         raise ValueError("Stale growth plan")
@@ -109,6 +117,13 @@ def apply_growth_plan(network, state, capillary, timing, events):
     if timing["status"]!="ready" or not leaders or dt is None:
         raise GrowthBlocked("no_authorized_growth_plan")
     interval = exact_time(leaders[0]["current_stage_deficit_m3"],leaders[0]["volume_rate_m3_per_s"])
+    if shared_interval is not None:
+        if not 0<shared_interval<=interval:
+            raise ValueError("Shared event interval exceeds the nearest growth transition")
+        interval = shared_interval
+        dt = float(interval)
+        eligible = [{**row,"limiting":exact_time(row["current_stage_deficit_m3"],row["volume_rate_m3_per_s"])==interval}
+                    for row in eligible]
     t0 = state["elapsed_time_s"]
     elapsed = float(Fraction(t0)+interval)
     if not math.isfinite(elapsed) or elapsed<=t0:
@@ -120,7 +135,8 @@ def apply_growth_plan(network, state, capillary, timing, events):
          "throat.endpoint_contact")]
     lookup = {e["event_id"]:e for e in events}
     claims = set()
-    new_owner = max(network.Np,int(np.max(po,initial=-1))+1,int(np.max(to,initial=-1))+1)
+    new_owner = max(network.Np,int(np.max(po,initial=-1))+1,int(np.max(to,initial=-1))+1,
+                    state.get("owner_id_high_watermark",-1)+1)
     ledger = []
     for row in eligible:
         event = lookup.get(row["event_id"])
@@ -161,28 +177,44 @@ def apply_growth_plan(network, state, capillary, timing, events):
             "q_mol_per_s":row["molar_rate_mol_per_s"],"credited_m3":float(Fraction(row["volume_rate_m3_per_s"])*interval),
             "stored_delta_m3":stored-before,"roundoff_m3":error,"local_roundoff_bound_m3":bound})
 
+    established = []
     for e in ledger:
         if e["element"]!="throat" or not e["limiting"]:
             continue
         t,p,owner = e["throat_id"],e["pore_id"],e["owner_id"]
-        if po[p]>=0 and po[p]!=owner:
+        if po[p]>=0 and po[p]!=owner and contact_policy is None:
             raise GrowthBlocked("full_throat_arrival_requires_step12d_contact",
                                 stage=e,target_owner=int(po[p]),target_liquid_m3=float(pv[p]),
                                 endpoint_contact=contact[t].tolist(),time_s=elapsed)
         if pv[p]>0:
             contact[t,int(network.conns[t,1]==p)] = True
+            established.append({"throat":t,"source":int(src[t]),"target":p,"owners":[owner,int(po[p])]})
 
     child = build_evolution_state(network,{**state,"pore.liquid_volume":pv,"throat.liquid_volume":tv,
                                   "elapsed_time_s":elapsed},capillary,pore_owner=po,throat_owner=to,
                 endpoint_contact=contact,source_pore=src,target_pore=dst,isolated=state["throat.isolated"],
-                active_equilibrium_mask=state[mb.ACTIVE],prospective_nucleus_ids=state["pore.prospective_nucleus_id"])
-    closed, next_events = pending_after_growth(network,state,child,capillary,events,ledger)
+                active_equilibrium_mask=state[mb.ACTIVE],prospective_nucleus_ids=state["pore.prospective_nucleus_id"],
+                _prescribed_join=contact_policy is not None)
+    if "owner_id_high_watermark" in state:
+        child["owner_id_high_watermark"] = new_owner-1
+    if contact_policy is not None and established:
+        # Contact can relabel ownership only. Every volume must already be
+        # explained by the timed storage ledger before the graph is joined.
+        np.testing.assert_array_equal(child["pore.liquid_volume"],pv)
+        np.testing.assert_array_equal(child["throat.liquid_volume"],tv)
+    decisions = []
+    closed, next_events = pending_after_growth(network,state,child,capillary,events,ledger,
+                                               reconcile=contact_policy,decisions=decisions)
     audit = conservation(state,child,timing,ledger,dt)
-    return {"state":child,"pending":next_events,"completed":closed,"ledger":ledger,"conservation":audit,
+    result = {"state":child,"pending":next_events,"completed":closed,"ledger":ledger,"conservation":audit,
             "interval_s":dt,"elapsed_clock_increment_s":elapsed-t0,"before_s":t0,"after_s":elapsed}
+    if contact_policy is not None:
+        result.update(contacts=established,owner_lineage=child["lineage"], contact_claim_decisions=decisions,
+                      owner_remap=child["owner_remap"])
+    return result
 
 
-def pending_after_growth(network, parent, child, capillary, events, ledger):
+def pending_after_growth(network, parent, child, capillary, events, ledger, *, reconcile=None, decisions=None):
     """Revalidate stage obligations on the candidate geometry."""
     by_id = {row["event_id"]:row for row in ledger}
     old_ids = {e["event_id"] for e in events}
@@ -194,7 +226,10 @@ def pending_after_growth(network, parent, child, capillary, events, ledger):
         if row and row["element"]=="throat" and row["limiting"]:
             # The next stage is derived from the completed geometry. This
             # rebuilt record is published only after a successful rate refresh.
-            fresh = make_pending_event(network,child,capillary,event,event_id=event["event_id"],
+            proposal = event
+            if reconcile is not None:
+                proposal = {**event,"owner_id":child["owner_remap"].get(str(event["owner_id"]),event["owner_id"])}
+            fresh = make_pending_event(network,child,capillary,proposal,event_id=event["event_id"],
                                        initiation_key=event["initiation_key"])
             fresh["history"] = [*event["history"],{"action":"throat_stage_completed","previous_revision":event["revision"]}]
         else:
@@ -210,9 +245,12 @@ def pending_after_growth(network, parent, child, capillary, events, ledger):
     if any(e["status"]=="blocked" or e.get("requires_contact_revalidation") for e in current):
         raise GrowthBlocked("post_event_obligation_requires_revalidation",
                             events=[e for e in current if e["status"]=="blocked" or e.get("requires_contact_revalidation")])
-    current = _reserve(network,child,capillary,current)
-    closed = [e for e in current if e["status"]=="completed"]
-    live = [e for e in current if e["status"]!="completed"]
+    if reconcile is None:
+        current = _reserve(network,child,capillary,current)
+    else:
+        current = reconcile(network,child,capillary,current,events,decisions)
+    closed = [e for e in current if e["status"] in ("completed","cancelled")]
+    live = [e for e in current if e["status"] not in ("completed","cancelled")]
     if pending_from_json(pending_to_json(live),network,child,capillary)!=live:
         raise ValueError("Post-event live claims fail round-trip validation")
     return closed,live
@@ -229,12 +267,17 @@ def conservation(parent,child,timing,ledger,dt):
     inventory_delta = child_audit["total_liquid_volume_m3"]-parent_audit["total_liquid_volume_m3"]
     inventory_bound = parent_audit["tolerance_m3"]+child_audit["tolerance_m3"]+bound
     per_owner = defaultdict(list)
+    remap = child["owner_remap"]
     for row in ledger:
-        per_owner[row["owner_id"]].append(row["stored_delta_m3"])
+        per_owner[remap.get(str(row["owner_id"]),row["owner_id"])].append(row["stored_delta_m3"])
+    old_by_survivor = defaultdict(list)
+    for owner,record in parent_audit["owner_inventory"].items():
+        old_by_survivor[remap.get(owner,int(owner))].append(record["liquid_volume_m3"])
     owner_checks = []
-    for owner in sorted(set(parent_audit["owner_inventory"])|set(child_audit["owner_inventory"]),key=int):
-        a,b = (record["owner_inventory"].get(owner,{}).get("liquid_volume_m3",0.) for record in (parent_audit,child_audit))
-        change = math.fsum(per_owner[int(owner)])
+    for owner in sorted(set(old_by_survivor)|{int(k) for k in child_audit["owner_inventory"]}):
+        a = math.fsum(old_by_survivor[owner])
+        b = child_audit["owner_inventory"].get(str(owner),{}).get("liquid_volume_m3",0.)
+        change = math.fsum(per_owner[owner])
         if abs(b-a-change)>64*np.finfo(float).eps*max(a,b,abs(change)):
             raise ValueError("Per-owner credited liquid does not reconcile to physical inventory")
         owner_checks.append({"owner_id":int(owner),"before_m3":a,"after_m3":b,"element_delta_m3":change,

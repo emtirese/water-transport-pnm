@@ -14,7 +14,7 @@ def exact_time(deficit_m3, rate_m3_per_s):
 
 
 def evaluate_event_timing(*, network, state, capillary, vapor, boundary, provenance,
-                          fingerprint, water_density_kg_per_m3, pending=()):
+                          fingerprint, water_density_kg_per_m3, pending=(), delegate_retraction=False):
     """Revalidate the Step 11 inputs before joining identity rates to geometry."""
     budget = evaluate_cluster_mass_balance(
         network, state, vapor, capillary, boundary=boundary, provenance=provenance,
@@ -78,7 +78,7 @@ def evaluate_event_timing(*, network, state, capillary, vapor, boundary, provena
         if not math.isfinite(q) or not math.isfinite(volume_rate):
             reason = "nonfinite_rate"
         elif q < 0:
-            reason = "negative_rate_requires_depletion_policy"
+            reason = "delegated_retraction" if delegate_retraction else "negative_rate_requires_depletion_policy"
         elif q == 0:
             reason = "zero_rate"
         elif volume_rate <= 0:
@@ -110,7 +110,7 @@ def evaluate_event_timing(*, network, state, capillary, vapor, boundary, provena
             else:
                 reason = "event_time_not_representable"
         row["reason"] = reason
-        if reason not in ("zero_rate", "admissible_positive_growth"):
+        if reason not in ("zero_rate", "admissible_positive_growth", "delegated_retraction"):
             blocks.append(f"{kind}:{identity}:{reason}")
         rows.append(row)
 
@@ -134,7 +134,7 @@ def evaluate_event_timing(*, network, state, capillary, vapor, boundary, provena
             "minimum_s":float(minimum) if minimum is not None else None,
             "authorized_interval_s":float(minimum) if status == "ready" else None,
             "time_statistics_s":stats, "zero_rate_count":sum(r["reason"]=="zero_rate" for r in rows),
-            "blocked_count":sum(r["reason"] not in ("zero_rate","admissible_positive_growth") for r in rows),
+            "blocked_count":sum(r["reason"] not in ("zero_rate","admissible_positive_growth","delegated_retraction") for r in rows),
             "source_fingerprint":fingerprint, "initial_state_revision":state["revision"],
             "event_revision":revision, "elapsed_time_s":elapsed,
             "units":{"time":"s","volume":"m^3","volume_rate":"m^3/s","molar_rate":"mol/s"},

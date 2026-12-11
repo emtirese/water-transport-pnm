@@ -120,6 +120,10 @@ def full_full_gaps(network,state,pending):
     for e in pending:
         by_throat.setdefault(e["candidate_throat_id"],[]).append(e["event_id"])
     return [{"throat":int(t),"pores":conns[t].tolist(),"owners":state["pore.liquid_owner_id"][conns[t]].tolist(),
+             "pore_components":state["pore.component_label"][conns[t]].tolist(),
+             "pore_liquid_m3":state["pore.liquid_volume"][conns[t]].tolist(),
+             "throat_component":int(state["throat.component_label"][t]),
+             "throat_capacity_m3":float(state["throat.liquid_capacity"][t]),
              "geometry_coords_m":network.coords[conns[t]].tolist(),
              "remaining_m3":float(state["throat.liquid_capacity"][t]-state["throat.liquid_volume"][t]),
              "throat_liquid_m3":float(state["throat.liquid_volume"][t]),
@@ -144,7 +148,7 @@ def next_operation(inputs,checkpoint):
     return {"status":"ready","timing":timing,"events":events}
 
 
-def continue_growth_once(inputs,checkpoint):
+def continue_growth_once(inputs,checkpoint, *, arbitration=None,contact_policy=None):
     """Resume one event. A blocked candidate leaves the input checkpoint unchanged."""
     parent_digest = _digest(checkpoint)
     pre_solve_count = 0
@@ -153,8 +157,9 @@ def continue_growth_once(inputs,checkpoint):
         state,pending,parent_rate = _refresh(inputs,checkpoint["state"],checkpoint["pending"],parent_digest)
         pre_solve_count = parent_rate["fickian_solves"]
         timing,events = plan_growth(network=inputs["network"],state=state,capillary=inputs["capillary"],
-                                     pending=pending,**_rate_inputs(inputs,parent_rate))
-        candidate = apply_growth_plan(inputs["network"],state,inputs["capillary"],timing,events)
+                                     pending=pending,arbitration=arbitration,**_rate_inputs(inputs,parent_rate))
+        candidate = apply_growth_plan(inputs["network"],state,inputs["capillary"],timing,events,
+                                      contact_policy=contact_policy)
         child_state,child_pending,child_rate = _refresh(inputs,candidate["state"],candidate["pending"],parent_digest)
     except GrowthBlocked as exc:
         return {"status":"blocked","reason":exc.reason,"evidence":exc.evidence,
