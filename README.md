@@ -20,14 +20,28 @@ M. Aghighi and J. T. Gostick, “Pore network modeling of phase change in PEM fu
 
 | Route | Configuration | Purpose |
 | --- | --- | --- |
-| `reduced_aghighi_2017` | `configs/reduced_aghighi_2017_development_config.json` | Current paper-oriented reduced GDL condensation reference route |
-| `advanced_persistent_legacy` | `configs/main_simulation_config.json` | Existing advanced/custom persistent-liquid implementation |
+| `reduced_aghighi_2017` | `configs/reduced_aghighi_2017_main_config.json` | Default global GDL run. Inherits the explicit reduced reference profile and writes to a separate output directory. |
+| `advanced_persistent_legacy` | `configs/main_simulation_config.json` | Explicit historical compatibility and comparison route |
 | legacy IP diagnostic/fallback | Explicit configuration only | Diagnostic or compatibility use; not the reduced reference route |
 
-Important: `run_main_openpnm_case.py` defaults to `configs/main_simulation_config.json`, which currently selects `advanced_persistent_legacy`. Use the reduced configuration explicitly for the reduced reference model:
+Run the reduced global GDL model from the repository root:
 
 ```powershell
-python run_main_openpnm_case.py --config configs/reduced_aghighi_2017_development_config.json
+& 'D:\OpenPNM\.venv\Scripts\python.exe' -B run_main_openpnm_case.py
+```
+
+The default manual case uses the existing 30 × 30 × 8 grid and writes to
+`outputs/reduced_global_gdl/manual_reference_case`. The console reports Eq. (17)
+exchange rates separately from physical liquid saturation, which is not yet
+evolved by the reduced main workflow. The inherited three-event legacy
+pseudo-time limit is inactive here.
+
+Use `--config` to select an alternate profile explicitly. The reduced
+development profile keeps its historical output directory. The bounded legacy
+development profile is available for comparison:
+
+```powershell
+& 'D:\OpenPNM\.venv\Scripts\python.exe' -B run_main_openpnm_case.py --config configs/main_simulation_development_config.json
 ```
 
 ## Modelling philosophy

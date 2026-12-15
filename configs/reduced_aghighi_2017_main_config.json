@@ -1,0 +1,6 @@
+{
+  "extends": "reduced_aghighi_2017_development_config.json",
+  "output": {
+    "directory": "outputs/reduced_global_gdl"
+  }
+}
