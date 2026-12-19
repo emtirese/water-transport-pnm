@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -857,7 +858,19 @@ def _validate_model_choice_dependencies(
 def resolve_output_dir(project_root: Path, output_dir: str, case_name: str) -> Path:
     base = Path(output_dir)
     if not base.is_absolute():
-        base = (project_root / base).resolve()
+        result_root = os.environ.get("WTPNM_RESULTS_ROOT")
+        if result_root and base.parts and base.parts[0] == "outputs":
+            external_root = Path(result_root)
+            if not external_root.is_absolute():
+                raise ValueError("WTPNM_RESULTS_ROOT must be an absolute path")
+            if ".." in base.parts:
+                raise ValueError("Output directory cannot escape WTPNM_RESULTS_ROOT")
+            external_root = external_root.resolve()
+            base = (external_root / base).resolve()
+            if not base.is_relative_to(external_root):
+                raise ValueError("Output directory cannot escape WTPNM_RESULTS_ROOT")
+        else:
+            base = (project_root / base).resolve()
     out_dir = base / case_name
     out_dir.mkdir(parents=True, exist_ok=True)
     return out_dir
