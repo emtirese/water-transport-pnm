@@ -35,9 +35,7 @@ EVENT_NAMES = (
 FORBIDDEN = {
     "heat_transfer": "solve_heat_transfer", "vapor_diffusion": "solve_vapor_diffusion",
     "reduced_nucleation": "detect_reduced_nucleation",
-    "interfacial_phase_change": "apply_interfacial_phase_change",
     "operating_point_generation": "run_operating_point_generation",
-    "global_pseudotime": "run_global_pseudotime",
 }
 
 

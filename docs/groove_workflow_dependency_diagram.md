@@ -62,10 +62,10 @@ flowchart TD
 ## Call Chain
 
 - Notebook front-end:
-  [structured_groove_workflow.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/structured_groove_workflow.ipynb)
+  [structured_groove_workflow.ipynb](../structured_groove_workflow.ipynb)
 - Bridge layer:
-  [openpnm_project/groove_bridge.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/groove_bridge.py)
+  [openpnm_project/groove_bridge.py](../openpnm_project/groove_bridge.py)
 - Groove engine:
-  [bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py)
+  [bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py)
 - Input config:
-  [configs/groove_analysis_config.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/groove_analysis_config.json)
+  [configs/groove_analysis_config.json](../configs/groove_analysis_config.json)

@@ -21,13 +21,15 @@ M. Aghighi and J. T. Gostick, “Pore network modeling of phase change in PEM fu
 | Route | Configuration | Purpose |
 | --- | --- | --- |
 | `reduced_aghighi_2017` | `configs/reduced_aghighi_2017_main_config.json` | Default global GDL run. Inherits the explicit reduced reference profile and writes to a separate output directory. |
-| `advanced_persistent_legacy` | `configs/main_simulation_config.json` | Explicit historical compatibility and comparison route |
-| legacy IP diagnostic/fallback | Explicit configuration only | Diagnostic or compatibility use; not the reduced reference route |
 
-Run the reduced global GDL model from the repository root:
+The former advanced and legacy IP production routes are retired and their
+route names are rejected. The separate `run_groove_openpnm_case.py` benchmark
+retains native OpenPNM invasion-percolation and StokesFlow comparisons.
+
+Activate the project scientific Python environment and run the reduced global GDL model from the repository root:
 
 ```powershell
-& 'D:\OpenPNM\.venv\Scripts\python.exe' -B run_main_openpnm_case.py
+python -B run_main_openpnm_case.py
 ```
 
 The default manual case uses the existing 30 × 30 × 8 grid and writes to
@@ -41,7 +43,7 @@ development profile keeps its historical output directory. The bounded legacy
 development profile is available for comparison:
 
 ```powershell
-& 'D:\OpenPNM\.venv\Scripts\python.exe' -B run_main_openpnm_case.py --config configs/main_simulation_development_config.json
+python -B run_main_openpnm_case.py --config configs/main_simulation_development_config.json
 ```
 
 ## Modelling philosophy

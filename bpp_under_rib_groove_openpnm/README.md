@@ -30,7 +30,7 @@ Use the OpenPNM Jupyter environment registered on this machine as `pnm_env`.
 
 Interpreter path:
 
-`C:\Users\s.erdogan\AppData\Local\miniconda3\envs\pnm_env\python.exe`
+`<project scientific environment>\Scripts\python.exe`
 
 If the notebook opens with a different kernel, switch it manually to `pnm_env`
 before running the cells.

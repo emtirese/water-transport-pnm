@@ -15,7 +15,7 @@ from openpnm_project.steps.heat_transfer import _thermal_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 REDUCED_CONFIG = ROOT / "configs" / "reduced_aghighi_2017_development_config.json"
-ADVANCED_CONFIG = ROOT / "configs" / "main_simulation_config.json"
+BASE_CONFIG = ROOT / "configs" / "main_simulation_config.json"
 
 
 class TestReducedThermalBoundary(unittest.TestCase):
@@ -74,9 +74,13 @@ class TestReducedThermalBoundary(unittest.TestCase):
         self.assertFalse(altered["heat_bundle"]["gdl_bpp_contact_resistance_active"])
 
     def test_engineering_mode_still_resolves_and_uses_both_parameters(self):
-        config = load_main_config(ADVANCED_CONFIG)
+        config = load_main_config(BASE_CONFIG)
+        # Exercise the independent engineering boundary helper without
+        # selecting a retired production liquid route.
+        config["liquid_model"]["active_mode"] = "thermal_diagnostic"
         config["thermal"].update(
             {
+                "boundary_model": "robin_channel_contact_rib",
                 "channel_heat_transfer_coefficient": 123.0,
                 "contact_resistance_m2K_per_W": 2.5e-4,
             }

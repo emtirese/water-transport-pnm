@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import Colormap, Normalize, ListedColormap, BoundaryNorm
 from matplotlib.patches import Patch
 
-from .main_figures import (
+from .shared_field_style import (
     SEQUENTIAL_BLUE_RED, DIVERGING_BLUE_WHITE_RED,
     _relative_humidity_colorbar_mappable, _relative_humidity_colorbar_ticks,
 )

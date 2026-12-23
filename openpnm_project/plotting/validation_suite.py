@@ -1478,25 +1478,12 @@ def _load_case_rows_for_models(models: list[str]) -> list[dict[str, Any]]:
 
 
 def _ensure_internal_validation_core(base_config_path: Path, include_supplementary: bool, diagnostics: bool) -> Path:
-    _cleanup_recursive_tmp_outputs()
     target = MODEL_COMPARISON_ROOT
     if (target / "three_case_B2_model_comparison_summary.json").exists():
         return target
-    if LEGACY_INTERNAL_ROOT.exists():
-        if target.exists():
-            shutil.rmtree(target)
-        _copy_tree_contents(LEGACY_INTERNAL_ROOT, target)
-        write_existing_three_case_B2_model_comparison_summary(
-            output_dir="outputs/comparison_panels/model_implementation_comparison/internal_B2_three_case"
-        )
-    else:
-        run_three_case_B2_phase_change_model_comparison_from_base_config(
-            base_config_path,
-            output_dir="outputs/comparison_panels/model_implementation_comparison/internal_B2_three_case",
-            placement_models=["custom_condensation_weighted", "condensation_nucleated_ip", "openpnm_ip_cl_injection_reference"],
-            cleanup_tmp_outputs=True,
-        )
-    return target
+    raise RuntimeError(
+        "Historical B2 comparison evidence is unavailable; regeneration was retired with the advanced solver."
+    )
 
 
 def _write_validation_manifest(
@@ -2467,5 +2454,7 @@ def run_model_comparison_by_name(
 ) -> Path:
     if model_comparison_name != "internal_B2_three_case":
         raise ValueError(f"Unsupported model comparison: {model_comparison_name}")
-    cfg = _load_validation_config("validation_internal_B2_three_case_operating_points")
-    return _create_internal_validation(Path(base_config_path), cfg, core_enabled, include_supplementary, diagnostics)
+    raise RuntimeError(
+        "The historical B2 model comparison generator was retired with the advanced solver; "
+        "use saved-result readers for existing evidence."
+    )

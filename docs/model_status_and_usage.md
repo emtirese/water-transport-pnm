@@ -5,17 +5,17 @@ This document records the current implementation state of `water_transport_pnm` 
 ## Workflow structure
 
 Main user-facing entry points:
-- [run_main_openpnm_case.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/run_main_openpnm_case.py)
-- [structured_openpnm_workflow.ipynb](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/structured_openpnm_workflow.ipynb)
-- [configs/main_simulation_config.json](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/configs/main_simulation_config.json)
+- [run_main_openpnm_case.py](../run_main_openpnm_case.py)
+- [structured_openpnm_workflow.ipynb](../structured_openpnm_workflow.ipynb)
+- [configs/main_simulation_config.json](../configs/main_simulation_config.json)
 
 Shared pipeline modules:
-- [openpnm_project/pipeline.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/pipeline.py)
-- [openpnm_project/config.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/config.py)
-- [openpnm_project/analysis.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/analysis.py)
-- [openpnm_project/visualization.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/visualization.py)
-- [openpnm_project/plotting/main_figures.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/plotting/main_figures.py)
-- [openpnm_project/plotting/sweep_comparison.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/plotting/sweep_comparison.py)
+- [openpnm_project/pipeline.py](../openpnm_project/pipeline.py)
+- [openpnm_project/config.py](../openpnm_project/config.py)
+- [openpnm_project/analysis.py](../openpnm_project/analysis.py)
+- [openpnm_project/visualization.py](../openpnm_project/visualization.py)
+- [openpnm_project/plotting/main_figures.py](../openpnm_project/plotting/main_figures.py)
+- [openpnm_project/plotting/sweep_comparison.py](../openpnm_project/plotting/sweep_comparison.py)
 
 Important step modules:
 - `operating_point_inputs.py`
@@ -53,7 +53,7 @@ Current per-case sequence:
 
 ## Operating-point input modes
 
-Implemented in [openpnm_project/steps/operating_point_inputs.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/steps/operating_point_inputs.py).
+Implemented in [openpnm_project/steps/operating_point_inputs.py](../openpnm_project/steps/operating_point_inputs.py).
 
 Supported input modes:
 - `manual`
@@ -67,7 +67,7 @@ Important sweep behavior:
 
 ## Boundary-condition formulas
 
-Implemented in [openpnm_project/steps/operating_point_boundary_conditions.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/steps/operating_point_boundary_conditions.py).
+Implemented in [openpnm_project/steps/operating_point_boundary_conditions.py](../openpnm_project/steps/operating_point_boundary_conditions.py).
 
 Water generation:
 ```python
@@ -97,7 +97,7 @@ c_h2o_sat_mol_per_m3 = water_saturation_pressure_pa(temperature_k) / (GAS_CONSTA
 
 ## Liquid-generation model status
 
-Current generated liquid amount is based on a mass balance in [openpnm_project/steps/operating_point_generation.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/steps/operating_point_generation.py).
+Current generated liquid amount is based on a mass balance in [openpnm_project/steps/operating_point_generation.py](../openpnm_project/steps/operating_point_generation.py).
 
 Current logic:
 ```python
@@ -140,7 +140,7 @@ These parts are still first-order approximations:
 
 ## Model choices and optional layers
 
-Runtime model switches are configured in `model_choices` and validated in [openpnm_project/config.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/config.py).
+Runtime model switches are configured in `model_choices` and validated in [openpnm_project/config.py](../openpnm_project/config.py).
 
 Current default modes correspond to the currently implemented workflow:
 - oxygen diffusion: `fickian`
@@ -153,7 +153,7 @@ Current default modes correspond to the currently implemented workflow:
 - electrochemistry: `external_operating_point`
 - XRM comparison: `disabled`
 
-Optional XRM comparison is implemented in [openpnm_project/steps/xrm_comparison.py](D:/Datenverarbeitung/_Python_General/Interface/water_transport_pnm/openpnm_project/steps/xrm_comparison.py) and currently supports:
+Optional XRM comparison is implemented in [openpnm_project/steps/xrm_comparison.py](../openpnm_project/steps/xrm_comparison.py) and currently supports:
 - `npy`
 - `csv_profile`
 

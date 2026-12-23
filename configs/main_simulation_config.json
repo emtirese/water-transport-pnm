@@ -85,13 +85,21 @@
     "weibull_kappa": 3.0,
     "weibull_b_min_m": 5e-06,
     "weibull_chi_max": 0.95,
-    "spatial_correlation_distance": [0, 0, 0],
+    "spatial_correlation_distance": [
+      0,
+      0,
+      0
+    ],
     "mu_log_m": 2e-05,
     "sigma_log": 0.35,
     "min_diameter_m": 2e-06,
     "max_diameter_fraction_of_min_spacing": 0.9,
     "throat_diameter_factor": 1.0,
-    "throat_diameter_factors_by_axis": [1.0, 1.0, 0.9],
+    "throat_diameter_factors_by_axis": [
+      1.0,
+      1.0,
+      0.9
+    ],
     "microstructure_note": "Weibull and directional throat data are the Toray-090 approximation from Gostick et al. (2007); 2017 excludes spatial pore-size correlations, hence beta=[0,0,0]."
   },
   "fluid": {
@@ -101,15 +109,16 @@
     "oxygen_mole_fraction_dry_air": 0.21
   },
   "thermal": {
-    "boundary_model": "robin_channel_contact_rib",
+    "boundary_model": "paper_rib_dirichlet",
     "effective_thermal_conductivity_in_plane_w_per_m_k": 10.0,
     "effective_thermal_conductivity_through_plane_w_per_m_k": 0.8,
     "channel_gas_temperature_k": 350.15,
     "rib_plate_temperature_k": 350.15,
     "channel_heat_transfer_coefficient_w_per_m2_k": 80.0,
     "rib_contact_resistance_m2_k_per_w": 0.0001,
-    "parameter_status": "predictive_channel_rib_default; transfer coefficients require case-specific calibration against channel flow and BPP/cooling data",
-    "boundary_note": "Target-model default: finite Robin heat transfer at the upper channel and finite GDL/BPP thermal contact under the rib. The prescribed upper-rib temperature is retained only as a paper-verification option."
+    "parameter_status": "reduced paper rib Dirichlet selection; retained engineering transfer coefficients require case-specific calibration when used independently",
+    "boundary_note": "The reduced-model default prescribes the upper-rib temperature and uses a no-flux channel thermal boundary. The former advanced-model default used Robin channel transfer and finite GDL/BPP rib contact resistance.",
+    "rib_temperature_K": 350.15
   },
   "vapor_boundary": {
     "channel_model": "robin",
@@ -210,7 +219,7 @@
     "note": "The default structured main workflow now maps CL/GDL-side water generation from operating conditions to a connected invasion state. The simpler bottom_invasion base case is still available in the separate base test notebook."
   },
   "phase_state": {
-    "enabled": true,
+    "enabled": false,
     "nucleation_rh_excess": 0.02,
     "max_seed_count": 32,
     "minimum_seed_count": 0,
@@ -219,50 +228,21 @@
     "status": "Step 5a test model only: RH-eligible initial nuclei and interfaces; no Eq. (17) flux or latent heat."
   },
   "interfacial_phase_change": {
-    "enabled": true,
+    "enabled": false,
     "pseudo_time_s": 1.0,
     "water_density_kg_per_m3": 997.0,
     "latent_heat_vaporization_j_per_mol": 40620.0,
     "status": "Step 5: Eq. (17) evaluated only on actual gas-liquid interface throats; one explicit update, not yet a Step-7 converged pseudo-time loop."
   },
   "reversible_clusters": {
-    "enabled": true,
-    "receding_contact_angle_deg": 95.0,
-    "receding_contact_angle_status": "Provisional hysteresis parameter for Step 7.2; calibrate against drainage/imbibition or XRM data for the selected GDL.",
-    "status": "B6, B7.0, B7.1 and B7.2 are implemented. Step B7.2 removes only gas-accessible outer cluster elements using the receding Washburn threshold. B7.4 supplies the pseudo-time event schedule; B7.3 provides an optional prescribed channel-boundary liquid outlet after a verified CL-to-channel path."
+    "enabled": false
   },
   "global_pseudotime": {
-    "enabled": true,
-    "max_events": 128,
-    "max_time_s": 100000.0,
-    "minimum_cluster_rate_mol_per_s": 1e-24,
-    "convergence_check_enabled": true,
-    "minimum_consecutive_converged_iterations": 2,
-    "temperature_absolute_tolerance_k": 0.001,
-    "relative_humidity_tolerance": 0.0001,
-    "liquid_saturation_tolerance": 0.0001,
-    "phase_change_mass_balance_relative_tolerance": 1e-08,
-    "fixed_topology_max_iterations": 40,
-    "fixed_topology_vapor_concentration_relative_tolerance": 0.0001,
-    "fixed_topology_temperature_absolute_tolerance_k": 0.001,
-    "fixed_topology_phase_change_rate_relative_tolerance": 0.0001,
-    "fixed_topology_vapor_concentration_relaxation": 1.0,
-    "fixed_topology_temperature_relaxation": 1.0,
-    "fixed_topology_phase_change_rate_relaxation": 1.0,
-    "cluster_rate_tolerance_mol_per_s": 1e-24,
-    "retraction_mode": "quasi_static_receding_ip",
-    "receding_contact_angle_deg": 95.0,
-    "breakthrough_termination_mode": "paper_stop",
-    "liquid_outlet": {
-      "enabled": false,
-      "prescribed_rate_m3_per_s": 0.0,
-      "status": "B7.3 optional boundary-flux closure. Activate only with a measured or calibrated liquid-water outlet rate; it removes water solely from channel-facing pores of a verified CL-to-channel cluster."
-    },
-    "status": "Physical-run B7.4: Eq. (19) pseudo-time coupling continues until convergence, verified through-plane breakthrough (paper_stop), max_time_s, or the large safety limit max_events=128. The default paper_stop records breakthrough; continuation with B7.3 requires an externally prescribed, calibrated outlet flux."
+    "enabled": false
   },
   "liquid_model": {
-    "active_mode": "advanced_persistent_legacy",
-    "status": "Authoritative model route. advanced_persistent_legacy retains the existing B7.4/B7.5 persistent custom implementation. reduced_aghighi_2017 is a separate reduced GDL-condensation route; legacy IP remains explicit diagnostic/fallback only."
+    "active_mode": "reduced_aghighi_2017",
+    "status": "Canonical reduced Aghighi-Gostick route; independent native IP benchmarks are separate."
   },
   "liquid_distribution": {
     "capillary_pressure_model": "washburn",
@@ -393,5 +373,10 @@
   "output": {
     "directory": "outputs/structured_main",
     "plot_dpi": 180
+  },
+  "reduced_vapor_transport": {
+    "formulation": "stagnant_film_log_xb",
+    "channel_boundary_mode": "paper_dirichlet",
+    "conductance_model": "paper_eq2_eq3"
   }
 }

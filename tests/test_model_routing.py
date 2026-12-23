@@ -11,16 +11,16 @@ from openpnm_project.pipeline import run_main_case_stepwise
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ADVANCED_CONFIG = ROOT / "configs" / "main_simulation_config.json"
+BASE_CONFIG = ROOT / "configs" / "main_simulation_config.json"
 REDUCED_CONFIG = ROOT / "configs" / "reduced_aghighi_2017_development_config.json"
 
 
 class TestModelRouting(unittest.TestCase):
-    def test_both_routes_are_independently_selectable(self):
-        advanced = json.loads(ADVANCED_CONFIG.read_text(encoding="utf-8"))
+    def test_base_and_reference_select_reduced_route(self):
+        base = json.loads(BASE_CONFIG.read_text(encoding="utf-8"))
         reduced = load_main_config(REDUCED_CONFIG)
 
-        self.assertEqual(resolve_active_liquid_model(advanced)["active_mode"], "advanced_persistent_legacy")
+        self.assertEqual(resolve_active_liquid_model(base)["active_mode"], "reduced_aghighi_2017")
         self.assertEqual(resolve_active_liquid_model(reduced)["active_mode"], "reduced_aghighi_2017")
 
     def test_reduced_route_disables_advanced_features_and_dispatches_to_placeholder(self):

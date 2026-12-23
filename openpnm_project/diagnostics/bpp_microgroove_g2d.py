@@ -68,8 +68,8 @@ def dry_only(counts,trace=None):
         for cls in (op.algorithms.InvasionPercolation,op.algorithms.StokesFlow,op.algorithms.Drainage):
             key=cls.__name__+".run";counts[key]=0;stack.enter_context(patch.object(cls,"run",reject(key)))
         for module,attribute in (("reduced_nucleation","detect_reduced_nucleation"),("reduced_nucleation","finalize_reduced_nucleation"),
-                ("reduced_nucleation","_compute_eq16_nucleation_rates"),("interfacial_phase_change","apply_interfacial_phase_change"),
-                ("reduced_latent_heat","reduced_latent_heat_source"),("global_pseudotime","run_global_pseudotime")):
+                ("reduced_nucleation","_compute_eq16_nucleation_rates"),
+                ("reduced_latent_heat","reduced_latent_heat_source")):
             target=importlib.import_module("openpnm_project.steps."+module)
             if hasattr(target,attribute):
                 key=module+"."+attribute;counts[key]=0;stack.enter_context(patch.object(target,attribute,reject(key)))

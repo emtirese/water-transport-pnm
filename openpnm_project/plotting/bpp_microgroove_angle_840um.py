@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 from mpl_toolkits.mplot3d.art3d import Line3DCollection, Poly3DCollection
 from .bpp_microgroove_g2d_realization_robustness import read
-from .main_figures import _relative_humidity_colorbar_mappable, _add_physical_pore_circles
+from .shared_field_style import _relative_humidity_colorbar_mappable, _add_physical_pore_circles
 
 
 def plot(folder):

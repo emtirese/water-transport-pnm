@@ -12,7 +12,7 @@ from matplotlib.colors import Normalize
 from matplotlib.patches import Rectangle
 import numpy as np
 
-from .main_figures import (
+from .shared_field_style import (
     RH_SUPERSATURATED_COLOR, SEQUENTIAL_BLUE_RED,
     _add_physical_pore_circles, _relative_humidity_colorbar_mappable,
 )

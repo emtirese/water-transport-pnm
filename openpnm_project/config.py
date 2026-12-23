@@ -215,12 +215,7 @@ def resolve_liquid_distribution_settings(config: dict[str, Any]) -> dict[str, An
     return resolved
 
 
-LIQUID_MODEL_MODES = {
-    "reduced_aghighi_2017",
-    "advanced_persistent_legacy",
-    "legacy_ip_diagnostic",
-    "legacy_ip_fallback",
-}
+LIQUID_MODEL_MODES = {"reduced_aghighi_2017"}
 
 
 def resolve_model_route(config: dict[str, Any]) -> dict[str, str]:
@@ -231,26 +226,15 @@ def resolve_model_route(config: dict[str, Any]) -> dict[str, str]:
     if not isinstance(raw, dict):
         raise ValueError("liquid_model must be a mapping with required key 'active_mode'")
     mode = str(raw.get("active_mode", "")).strip().lower()
+    if mode in {"advanced_persistent_legacy", "legacy_ip_diagnostic", "legacy_ip_fallback"}:
+        raise ValueError(f"liquid_model.active_mode={mode!r} has been retired; use the reduced route or independent native IP benchmarks")
     if mode not in LIQUID_MODEL_MODES:
-        raise ValueError(
-            "liquid_model.active_mode must be 'reduced_aghighi_2017', 'advanced_persistent_legacy', "
-            "'legacy_ip_diagnostic', or 'legacy_ip_fallback'"
-        )
+        raise ValueError("liquid_model.active_mode must be 'reduced_aghighi_2017'")
     legacy_settings = config.get("liquid_distribution", {})
     if not isinstance(legacy_settings, dict):
         raise ValueError("liquid_distribution must be a mapping when provided")
-    has_legacy_placement = "placement_model" in legacy_settings
-    if mode in {"reduced_aghighi_2017", "advanced_persistent_legacy"} and has_legacy_placement:
-        raise ValueError(
-            "liquid_distribution.placement_model is a legacy-IP selector and conflicts with "
-            "the reduced or advanced persistent route. Remove it, or explicitly select "
-            "legacy_ip_diagnostic/legacy_ip_fallback."
-        )
-    if mode in {"legacy_ip_diagnostic", "legacy_ip_fallback"} and not has_legacy_placement:
-        raise ValueError(
-            f"liquid_model.active_mode={mode!r} requires liquid_distribution.placement_model "
-            "to explicitly select the legacy IP implementation."
-        )
+    if "placement_model" in legacy_settings:
+        raise ValueError("liquid_distribution.placement_model is retired for the reduced route")
     raw_liquid_choice = dict(config.get("model_choices", {}).get("liquid_distribution", {}))
     if raw_liquid_choice.get("mode") not in {None, "managed_by_liquid_model"}:
         raise ValueError(
@@ -258,8 +242,6 @@ def resolve_model_route(config: dict[str, Any]) -> dict[str, str]:
             "use 'managed_by_liquid_model' and liquid_model.active_mode."
         )
     pseudotime_enabled = bool(config.get("global_pseudotime", {}).get("enabled", False))
-    if mode in {"advanced_persistent_legacy", "legacy_ip_diagnostic"} and not pseudotime_enabled:
-        raise ValueError(f"liquid_model.active_mode={mode!r} requires global_pseudotime.enabled = true")
     if mode == "reduced_aghighi_2017":
         reduced_vapor = config.get("reduced_vapor_transport", {})
         if not isinstance(reduced_vapor, dict):
@@ -293,8 +275,6 @@ def resolve_model_route(config: dict[str, Any]) -> dict[str, str]:
                 "reduced_aghighi_2017 does not use the advanced rib contact-resistance boundary; "
                 "select thermal.boundary_model='paper_rib_dirichlet'."
             )
-    if mode == "legacy_ip_fallback" and pseudotime_enabled:
-        raise ValueError("legacy_ip_fallback requires global_pseudotime.enabled = false")
     return {"active_mode": mode}
 
 

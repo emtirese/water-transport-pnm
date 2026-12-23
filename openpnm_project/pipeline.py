@@ -33,7 +33,6 @@ from .reporting import augment_summary_with_reporting, build_case_parameter_audi
 from .steps.case_setup import setup_case
 from .steps.diffusion import run_diffusion
 from .steps.heat_transfer import solve_heat_transfer
-from .steps.liquid_distribution import run_liquid_distribution
 from .steps.network_creation import create_network
 from .steps.numerical_setup import numerical_setup
 from .steps.operating_point_boundary_conditions import derive_boundary_conditions
@@ -46,13 +45,9 @@ from .steps.relative_humidity import compute_relative_humidity
 from .steps.reduced_nucleation import detect_reduced_nucleation, finalize_reduced_nucleation
 from .steps.reduced_liquid_state import initialize_reduced_liquid_state, export_reduced_liquid_state
 from .steps.reduced_latent_heat import reduced_latent_heat_source
-from .steps.phase_state import initialize_phase_state
-from .steps.interfacial_phase_change import apply_interfacial_phase_change
-from .steps.reversible_clusters import update_reversible_clusters
-from .steps.global_pseudotime import run_global_pseudotime
+from .steps.phase_state_initialization import initialize_phase_state
 from .steps.vapor_diffusion import solve_vapor_diffusion
 from .steps.xrm_comparison import compare_simulation_to_xrm, compute_simulation_liquid_metrics, load_xrm_data, write_xrm_outputs
-from .visualization import save_diffusion_view, save_geometry_views, save_invasion_progress_gif, save_invasion_view
 
 
 def _deep_update(base: dict[str, Any], updates: dict[str, Any]) -> dict[str, Any]:
@@ -62,6 +57,8 @@ def _deep_update(base: dict[str, Any], updates: dict[str, Any]) -> dict[str, Any
         else:
             base[key] = deepcopy(value)
     return base
+
+
 
 
 def _plotting_config(config: dict[str, Any]) -> dict[str, bool]:
@@ -498,79 +495,6 @@ def _dry_diffusion_placeholder(case_bundle: dict[str, Any]) -> dict[str, Any]:
         "effective_diffusivity_m2_per_s": None,
         "skipped": True,
         "description": "Oxygen diffusion skipped because the model choice disabled it.",
-    }
-
-
-def _persistent_water_map_bundle(
-    case_bundle: dict[str, Any],
-    boundary_conditions: dict[str, Any],
-    pseudotime_bundle: dict[str, Any],
-) -> dict[str, Any]:
-    """Expose the Step-7.4 state as the sole active liquid map for Step 7.5.
-
-    This deliberately bypasses ``run_liquid_distribution`` and its legacy
-    global-IP proxy.  Binary occupancies are supplied only where an existing
-    transport API requires them; all saturation metrics retain the conserved
-    partial pore/throat liquid volumes from the persistent state.
-    """
-    state = pseudotime_bundle["persistent_cluster_state"]
-    network = case_bundle["network"]
-    pore_volume = np.asarray(network["pore.volume"], dtype=float)
-    throat_volume = np.asarray(network["throat.volume"], dtype=float)
-    pore_liquid = np.asarray(state["pore_liquid_volume_m3"], dtype=float)
-    throat_liquid = np.asarray(state["throat_liquid_volume_m3"], dtype=float)
-    tolerance = NUMERICAL_TOLERANCES.liquid_volume_activity_m3
-    pore_mask = pore_liquid > tolerance
-    throat_mask = throat_liquid > tolerance
-    total_liquid = float(np.sum(pore_liquid) + np.sum(throat_liquid))
-    total_void = float(np.sum(pore_volume) + np.sum(throat_volume))
-    phase_state = {
-        **dict(pseudotime_bundle["phase_state"]),
-        "pore_liquid_volume_m3": pore_liquid,
-        "throat_liquid_volume_m3": throat_liquid,
-        "pore_liquid_saturation": pore_liquid / np.maximum(pore_volume, NUMERICAL_TOLERANCES.positive_denominator),
-        "throat_liquid_saturation": throat_liquid / np.maximum(throat_volume, NUMERICAL_TOLERANCES.positive_denominator),
-        "pore_liquid_mask": pore_mask,
-        "throat_liquid_mask": throat_mask,
-        "pore_cluster_id": np.asarray(state["pore_cluster_id"], dtype=int),
-        "throat_cluster_id": np.asarray(state["throat_cluster_id"], dtype=int),
-        "water_map_source": "persistent_global_pseudotime",
-    }
-    return {
-        **case_bundle,
-        "sample_pressure_pa": 0.0,
-        "boundary_conditions": boundary_conditions,
-        "selected_pore_occupancy": pore_mask.astype(np.uint8),
-        "selected_throat_occupancy": throat_mask.astype(np.uint8),
-        "persistent_pore_liquid_volume_m3": pore_liquid,
-        "persistent_throat_liquid_volume_m3": throat_liquid,
-        "persistent_pore_liquid_saturation": phase_state["pore_liquid_saturation"],
-        "persistent_throat_liquid_saturation": phase_state["throat_liquid_saturation"],
-        "phase_state": phase_state,
-        "operating_point_generation": {
-            "liquid_placement_model": "persistent_global_pseudotime",
-            "selected_pore_liquid_volume_m3": float(np.sum(pore_liquid)),
-            "selected_throat_liquid_volume_m3": float(np.sum(throat_liquid)),
-            "selected_total_liquid_volume_m3": total_liquid,
-            "selected_total_liquid_volume_without_throats_m3": float(np.sum(pore_liquid)),
-            "mean_liquid_saturation": float(total_liquid / max(total_void, NUMERICAL_TOLERANCES.positive_denominator)),
-            "target_liquid_volume_m3": total_liquid,
-            "target_liquid_volume_source": "persistent_global_pseudotime",
-            "volume_definition_used": "persistent_pore_plus_throat_liquid_volume",
-            "saturation_volume_denominator_m3": total_void,
-            "throat_volume_counted_in_saturation": True,
-            "throat_volume_counted_in_target": True,
-            "selected_pore_count": int(np.count_nonzero(pore_mask)),
-            "selected_throat_count": int(np.count_nonzero(throat_mask)),
-            "selected_invaded_liquid_volume_m3": total_liquid,
-            "available_invaded_liquid_volume_m3": total_liquid,
-            "liquid_volume_balance_error_m3": float(state["invariants"]["global_volume_residual_m3"]),
-            "water_map_source": "persistent_global_pseudotime",
-            "legacy_ip_proxy_active": False,
-        },
-        "water_map_source": "persistent_global_pseudotime",
-        "legacy_ip_proxy_active": False,
-        "description": "Step 7.5 active water map from the conservative Step-7.4 persistent cluster state; legacy global IP is diagnostic-only.",
     }
 
 
@@ -1029,138 +953,37 @@ def run_main_case_stepwise(
             description="Step 5a phase-state construction skipped because RH is unavailable.",
         )
 
-    if rh_choice["enabled"] and bool(phase_state_bundle.get("enabled", False)):
-        initial_interfacial_phase_change_bundle = apply_interfacial_phase_change(
-            config, case_bundle, relative_humidity_bundle, phase_state_bundle
-        )
-        phase_state_bundle = {
-            **phase_state_bundle,
-            "pore_cluster_inventory_volume_m3_after_explicit_step": initial_interfacial_phase_change_bundle[
-                "pore_cluster_inventory_volume_m3_after_explicit_step"
-            ],
-        }
-        if bool(config.get("reversible_clusters", {}).get("enabled", True)):
-            reversible_cluster_bundle = update_reversible_clusters(
-                case_bundle, phase_state_bundle, initial_interfacial_phase_change_bundle
-            )
-            phase_state_bundle = {**phase_state_bundle, **reversible_cluster_bundle}
-        else:
-            reversible_cluster_bundle = _step_status(
-                "reversible_clusters",
-                False,
-                "disabled",
-                description="B6 reversible-cluster update disabled by configuration.",
-            )
-        # One explicit Step-5 energy update. The repeated vapor/T/RH/phase loop is Step 7.
-        heat_bundle = solve_heat_transfer(
-            config,
-            case_bundle,
-            bc,
-            pore_heat_source_w=initial_interfacial_phase_change_bundle["pore_latent_heat_rate_w"],
-        )
-        relative_humidity_bundle = compute_relative_humidity(config, case_bundle, bc, vapor_bundle, heat_bundle)
-        if liquid_model["active_mode"] in {"advanced_persistent_legacy", "legacy_ip_diagnostic"}:
-            pseudotime_bundle = run_global_pseudotime(
-                config,
-                case_bundle,
-                bc,
-                reversible_cluster_bundle["persistent_cluster_state"],
-            )
-        else:
-            pseudotime_bundle = _step_status(
-                "global_pseudotime",
-                False,
-                "disabled_for_legacy_ip_fallback",
-                description="B7.4 bypassed because liquid_model.active_mode explicitly selected legacy IP fallback.",
-            )
-        if bool(pseudotime_bundle.get("enabled", False)):
-            phase_state_bundle = {**phase_state_bundle, **pseudotime_bundle["phase_state"]}
-            phase_state_bundle["persistent_cluster_state"] = pseudotime_bundle["persistent_cluster_state"]
-            heat_bundle = pseudotime_bundle["heat_transfer"]
-            vapor_bundle = pseudotime_bundle["vapor_diffusion"]
-            relative_humidity_bundle = pseudotime_bundle["relative_humidity"]
-            final_interfacial_phase_change_bundle = pseudotime_bundle["interfacial_phase_change"]
-        else:
-            final_interfacial_phase_change_bundle = initial_interfacial_phase_change_bundle
-    else:
-        initial_interfacial_phase_change_bundle = _step_status(
-            "interfacial_phase_change",
-            False,
-            "requires_phase_state",
-            description="Step-5 interfacial flux skipped because a phase state is unavailable.",
-        )
-        reversible_cluster_bundle = _step_status(
-            "reversible_clusters",
-            False,
-            "requires_phase_state",
-            description="B6 reversible-cluster update skipped because a phase state is unavailable.",
-        )
-        pseudotime_bundle = _step_status(
-            "global_pseudotime",
-            False,
-            "requires_phase_state",
-            description="Step 7.4 global pseudo-time coupling skipped because no persistent cluster state is available.",
-        )
-        final_interfacial_phase_change_bundle = initial_interfacial_phase_change_bundle
+    initial_interfacial_phase_change_bundle = _step_status(
+        "interfacial_phase_change",
+        False,
+        "requires_phase_state",
+        description="Step-5 interfacial flux skipped because a phase state is unavailable.",
+    )
+    reversible_cluster_bundle = _step_status(
+        "reversible_clusters",
+        False,
+        "requires_phase_state",
+        description="B6 reversible-cluster update skipped because a phase state is unavailable.",
+    )
+    pseudotime_bundle = _step_status(
+        "global_pseudotime",
+        False,
+        "requires_phase_state",
+        description="Step 7.4 global pseudo-time coupling skipped because no persistent cluster state is available.",
+    )
+    final_interfacial_phase_change_bundle = initial_interfacial_phase_change_bundle
 
     # The canonical bundle below is the final state used by reporting,
     # diagnostics, and final-state construction.  The initial Step-5 result is
     # retained separately for auditability and is never overwritten.
     interfacial_phase_change_bundle = final_interfacial_phase_change_bundle
 
-    liquid_choice = model_choices["liquid_distribution"]
-    if liquid_model["active_mode"] == "reduced_aghighi_2017":
-        liquid_bundle = _reduced_aghighi_2017_placeholder_water_map_bundle(
-            case_bundle, bc, phase_state_bundle
-        )
-    elif liquid_model["active_mode"] in {"advanced_persistent_legacy", "legacy_ip_diagnostic"} and bool(
-        pseudotime_bundle.get("enabled", False)
-    ):
-        liquid_bundle = _persistent_water_map_bundle(case_bundle, bc, pseudotime_bundle)
-        if liquid_model["active_mode"] == "legacy_ip_diagnostic":
-            legacy_bundle = run_liquid_distribution(config, case_bundle, bc, phase_state_bundle)
-            liquid_bundle["legacy_ip_diagnostic"] = {
-                "water_map_source": legacy_bundle.get("water_map_source", "legacy_ip_proxy"),
-                "placement_model": legacy_bundle.get("operating_point_generation", {}).get("liquid_placement_model"),
-                "selected_total_liquid_volume_m3": legacy_bundle.get("operating_point_generation", {}).get(
-                    "selected_total_liquid_volume_m3"
-                ),
-                "mean_liquid_saturation": legacy_bundle.get("operating_point_generation", {}).get(
-                    "mean_liquid_saturation"
-                ),
-            }
-    elif liquid_choice["enabled"]:
-        liquid_bundle = run_liquid_distribution(config, case_bundle, bc, phase_state_bundle)
-    else:
-        liquid_bundle = {
-            **case_bundle,
-            "sample_pressure_pa": 0.0,
-            "boundary_conditions": bc,
-            "heat_transfer": heat_bundle,
-            "vapor_diffusion": vapor_bundle,
-            "relative_humidity": relative_humidity_bundle,
-            "phase_state": phase_state_bundle,
-            "interfacial_phase_change": interfacial_phase_change_bundle,
-            "initial_interfacial_phase_change": initial_interfacial_phase_change_bundle,
-            "final_interfacial_phase_change": final_interfacial_phase_change_bundle,
-            "reversible_clusters": reversible_cluster_bundle,
-            "global_pseudotime": pseudotime_bundle,
-            "operating_point_generation": _inactive_operating_point_generation(bc),
-            "description": "Liquid-distribution step skipped by model choice.",
-            **_step_status(
-                "liquid_distribution",
-                False,
-                str(liquid_choice["mode"]),
-                description="Liquid-distribution step skipped by model choice.",
-            ),
-        }
+    liquid_bundle = _reduced_aghighi_2017_placeholder_water_map_bundle(
+        case_bundle, bc, phase_state_bundle
+    )
     bc = liquid_bundle.get("boundary_conditions", bc)
 
-    active_phase_state = (
-        dict(liquid_bundle["phase_state"])
-        if str(liquid_bundle.get("water_map_source", "")) == "persistent_global_pseudotime"
-        else phase_state_bundle
-    )
+    active_phase_state = phase_state_bundle
     liquid_bundle = {
         **liquid_bundle,
         "heat_transfer": heat_bundle,
@@ -1288,33 +1111,7 @@ def run_main_case_stepwise(
     restored_figures: dict[str, Path] = {}
     animation_figure = None
     if enable_case_plots:
-        reduced_step7 = str(liquid_model["active_mode"]) == "reduced_aghighi_2017"
-        if plot_cfg["fast_diagnostics_only"] or reduced_step7:
-            _cleanup_case_plot_outputs(output_dir)
-        else:
-            geometry_figures = save_geometry_views(
-                network_bundle,
-                output_dir,
-                save_xy=plot_cfg["save_debug_geometry_plots"],
-                save_yz=plot_cfg["save_core_single_case_plots"] and not reduced_step7,
-            )
-            if liquid_choice["enabled"] and not reduced_step7:
-                invasion_figure = save_invasion_view(
-                    liquid_bundle,
-                    output_dir,
-                    enabled=plot_cfg["save_core_single_case_plots"],
-                )
-                animation_figure = save_invasion_progress_gif(
-                    liquid_bundle,
-                    output_dir,
-                    enabled=plot_cfg["save_animation"],
-                )
-            if oxygen_diagnostic["enabled"]:
-                diffusion_figure = save_diffusion_view(
-                    diffusion_bundle,
-                    output_dir,
-                    enabled=plot_cfg["save_core_single_case_plots"],
-                )
+        _cleanup_case_plot_outputs(output_dir)
         restored_figures = generate_main_figures(
             config=config,
             network_bundle=network_bundle,

@@ -5,6 +5,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
+from uuid import uuid4
 
 from .config import load_groove_config
 
@@ -75,7 +76,11 @@ def run_groove_analysis(config_path: str | Path) -> dict[str, Any]:
         "transport_constraints": config["transport_constraints"],
         "output": {"directory": str(output_dir), "dpi": int(config["output"].get("dpi", 140))},
     }
-    bridge_path = project_root / "configs" / "_groove_bridge_runtime.json"
+    # Each invocation retains its own configuration alongside the results.
+    # A single shared file under configs could be overwritten by another run.
+    runtime_dir = output_dir / "_runtime"
+    runtime_dir.mkdir(parents=True, exist_ok=True)
+    bridge_path = runtime_dir / f"groove_bridge_{uuid4().hex}.json"
     bridge_path.write_text(json.dumps(bridge_config, indent=2), encoding="utf-8")
     bundle = groove_module.run_benchmark(bridge_path)
     return {

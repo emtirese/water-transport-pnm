@@ -2,12 +2,6 @@
   "extends": "main_simulation_config.json",
   "project": {
     "case_name": "main_reference_development",
-    "description": "Fast deterministic development and regression profile; not a physical-run termination setting."
-  },
-  "global_pseudotime": {
-    "max_events": 3,
-    "fixed_topology_max_iterations": 64,
-    "fixed_topology_phase_change_rate_relaxation": 0.2,
-    "status": "Development/test override: stop after at most three capillary events for fast regression checks. Do not use this profile for physical conclusions."
+    "description": "Reduced development profile; no legacy pseudo-time solver."
   }
 }

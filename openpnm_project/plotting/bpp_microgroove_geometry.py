@@ -33,7 +33,7 @@ def plot_microgroove_geometry_and_boundary_locations(bundle,output_dir):
     Render actual GDL diameters from the unchanged GDL-only snapshot, not the
     undefined equivalent diameters of the added rectangular cavity volumes.
     """
-    from .main_figures import _add_physical_pore_circles, _modeled_pore_diameters_um
+    from .shared_field_style import _add_physical_pore_circles, _modeled_pore_diameters_um
 
     folder=Path(output_dir);folder.mkdir(parents=True,exist_ok=True)
     data=bundle["microgrooves"]

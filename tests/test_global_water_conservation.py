@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from openpnm_project.constants import WATER_MOLAR_MASS_KG_PER_MOL
-from openpnm_project.steps.global_pseudotime import _water_balance_diagnostics
+from openpnm_project.steps.water_balance import _water_balance_diagnostics
 
 
 class TestGlobalWaterConservation(unittest.TestCase):

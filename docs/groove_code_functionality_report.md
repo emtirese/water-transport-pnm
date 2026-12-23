@@ -12,9 +12,9 @@ This report explains the current groove-analysis workflow implemented in the `wa
 
 The main files are:
 
-- [groove_bridge.py](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\openpnm_project\groove_bridge.py:39)
-- [groove_openpnm_case.py](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:327)
-- [groove_analysis_config.json](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\configs\groove_analysis_config.json)
+- [groove_bridge.py](../openpnm_project/groove_bridge.py#L39)
+- [groove_openpnm_case.py](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L327)
+- [groove_analysis_config.json](../configs/groove_analysis_config.json)
 
 ## 2. Model Scope And Interpretation
 The current groove workflow is a reduced screening model for the comparison of rib-surface microstructures. It is not yet a full representative PEMFC GDL two-phase model.
@@ -53,7 +53,7 @@ The execution flow is:
 11. `drainage_time_s` is computed from a reference liquid volume and the solved flow rate.
 12. The workflow writes summaries, plots, VTK exports, and optional GIFs.
 
-See [groove_bridge.py (line 39)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\openpnm_project\groove_bridge.py:39) and [groove_openpnm_case.py (line 4171)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:4171).
+See [groove_bridge.py (line 39)](../openpnm_project/groove_bridge.py#L39) and [groove_openpnm_case.py (line 4171)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L4171).
 
 ## 4. Base Network Geometry
 ### 4.1 Network Class
@@ -64,7 +64,7 @@ The pore network is created as a structured cubic OpenPNM network:
 - spacing: `[dx, dy, dz]`
 - connectivity: `6`
 
-See [groove_openpnm_case.py (line 327)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:327).
+See [groove_openpnm_case.py (line 327)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L327).
 
 ### 4.2 Axis Convention
 The code uses:
@@ -94,7 +94,7 @@ Then OpenPNM geometry models are regenerated using:
 
 - `op.models.collections.geometry.spheres_and_cylinders`
 
-See [groove_openpnm_case.py (line 439)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:439).
+See [groove_openpnm_case.py (line 439)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L439).
 
 ## 5. How Lateral Transport Is Enforced
 The present workflow deliberately restricts transport to a top-surface lateral transport problem. This is not only a consequence of the plots; it is enforced directly in the code.
@@ -106,7 +106,7 @@ Inlet pores are selected from `pn["pore.top"]` near the rib center.
 
 Outlet pores are selected from top channel-side pores.
 
-See [groove_openpnm_case.py (line 1361)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:1361) and [groove_openpnm_case.py (line 1405)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:1405).
+See [groove_openpnm_case.py (line 1361)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L1361) and [groove_openpnm_case.py (line 1405)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L1405).
 
 ### 5.2 Top-Surface Transport Zone
 The helper `_symmetric_transport_zone_mask(...)` defines a reduced active pore region that contains:
@@ -117,7 +117,7 @@ The helper `_symmetric_transport_zone_mask(...)` defines a reduced active pore r
 
 Physically, this means the model is restricted to an interfacial drainage layer rather than the full GDL thickness.
 
-See [groove_openpnm_case.py (line 580)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:580).
+See [groove_openpnm_case.py (line 580)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L580).
 
 ### 5.3 Active Throat Restriction
 The code does not allow all network throats to participate equally. Instead, active throats are defined by:
@@ -131,7 +131,7 @@ This means a throat is active only if:
 
 This is the key mechanism that forces transport to remain in the reduced top-layer groove/channel pathway system.
 
-See [groove_openpnm_case.py (line 1361)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:1361).
+See [groove_openpnm_case.py (line 1361)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L1361).
 
 ### 5.4 Penalty On Inactive Invasion
 Non-active throats are strongly suppressed in invasion percolation.
@@ -144,14 +144,14 @@ to inactive throats.
 
 Physically, this means the algorithm is forced away from non-permitted routes even if they exist geometrically in the base network.
 
-See [groove_openpnm_case.py (line 2154)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2154).
+See [groove_openpnm_case.py (line 2154)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2154).
 
 ### 5.5 Penalty On Inactive Flow
 Non-invaded or non-active conduits are also suppressed in the hydraulic evaluation by giving them only a very small floor conductance.
 
 This means the later Stokes-flow solve evaluates the reduced invaded path rather than the full geometric network.
 
-See [groove_openpnm_case.py (line 2293)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2293).
+See [groove_openpnm_case.py (line 2293)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2293).
 
 ## 6. How Rib Grooves Are Represented
 Rib grooves are not built as explicit fluid grooves above the GDL. Instead, they are represented by a top-surface groove transport footprint.
@@ -165,7 +165,7 @@ Selected top-surface GDL pores are marked as groove pores according to:
 - optional mirrored or continuous layout,
 - rib-center seeding rules.
 
-See [groove_openpnm_case.py (line 1286)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:1286).
+See [groove_openpnm_case.py (line 1286)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L1286).
 
 The physical meaning is:
 
@@ -201,7 +201,7 @@ Physical meaning:
 - wettability changes the entry condition through `cos(theta)`,
 - the invasion path is therefore controlled primarily by throat-scale capillary gates.
 
-See [groove_openpnm_case.py (line 2154)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2154).
+See [groove_openpnm_case.py (line 2154)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2154).
 
 ### 7.3 OpenPNM Algorithm
 The invasion step uses:
@@ -213,7 +213,7 @@ The inlet and outlet boundary conditions are applied with:
 - `ip.set_inlet_BC(...)`
 - `ip.set_outlet_BC(...)`
 
-See [groove_openpnm_case.py (line 2189)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2189).
+See [groove_openpnm_case.py (line 2189)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2189).
 
 ### 7.4 What IP Decides
 The invasion algorithm decides the breakthrough path structure indirectly through throat entry pressure. It does not ignore throat size. Instead, it ranks accessible throats according to the capillary entry condition.
@@ -240,7 +240,7 @@ Physical meaning:
 - it is the first capillary connection from inlet region to outlet region,
 - all later hydraulic evaluation is performed on that breakthrough-state invaded structure.
 
-See [groove_openpnm_case.py (line 2218)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2218).
+See [groove_openpnm_case.py (line 2218)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2218).
 
 ## 9. Connected Path Length
 The function `compute_connected_path_length(...)` computes the shortest connected path length across all throats invaded up to breakthrough.
@@ -251,7 +251,7 @@ Physical meaning:
 - it estimates how long the shortest breakthrough path is,
 - it is not a time solve and not a hydraulic resistance by itself.
 
-See [groove_openpnm_case.py (line 2247)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2247).
+See [groove_openpnm_case.py (line 2247)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2247).
 
 ## 10. Hydraulic Evaluation Of The Breakthrough Path
 ### 10.1 Why A Flow Solve Is Still Needed
@@ -287,7 +287,7 @@ Physical meaning:
 - more viscous fluids flow less easily,
 - the invaded path is therefore not evaluated only by connectivity, but also by hydraulic ease of flow.
 
-See [groove_openpnm_case.py (line 2293)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2293).
+See [groove_openpnm_case.py (line 2293)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2293).
 
 ### 10.3 OpenPNM Algorithm
 The hydraulic evaluation uses:
@@ -306,7 +306,7 @@ The solved quantity is the steady outlet flow rate:
 
 This is not a transient drainage simulation. It is a steady hydraulic proxy for the breakthrough liquid path.
 
-See [groove_openpnm_case.py (line 2293)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2293).
+See [groove_openpnm_case.py (line 2293)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2293).
 
 ## 11. Drainage-Time Proxy
 The code converts the solved flow rate into a reported drainage time using:
@@ -321,7 +321,7 @@ Physical meaning:
 - it is not a real time-dependent liquid accumulation and drainage simulation,
 - it compares how quickly a reference liquid volume could be drained through the breakthrough structure under the imposed pressure drop.
 
-See [groove_openpnm_case.py (line 2368)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2368).
+See [groove_openpnm_case.py (line 2368)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2368).
 
 ## 12. What The Main Case Function Returns
 `run_case_bundle(...)` returns:
@@ -336,7 +336,7 @@ See [groove_openpnm_case.py (line 2368)](D:\Datenverarbeitung\_Python_General\In
 
 This case bundle contains both scalar summary data and the full solved data needed for plotting, postprocessing, and VTK export.
 
-See [groove_openpnm_case.py (line 2368)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2368).
+See [groove_openpnm_case.py (line 2368)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2368).
 
 ## 13. OpenPNM Components Used
 The following OpenPNM components are used directly in the groove workflow:
@@ -354,7 +354,7 @@ The following OpenPNM components are used directly in the groove workflow:
 - `op.io.project_to_vtk`
   - export of solved cases for ParaView
 
-VTK export is implemented in [groove_openpnm_case.py (line 2561)](D:\Datenverarbeitung\_Python_General\Interface\water_transport_pnm\bpp_under_rib_groove_openpnm\src\groove_openpnm_case.py:2561).
+VTK export is implemented in [groove_openpnm_case.py (line 2561)](../bpp_under_rib_groove_openpnm/src/groove_openpnm_case.py#L2561).
 
 ## 14. Output Quantities
 The case summaries include:

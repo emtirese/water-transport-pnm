@@ -10,7 +10,7 @@ import numpy as np
 
 from .bpp_microgroove_geometry import _save
 from .bpp_microgroove_g2b import _cavity_wire
-from .main_figures import (_add_physical_pore_circles, SEQUENTIAL_BLUE_RED,
+from .shared_field_style import (_add_physical_pore_circles, SEQUENTIAL_BLUE_RED,
                            RH_SUPERSATURATION_MAX, _relative_humidity_colorbar_mappable,
                            _relative_humidity_colorbar_ticks)
 

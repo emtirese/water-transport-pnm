@@ -60,9 +60,9 @@ def vapor_only(counts):
             name=cls.__name__+".run";counts[name]=0
             stack.enter_context(patch.object(cls,"run",reject(name)))
         for module,attribute in (("heat_transfer","solve_heat_transfer"),("reduced_nucleation","detect_reduced_nucleation"),
-                ("reduced_nucleation","finalize_reduced_nucleation"),("interfacial_phase_change","apply_interfacial_phase_change"),
+                ("reduced_nucleation","finalize_reduced_nucleation"),
                 ("reduced_nucleation","_compute_eq16_nucleation_rates"),
-                ("reduced_latent_heat","reduced_latent_heat_source"),("global_pseudotime","run_global_pseudotime")):
+                ("reduced_latent_heat","reduced_latent_heat_source")):
             target=importlib.import_module("openpnm_project.steps."+module)
             if hasattr(target,attribute):
                 name=module+"."+attribute;counts[name]=0

@@ -9,7 +9,7 @@ from matplotlib.ticker import FuncFormatter
 from .bpp_microgroove_g2d_realization_robustness import read
 from .bpp_microgroove_angle_840um_upper_half import CASES,COLORS
 from .bpp_microgroove_axial_bc_analysis import write_csv
-from .main_figures import _relative_humidity_colorbar_mappable
+from .shared_field_style import _relative_humidity_colorbar_mappable
 
 
 def plot(folder):
